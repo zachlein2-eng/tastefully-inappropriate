@@ -16,6 +16,8 @@ Commit the built pages too. They are what the web host serves.
 
 ## The bar
 
+**Visitor posts are off.** To turn them on, set `"posting": true` in `content/bar.json`, build, and follow the steps below.
+
 Visitors rate a bottle and post about it. Nothing appears until you approve it at `/moderate.html`. It needs Netlify, because posts are kept in Netlify Blobs.
 
 1. Import this repository in Netlify. The settings come from `netlify.toml`.

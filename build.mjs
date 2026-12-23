@@ -124,7 +124,7 @@ page({
   </div>
 </section>
 <section class="rooms">
-  <a class="band" href="bar.html"><b>Pull up a stool</b><span>Rate the bourbon and tequila you actually drink. Argue about the rest.</span></a>
+  <a class="band" href="bar.html"><b>Pull up a stool</b><span>${bar.posting ? 'Rate the bourbon and tequila you actually drink. Argue about the rest.' : 'The big names in bourbon and tequila, and a few of our picks.'}</span></a>
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
 </section>
 <section class="band" id="lines">
@@ -203,7 +203,7 @@ const shelf = (title, brands) => `<div>
       <ul>
         ${brands.map((b) => `<li>
           <div><h3>${esc(b.name)}</h3><p>${b.sales ? `${b.sales} cases sold` : 'A regular behind good bars'}</p></div>
-          <div><p class="score" data-rating="${b.id}">Not rated yet</p><button type="button" data-rate="${b.id}" aria-label="Rate ${esc(b.name)}" hidden>Rate it</button></div>
+          ${bar.posting ? `<div><p class="score" data-rating="${b.id}">Not rated yet</p><button type="button" data-rate="${b.id}" aria-label="Rate ${esc(b.name)}" hidden>Rate it</button></div>` : ''}
         </li>`).join('\n        ')}
       </ul>
     </div>`;
@@ -212,18 +212,18 @@ const options = (brands) => brands.map((b) => `<option value="${b.id}">${esc(b.n
 page({
   file: 'bar.html',
   title: 'The bar | Tastefully Inappropriate',
-  description: 'Rate the bourbon and tequila you drink, and talk about it.',
-  script: 'bar.js',
+  description: bar.posting ? 'Rate the bourbon and tequila you drink, and talk about it.' : 'The bourbon and tequila brands worth knowing.',
+  script: bar.posting ? 'bar.js' : '',
   body: `<section class="band">
   <h1 class="page-title">The bar</h1>
-  <p>Bourbon, tequila and strong opinions. Ratings come from people who post here.</p>
+  <p>Bourbon, tequila and strong opinions.${bar.posting ? ' Ratings come from people who post here.' : ''}</p>
   <div class="shelves">
     ${shelf('Bourbon', bar.bourbon)}
     ${shelf('Tequila', bar.tequila)}
   </div>
   <p class="fine">${esc(bar.source)} See the <a href="${bar.sourceUrls[0]}">whiskey</a> and <a href="${bar.sourceUrls[1]}">tequila</a> lists. Bottles without a sales figure are our picks.</p>
 </section>
-<section class="band talk" id="talk">
+${bar.posting ? `<section class="band talk" id="talk">
   <div>
     <h2>Say your piece</h2>
     <form id="bar-form">
@@ -248,7 +248,10 @@ page({
     <h2>Overheard</h2>
     <div id="bar-feed"><p>Loading the conversation...</p></div>
   </div>
-</section>`,
+</section>` : `<section class="intro band">
+  <p>What are you drinking?</p>
+  <a class="btn" href="https://www.instagram.com/tastefully_inappropriate/">Tell us on Instagram</a>
+</section>`}`,
 });
 
 page({
