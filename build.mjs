@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
   'buy-a-classic-car', 'bourbon-explained', 'albums-with-no-skips',
+  'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
   'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date',
 ];
 const SERIES = [
@@ -28,6 +29,7 @@ const stories = ORDER.map((slug) => {
 const bar = JSON.parse(readFileSync('content/bar.json', 'utf8'));
 const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filter((book) => book.url);
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
+const pit = JSON.parse(readFileSync('content/pit.json', 'utf8'));
 const lines = JSON.parse(readFileSync('content/lines.json', 'utf8'));
 
 const page = ({ file, title, description, body, root = '', script = '', head = '' }) => writeFileSync(file, `<!DOCTYPE html>
@@ -54,6 +56,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
   <nav aria-label="Main">
     <a href="${root}index.html#stories">Stories</a>
     <a href="${root}bar.html">The bar</a>
+    <a href="${root}pit.html">The pit</a>
     <a href="${root}sports.html">Sports</a>
     <a href="${root}group-chat.html">Group chat</a>
     <a href="${root}about.html">About</a>
@@ -108,7 +111,7 @@ const small = (s, root = '') => `<article>
 page({
   file: 'index.html',
   title: 'Tastefully Inappropriate',
-  description: 'Good taste. Bad influence. Cars, bourbon, music, sports, travel and relationships for men who know better and do it anyway.',
+  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, travel and relationships for men who know better and do it anyway.',
   body: `<h1>
   <picture>
     <source media="(max-width: 700px)" srcset="images/badge.webp" width="1254" height="1254">
@@ -125,6 +128,7 @@ page({
 </section>
 <section class="rooms">
   <a class="band" href="bar.html"><b>Pull up a stool</b><span>${bar.posting ? 'Rate the bourbon and tequila you actually drink. Argue about the rest.' : 'The big names in bourbon and tequila, and a few of our picks.'}</span></a>
+  <a class="band" href="pit.html"><b>Light the fire</b><span>What to smoke, how hot, how long, and when to stop poking it.</span></a>
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
 </section>
 <section class="band" id="lines">
@@ -190,7 +194,7 @@ page({
   <div class="text">
     <h1 class="page-title">Good taste. Bad influence.</h1>
     <p>Tastefully Inappropriate is a men's lifestyle and entertainment brand for people with decent judgment and occasional lapses.</p>
-    <p>We cover the cars you can't justify, the bourbon you can, the records worth playing start to finish, the game, the trip, and what happens after dark.</p>
+    <p>We cover the cars you can't justify, the bourbon you can, the meat worth getting up at 5 a.m. for, the records worth playing start to finish, the game, the trip, and what happens after dark.</p>
     <p>The advice is real. The delivery is not suitable for a staff meeting. We'd rather be useful and funny than important, and we punch at bad ideas, including our own.</p>
     <a class="btn" href="index.html#stories">Read the stories</a>
   </div>
@@ -298,5 +302,34 @@ ${books.length ? `<section class="band" id="books">
   <div class="grid">
     ${small(hosting)}
   </div>
+</section>`,
+});
+
+page({
+  file: 'pit.html',
+  title: 'The pit | Tastefully Inappropriate',
+  description: 'Smoking times, temperatures and woods, plus food stories.',
+  body: `<section class="band">
+  <h1 class="page-title">The pit</h1>
+  <p>Food, fire and patience. Mostly patience.</p>
+  <div class="grid pit-stories">
+    ${stories.filter((s) => ['Smoking meat', 'Food'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="cooks">
+  <h2>How hot, how long</h2>
+  <table>
+    <thead><tr><th scope="col">Cut</th><th scope="col">Smoker</th><th scope="col">Time</th><th scope="col">Done at</th></tr></thead>
+    <tbody>
+      ${pit.cuts.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.smoker)}</td><td>${esc(c.time)}</td><td>${esc(c.done)}</td></tr>`).join('\n      ')}
+    </tbody>
+  </table>
+  <p class="fine">Temperatures are Fahrenheit, and "done at" is the inside of the meat. Times are estimates, so trust a thermometer over the clock. <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">USDA minimums</a>: 165° for poultry, 160° for ground meat, 145° for fish, and 145° plus a three-minute rest for whole cuts of beef and pork. Shoulder, brisket and ribs go higher to get tender.</p>
+</section>
+<section class="band">
+  <h2>Pick your wood</h2>
+  <ul class="woods">
+    ${pit.woods.map((w) => `<li><h3>${esc(w.name)}</h3><p>${esc(w.note)}</p></li>`).join('\n    ')}
+  </ul>
 </section>`,
 });

@@ -1,0 +1,19 @@
+{
+  "cuts": [
+    {"name": "Pork shoulder", "smoker": "225 to 250°", "time": "1½ to 2 hours a pound", "done": "203°"},
+    {"name": "Whole brisket", "smoker": "225 to 250°", "time": "12 to 20 hours", "done": "203°"},
+    {"name": "Spare ribs", "smoker": "225 to 250°", "time": "5 to 7 hours", "done": "195 to 203°"},
+    {"name": "Baby back ribs", "smoker": "225 to 250°", "time": "4 to 6 hours", "done": "195 to 203°"},
+    {"name": "Whole chicken", "smoker": "275 to 300°", "time": "2 to 4 hours", "done": "165°"},
+    {"name": "Turkey breast", "smoker": "275 to 300°", "time": "2½ to 4 hours", "done": "165°"},
+    {"name": "Salmon fillet", "smoker": "225°", "time": "About 1 hour", "done": "145°"}
+  ],
+  "woods": [
+    {"name": "Hickory", "note": "The classic. Strong and bacon-like. Pork, ribs, anything you'd brag about."},
+    {"name": "Oak", "note": "Steady and medium. The safe answer for brisket."},
+    {"name": "Mesquite", "note": "Loud. Good on a quick steak, bitter if you let it talk all day."},
+    {"name": "Apple", "note": "Mild and a little sweet. Pork and chicken."},
+    {"name": "Cherry", "note": "Mild, and gives the meat a deep red color. Good on everything."},
+    {"name": "Pecan", "note": "Hickory's better-behaved cousin. Poultry and ribs."}
+  ]
+}

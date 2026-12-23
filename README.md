@@ -1,6 +1,6 @@
 # Tastefully Inappropriate
 
-A men's lifestyle and entertainment site: cars, bourbon, music, sports, travel and relationships. Good taste, bad influence.
+A men's lifestyle and entertainment site: cars, bourbon, barbecue, music, sports, travel and relationships. Good taste, bad influence.
 
 The pages are plain HTML, built from `content/` with Node and no packages:
 
@@ -25,6 +25,10 @@ Visitors rate a bottle and post about it. Nothing appears until you approve it a
 3. Open `/moderate.html` and enter that key.
 
 Bottles are in `content/bar.json`. Don't change an `id` once people have posted about it.
+
+## The pit
+
+Cooking times and woods are in `content/pit.json`. Check any temperature you change against the USDA chart linked on the page.
 
 ## Sports
 
