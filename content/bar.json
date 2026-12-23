@@ -21,13 +21,21 @@
       "score": {"points": 93, "bottle": "Four Roses Single Barrel", "url": "https://whiskyadvocate.com/rye-whiskey-scale-list"}}
   ],
   "tequila": [
-    {"id": "jose-cuervo", "name": "Jose Cuervo", "sales": "8.6 million"},
-    {"id": "don-julio", "name": "Don Julio", "sales": "4.5 million"},
-    {"id": "1800", "name": "1800", "sales": "2.8 million"},
-    {"id": "patron", "name": "Patrón", "sales": "2.7 million"},
-    {"id": "casamigos", "name": "Casamigos", "sales": "1.9 million"},
-    {"id": "espolon", "name": "Espolòn", "sales": "1.9 million"},
-    {"id": "fortaleza", "name": "Fortaleza"},
-    {"id": "el-tesoro", "name": "El Tesoro"}
+    {"id": "jose-cuervo", "name": "Jose Cuervo", "sales": "8.6 million",
+      "score": {"points": 65, "bottle": "Cuervo Tradicional Blanco", "url": "https://www.agavematchmaker.com/brands/128-jose-cuervo"}},
+    {"id": "don-julio", "name": "Don Julio", "sales": "4.5 million",
+      "score": {"points": 77, "bottle": "Don Julio Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/2389-don-julio-blanco"}},
+    {"id": "1800", "name": "1800", "sales": "2.8 million",
+      "score": {"points": 67, "bottle": "1800 Silver", "url": "https://www.agavematchmaker.com/agave_spirits/2450-1800-silver"}},
+    {"id": "patron", "name": "Patrón", "sales": "2.7 million",
+      "score": {"points": 74, "bottle": "Patrón Silver", "url": "https://www.agavematchmaker.com/agave_spirits/2501-patron-silver"}},
+    {"id": "casamigos", "name": "Casamigos", "sales": "1.9 million",
+      "score": {"points": 74, "bottle": "Casamigos Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/4535-casamigos-tequila-blanco"}},
+    {"id": "espolon", "name": "Espolòn", "sales": "1.9 million",
+      "score": {"points": 77, "bottle": "Espolòn Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/2367-espolon-blanco"}},
+    {"id": "fortaleza", "name": "Fortaleza",
+      "score": {"points": 90, "bottle": "Fortaleza Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/2325-fortaleza-blanco"}},
+    {"id": "el-tesoro", "name": "El Tesoro",
+      "score": {"points": 87, "bottle": "El Tesoro Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/6319-el-tesoro-blanco"}}
   ]
 }
