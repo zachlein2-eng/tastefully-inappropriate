@@ -1,0 +1,8 @@
+# The built pages plus three small functions for The Bar.
+[build]
+  publish = "."
+  command = "node build.mjs"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

@@ -13,3 +13,27 @@ node build.mjs
 - **Change the look:** edit `styles.css`. Colors are on the first line.
 
 Commit the built pages too. They are what the web host serves.
+
+## The bar
+
+Visitors rate a bottle and post about it. Nothing appears until you approve it at `/moderate.html`. It needs Netlify, because posts are kept in Netlify Blobs.
+
+1. Import this repository in Netlify. The settings come from `netlify.toml`.
+2. Add an environment variable named `BAR_ADMIN_KEY`: a long random password of 16 or more characters. Then redeploy.
+3. Open `/moderate.html` and enter that key.
+
+Bottles are in `content/bar.json`. Don't change an `id` once people have posted about it.
+
+## Sports
+
+Scores come straight from ESPN's public scoreboard feed. ESPN doesn't document or guarantee it.
+
+Referral links go in `content/sportsbooks.json`. A sportsbook appears only once its `url` is filled in, and the ad disclosure appears with it.
+
+## Working locally
+
+```bash
+npm install
+npm run dev
+npm test
+```

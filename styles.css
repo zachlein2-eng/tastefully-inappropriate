@@ -19,7 +19,7 @@ a.skip:focus{width:auto;height:auto;clip-path:none;padding:12px;background:var(-
 header.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 28px;padding-block:12px}
 .brand{font-size:28px;text-decoration:none;white-space:nowrap}
 .brand i{font:400 25px/1 "Kaushan Script",cursive;color:#ff3b2e}
-nav{display:flex;gap:24px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
 nav a{padding:10px 0;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
 
@@ -84,15 +84,65 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 #follow b{display:block;font-size:34px}
 #follow span{overflow-wrap:anywhere}
 
+.rooms{display:grid;grid-template-columns:1fr 1fr}
+.rooms a{display:block;padding-inline:max(5vw,20px);background:var(--red);color:#fff;text-decoration:none}
+.rooms a+a{background:var(--wood);color:var(--paper)}
+.rooms b{display:block;font-size:clamp(38px,4.6vw,62px)}
+.rooms a:hover b{text-decoration:underline;text-decoration-thickness:4px}
+
+.fine{font-size:15px;max-width:75ch;margin:24px 0 0}
+.score{color:var(--amber);font-weight:600;margin:0}
+.shelves,.talk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);margin-top:36px}
+.shelves ul{margin-top:16px}
+.shelves li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #ead6b055}
+.shelves li p{margin:0;font-size:16px}
+.shelves li>div+div{flex:none;text-align:right}
+.shelves button{margin-top:6px}
+.talk{margin:0;background:var(--wood)}
+form{margin-top:28px}
+form label,legend{display:block;font-weight:600;margin:18px 0 6px;padding:0}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;font:17px/1.4 Barlow,system-ui,sans-serif;color:var(--black);background:var(--paper);border:0;border-radius:3px;color-scheme:light}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--red)}
+fieldset{border:0;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+legend{margin:0 0 4px}
+fieldset label,.check{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.check{margin:12px 0}
+button:disabled{opacity:.6;cursor:default}
+#bar-feed,#queue{margin-top:28px}
+#bar-feed article,#queue article{padding:20px 0;border-bottom:1px solid #ead6b055}
+#bar-feed p,#queue p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-line}
+#queue button{margin:6px 10px 0 0}
+.by{font-size:16px;opacity:.85}
+.reply{margin:14px 0 14px 20px;padding-left:16px;border-left:2px solid var(--amber)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 24px}
+.tabs button{background:var(--wood);color:var(--paper)}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+#scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;min-height:200px;align-content:start}
+#scores article{padding:16px 18px;background:var(--wood)}
+#scores .live{outline:2px solid var(--red)}
+#scores p{margin:0}
+.when{font-size:15px;color:var(--amber)}
+.team{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.won{font-weight:600}
+.team b{font-size:30px}
+.team:not(.won) b{opacity:.75}
+#books{background:var(--paper);color:var(--black)}
+#books p b{font:inherit;font-weight:700}
+#books ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:24px}
+#books li a{display:block;height:100%;padding:20px;background:var(--black);color:var(--paper);text-decoration:none}
+#books li a:hover{background:var(--red);color:#fff}
+#books li b{display:block;font-size:32px}
+
 footer.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;background:var(--wood)}
 footer p{margin:0}
 
 @media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr}.story aside{display:none}}
 @media(max-width:700px){
   .cards{grid-template-columns:1fr 1fr}
-  .lead,.grid,.about,#follow ul{grid-template-columns:1fr}
+  .lead,.grid,.about,#follow ul,.rooms,.shelves,.talk{grid-template-columns:1fr}
   .flip img{order:0}
-  nav{gap:18px}
+  nav{gap:0 14px;font-size:16px}
   .grid article{grid-template-columns:112px 1fr}
   #line-list li{align-items:flex-start;gap:16px}
 }

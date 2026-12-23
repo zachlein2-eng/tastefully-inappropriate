@@ -1,0 +1,24 @@
+{
+  "source": "Sales are worldwide 9-liter cases in 2025, from The Spirits Business Brand Champions report as reported by VinePair and Tasting Table.",
+  "sourceUrls": ["https://vinepair.com/booze-news/most-popular-american-whiskey-brands-2026/", "https://vinepair.com/booze-news/most-popular-tequila-brands-2026/"],
+  "bourbon": [
+    {"id": "jim-beam", "name": "Jim Beam", "sales": "16.7 million"},
+    {"id": "evan-williams", "name": "Evan Williams", "sales": "2.9 million"},
+    {"id": "makers-mark", "name": "Maker's Mark", "sales": "2.7 million"},
+    {"id": "bulleit", "name": "Bulleit", "sales": "2 million"},
+    {"id": "woodford-reserve", "name": "Woodford Reserve", "sales": "1.8 million"},
+    {"id": "wild-turkey", "name": "Wild Turkey"},
+    {"id": "buffalo-trace", "name": "Buffalo Trace"},
+    {"id": "four-roses", "name": "Four Roses"}
+  ],
+  "tequila": [
+    {"id": "jose-cuervo", "name": "Jose Cuervo", "sales": "8.6 million"},
+    {"id": "don-julio", "name": "Don Julio", "sales": "4.5 million"},
+    {"id": "1800", "name": "1800", "sales": "2.8 million"},
+    {"id": "patron", "name": "Patrón", "sales": "2.7 million"},
+    {"id": "casamigos", "name": "Casamigos", "sales": "1.9 million"},
+    {"id": "espolon", "name": "Espolòn", "sales": "1.9 million"},
+    {"id": "fortaleza", "name": "Fortaleza"},
+    {"id": "el-tesoro", "name": "El Tesoro"}
+  ]
+}

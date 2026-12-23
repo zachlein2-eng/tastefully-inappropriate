@@ -1,0 +1,35 @@
+// Local site with a working bar: npm run dev, then http://localhost:8123. The moderation key is "local-moderation-key".
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, resolve, sep } from 'node:path';
+import { addPost, brandIds, moderate, readBar } from '../server/bar.mjs';
+import { memoryStore } from './memory-store.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const port = Number(process.env.PORT) || 8123;
+const store = memoryStore();
+const brands = brandIds(JSON.parse(await readFile(join(root, 'content/bar.json'), 'utf8')));
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png' };
+
+createServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${port}`);
+  try {
+    if (url.pathname.startsWith('/api/')) {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const request = new Request(url, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
+      const reply = url.pathname === '/api/bar' ? await readBar(store)
+        : url.pathname === '/api/bar/posts' ? await addPost(store, request, brands)
+        : await moderate(store, request, 'local-moderation-key');
+      res.writeHead(reply.status, Object.fromEntries(reply.headers));
+      return res.end(await reply.text());
+    }
+    const file = resolve(root, `.${decodeURIComponent(url.pathname)}`, url.pathname.endsWith('/') ? 'index.html' : '');
+    if (!file.startsWith(root + sep)) throw new Error('outside');
+    const body = await readFile(file);
+    res.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' });
+    res.end(body);
+  } catch {
+    res.writeHead(404).end('Not found');
+  }
+}).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));
