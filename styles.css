@@ -2,11 +2,12 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--black);color:var(--paper);font:18px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h2,.brand,.intro p,#line-list p,.btn,button,b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{margin:0;line-height:0}
+h2,h3,.page-title,.story h1,.topic,.brand,.intro p,#line-list p,.btn,button,b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{margin:0}
+h1:has(img){line-height:0}
 h1 img{width:100%;height:auto}
-h2{font-size:clamp(42px,5.4vw,72px);transform:rotate(-2deg);transform-origin:left;width:fit-content;text-wrap:balance}
-h2::after{content:"";display:block;height:9px;margin-top:4px;background:var(--red);clip-path:polygon(0 60%,30% 25%,100% 0,97% 45%,60% 60%,4% 100%)}
+h2,.page-title{font-size:clamp(42px,5.4vw,72px);transform:rotate(-2deg);transform-origin:left;width:fit-content;text-wrap:balance}
+h2::after,.page-title::after{content:"";display:block;height:9px;margin-top:4px;background:var(--red);clip-path:polygon(0 60%,30% 25%,100% 0,97% 45%,60% 60%,4% 100%)}
 a{color:inherit;text-underline-offset:4px}
 ul{list-style:none;margin:0;padding:0}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
@@ -41,22 +42,58 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-deco
 #line-list button{flex:none;min-width:88px;justify-content:center;background:var(--black);color:var(--paper)}
 #line-list button:hover{background:var(--red);color:#fff}
 
-#follow{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,88px);align-items:center}
-#follow img{width:100%;height:auto;mix-blend-mode:lighten}
-#follow ul{margin-top:28px}
-#follow li a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 20px;padding:16px 0;border-bottom:1px solid #ead6b055;text-decoration:none}
+/* Headlines that link to stories sit straight, without the brush stroke. */
+.lead h2,.text h2{transform:none;width:auto}
+.lead h2::after,.text h2::after{content:none}
+.topic{color:var(--amber);font-size:23px}
+article h2 a,article h3 a{text-decoration:none}
+article h2 a:hover,article h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:4px}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.lead img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.lead h2{font-size:clamp(38px,4.6vw,62px)}
+.lead p,.grid p{margin:10px 0 0}
+.lead .topic,.grid .topic{margin:0 0 4px}
+.flip img{order:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(24px,4vw,56px)}
+.grid article{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:20px;align-items:center}
+.grid img{width:100%;height:auto;outline:1px solid #ead6b033}
+h3{font-size:clamp(27px,2.7vw,36px)}
+
+.story{display:grid;grid-template-columns:262px minmax(0,680px);gap:clamp(28px,6vw,88px)}
+.story aside img{width:100%;height:auto;position:sticky;top:24px}
+.story h1{font-size:clamp(44px,6vw,76px);text-wrap:balance}
+.text{font-size:19px;line-height:1.6}
+.text .topic{margin:0}
+.text h2{font-size:34px;margin-top:36px}
+.text p,.text ul{margin:12px 0 0}
+.text .topic{margin:0 0 6px}
+.text ul{list-style:disc;padding-left:22px}
+.text li{margin-top:8px}
+.text b{font:inherit;font-weight:600}
+.summary{font-size:22px;line-height:1.4;color:var(--amber)}
+.more{background:var(--wood)}
+.more .grid{margin-top:36px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
+.about img{width:100%;height:auto;mix-blend-mode:lighten}
+.about .btn{margin-top:28px}
+
+#follow{border-top:1px solid #ead6b033}
+#follow ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:28px}
+#follow li a{display:block;padding:12px 0;text-decoration:none}
 #follow li a:hover b{color:var(--amber)}
-#follow b{font-size:34px}
+#follow b{display:block;font-size:34px}
 #follow span{overflow-wrap:anywhere}
 
 footer.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;background:var(--wood)}
 footer p{margin:0}
 
-@media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr}.story aside{display:none}}
 @media(max-width:700px){
   .cards{grid-template-columns:1fr 1fr}
-  #follow{grid-template-columns:1fr}
-  #follow img{display:none} /* the badge is already the hero here */
+  .lead,.grid,.about,#follow ul{grid-template-columns:1fr}
+  .flip img{order:0}
+  nav{gap:18px}
+  .grid article{grid-template-columns:112px 1fr}
   #line-list li{align-items:flex-start;gap:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards a{transition:none}.cards a:hover{transform:none}}

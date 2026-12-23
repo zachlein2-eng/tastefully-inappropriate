@@ -1,10 +1,15 @@
 # Tastefully Inappropriate
 
-The website for Tastefully Inappropriate: good taste, bad influence.
+A men's lifestyle and entertainment site: cars, bourbon, music, sports, travel and relationships. Good taste, bad influence.
 
-Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser, or run `python3 -m http.server`.
+The pages are plain HTML, built from `content/` with Node and no packages:
 
-- `index.html`: all the copy. To add a one-liner, copy an `<li>` in `#line-list` and set its `data-series`.
-- `styles.css`: colors are the variables on the first line.
-- `script.js`: series filter and copy buttons.
-- `images/`: banner, badge and the six series cards.
+```bash
+node build.mjs
+```
+
+- **Add a story:** copy a file in `content/stories/`, edit it, add its name to `ORDER` in `build.mjs`, then build.
+- **Add a one-liner:** add it to `content/lines.json`, then build.
+- **Change the look:** edit `styles.css`. Colors are on the first line.
+
+Commit the built pages too. They are what the web host serves.
