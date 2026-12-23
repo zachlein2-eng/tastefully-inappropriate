@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tastefully Inappropriate</title>
+<meta name="description" content="Good taste. Bad influence. One-liners about cars, music, sports, relationships and the group chat you shouldn't open at work.">
+<meta property="og:title" content="Tastefully Inappropriate">
+<meta property="og:description" content="Good taste. Bad influence.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5b0f26">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <a class="brand" href="#top">Tastefully Inappropriate</a>
+  <nav aria-label="Main">
+    <a href="#lines">The lines</a>
+    <a href="#questions">Questions</a>
+    <a href="#after-dark">After Dark</a>
+    <a href="#follow">Follow</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero band" id="top">
+  <div>
+    <h1><span>Good taste.</span> <span>Bad influence.</span></h1>
+    <p>If your group chat needs a publicist, you've found your people. Cars, music, sports, relationships, and things you shouldn't open at work.</p>
+    <div class="row">
+      <a class="btn" href="#follow">Follow along</a>
+      <a class="btn ghost" href="#lines">Read the lines</a>
+    </div>
+  </div>
+  <!-- A proper martini, stirred with a wrench. -->
+  <svg viewBox="0 0 520 560" role="img" aria-label="A martini with an olive, stirred with a wrench">
+    <defs>
+      <clipPath id="bowl"><path d="M82 160H438L260 350Z"/></clipPath>
+      <linearGradient id="drink" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f2b84b"/></linearGradient>
+      <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d9c9d3"/><stop offset="1" stop-color="#9c8495"/></linearGradient>
+    </defs>
+    <circle cx="260" cy="270" r="245" fill="#f5b8c4"/>
+    <ellipse cx="260" cy="514" rx="150" ry="17" fill="#d98799"/>
+    <g transform="rotate(24 300 200)">
+      <path d="M287 70H313V330H287Z" fill="url(#steel)"/>
+      <path d="M296 92H304V300H296Z" fill="#8a7284" opacity=".55"/>
+      <path d="M278 -6V28L300 42L322 28V-6C344 6 350 34 338 54C330 68 318 74 313 82H287C282 74 270 68 262 54C250 34 256 6 278 -6Z" fill="url(#steel)"/>
+    </g>
+    <g clip-path="url(#bowl)">
+      <path d="M60 192H460V360H60Z" fill="url(#drink)" opacity=".88"/>
+      <path d="M300 192H460V360H240Z" fill="#d98a2b" opacity=".28"/>
+      <path d="M60 192H460V199H60Z" fill="#fff6d8"/>
+    </g>
+    <g>
+      <circle cx="222" cy="236" r="29" fill="#7f9138"/>
+      <path d="M222 265A29 29 0 0 0 246 220A34 34 0 0 1 204 259A29 29 0 0 0 222 265Z" fill="#5c6b22"/>
+      <circle cx="212" cy="226" r="9" fill="#d5321f"/>
+      <circle cx="209" cy="223" r="3" fill="#ff9a86"/>
+    </g>
+    <path d="M70 154H450L268 349V480C268 494 318 499 350 508H170C202 499 252 494 252 480V349Z" fill="#fff" opacity=".22"/>
+    <path d="M70 154H450L268 349V480C268 494 318 499 350 508H170C202 499 252 494 252 480V349Z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M116 178L206 274" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+  </svg>
+</section>
+
+<section class="lines band" id="lines">
+  <h2>Fresh for the group chat</h2>
+  <p>Take one. Take credit. We won't tell.</p>
+  <div class="row filters" role="group" aria-label="Filter by topic" hidden>
+    <button type="button" data-topic="all" aria-pressed="true">Everything</button>
+    <button type="button" data-topic="cars" aria-pressed="false">Cars</button>
+    <button type="button" data-topic="sports" aria-pressed="false">Sports</button>
+    <button type="button" data-topic="people" aria-pressed="false">Relationships</button>
+    <button type="button" data-topic="chat" aria-pressed="false">Group chat</button>
+  </div>
+  <!-- Add a line: copy an <li> and set data-topic to cars, sports, people or chat. -->
+  <ul id="line-list">
+    <li data-topic="people"><p>My red flag is thinking her red flags are hot.</p></li>
+    <li data-topic="cars"><p>Every car guy has a budget. It's the number he tells his wife, not the number on the receipts.</p></li>
+    <li data-topic="chat"><p>The group chat is not a legal defense.</p></li>
+    <li data-topic="sports"><p>Sports are just therapy with a scoreboard and worse language.</p></li>
+    <li data-topic="cars"><p>Financial advisor: diversify. Me: buy another car.</p></li>
+    <li data-topic="chat"><p>The best parties end with great stories. The worst end with a group text titled "What happened?"</p></li>
+    <li data-topic="sports"><p>Football rule: the remote belongs to whoever brought the good snacks.</p></li>
+  </ul>
+  <p id="status" class="sr" role="status"></p>
+</section>
+
+<section class="questions band" id="questions">
+  <h2>Settle something for us</h2>
+  <div class="pair">
+    <article>
+      <h3>Name an album with absolutely no skips.</h3>
+      <p>Start to finish. "Except track six" is a confession, not an answer.</p>
+      <a href="https://x.com/TastefullyX">Answer on X</a>
+    </article>
+    <article>
+      <h3>Dream garage: one classic, one daily driver, one financial disaster.</h3>
+      <p>Three spots. The third one says the most about you.</p>
+      <a href="https://www.instagram.com/tastefully_inappropriate/">Answer on Instagram</a>
+    </article>
+  </div>
+</section>
+
+<section class="dark band" id="after-dark">
+  <div>
+    <h2>After Dark</h2>
+    <p>Posted at 9 p.m., for people who will be asleep by 9:30.</p>
+  </div>
+  <details>
+    <summary>Nobody's looking over my shoulder</summary>
+    <blockquote>Chemistry is important in a relationship. So is agreeing on which thermostat setting constitutes a crime.</blockquote>
+    <blockquote>The walk of shame now includes a pharmacy stop.</blockquote>
+  </details>
+</section>
+
+<section class="follow band" id="follow">
+  <h2>Be a bad influence with us</h2>
+  <ul>
+    <li><a href="https://www.instagram.com/tastefully_inappropriate/"><b>Instagram</b> <span>@tastefully_inappropriate</span></a></li>
+    <li><a href="https://x.com/TastefullyX"><b>X</b> <span>@TastefullyX</span></a></li>
+    <li><a href="https://www.facebook.com/1023900880800889"><b>Facebook</b> <span>Tastefully Inappropriate</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="band">
+  <p>© 2026 Tastefully Inappropriate</p>
+  <a href="#top">Back to top</a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
