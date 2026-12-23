@@ -203,6 +203,7 @@ const shelf = (title, brands) => `<div>
       <ul>
         ${brands.map((b) => `<li>
           <div><h3>${esc(b.name)}</h3><p>${b.sales ? `${b.sales} cases sold` : 'A regular behind good bars'}</p></div>
+          ${b.score ? `<div class="points"><a href="${b.score.url}" aria-label="${b.score.points} points for ${esc(b.score.bottle)} from Whisky Advocate"><b>${b.score.points}</b><span>${esc(b.score.bottle)}</span></a></div>` : ''}
           ${bar.posting ? `<div><p class="score" data-rating="${b.id}">Not rated yet</p><button type="button" data-rate="${b.id}" aria-label="Rate ${esc(b.name)}" hidden>Rate it</button></div>` : ''}
         </li>`).join('\n        ')}
       </ul>
@@ -222,6 +223,7 @@ page({
     ${shelf('Tequila', bar.tequila)}
   </div>
   <p class="fine">${esc(bar.source)} See the <a href="${bar.sourceUrls[0]}">whiskey</a> and <a href="${bar.sourceUrls[1]}">tequila</a> lists. Bottles without a sales figure are our picks.</p>
+  <p class="fine">Bourbon scores are Whisky Advocate's, out of 100, for the bottle named. Tap a score for its source. A review can be older than the bottle on the shelf.</p>
 </section>
 ${bar.posting ? `<section class="band talk" id="talk">
   <div>
