@@ -84,11 +84,12 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 #follow b{display:block;font-size:34px}
 #follow span{overflow-wrap:anywhere}
 
-.rooms{display:grid;grid-template-columns:repeat(3,1fr)}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr)}
 .rooms a{display:block;padding-inline:max(3vw,20px);background:var(--red);color:#fff;text-decoration:none}
 .rooms a+a{background:var(--amber);color:var(--black)}
 .rooms a+a+a{background:var(--wood);color:var(--paper)}
-.rooms b{display:block;font-size:clamp(36px,3.7vw,52px)}
+.rooms a+a+a+a{background:var(--black)}
+.rooms b{display:block;font-size:clamp(34px,3vw,46px)}
 .rooms a:hover b{text-decoration:underline;text-decoration-thickness:4px}
 
 .fine{font-size:15px;max-width:75ch;margin:24px 0 0}
@@ -119,6 +120,17 @@ button:disabled{opacity:.6;cursor:default}
 #queue button{margin:6px 10px 0 0}
 .by{font-size:16px;opacity:.85}
 .reply{margin:14px 0 14px 20px;padding-left:16px;border-left:2px solid var(--amber)}
+
+.news{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(28px,6vw,88px);margin-top:40px}
+.news h2{font-size:clamp(32px,3.6vw,48px);transform:none;width:auto}
+.news h2::after{content:none}
+.news p{margin:10px 0 0}
+.news .topic{margin:0 0 4px}
+#awards{background:var(--paper);color:var(--black)}
+dl{margin:28px 0 0}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px solid var(--black)}
+dt{font-weight:600}
+dd{margin:0;text-align:right;font:clamp(27px,3.4vw,44px)/1.05 "Bebas Neue",Impact,sans-serif}
 
 .pit-stories{margin-top:36px}
 #cooks{background:var(--paper);color:var(--black)}
@@ -151,10 +163,11 @@ td:last-child{font-weight:600;padding-right:0}
 footer.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;background:var(--wood)}
 footer p{margin:0}
 
+@media(max-width:1000px){.rooms{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr}.story aside{display:none}}
 @media(max-width:700px){
   .cards{grid-template-columns:1fr 1fr}
-  .lead,.grid,.about,#follow ul,.rooms,.shelves,.talk{grid-template-columns:1fr}
+  .lead,.grid,.about,#follow ul,.rooms,.news,.shelves,.talk{grid-template-columns:1fr}
   .flip img{order:0}
   nav{gap:0 14px;font-size:16px}
   table{font-size:15px}

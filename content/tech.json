@@ -1,0 +1,17 @@
+{
+  "updated": "December 24, 2026",
+  "news": [
+    {"topic": "AI", "date": "December 18, 2026", "title": "ChatGPT can watch while you talk", "text": "ChatGPT Voice can now use your live camera or shared phone screen during a conversation. It's for Plus and Pro subscribers, in the iPhone and Android apps. Point it at the engine. Ignore the look it gives you.", "source": "OpenAI", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+    {"topic": "Gadgets", "date": "January 6 to 9, 2027", "title": "CES is about to take over Vegas", "text": "Waymo's CEO has the opening-night keynote. LG is bringing a 116-inch TV, and Motorola has a new Razr dated January 6. Samsung is rumored to have its first humanoid robot. Do not let it near the thermostat.", "source": "Engadget", "url": "https://www.engadget.com/2348055/what-to-expect-at-ces-2027/"},
+    {"topic": "AI", "date": "December 2, 2026", "title": "Google's assistant takes a to-do list", "text": "Gemini Live runs on a new model, Gemini 4 Live. You can hand it several jobs at once and it keeps working after you hang up. Google says it's free. Finally, somebody who listens to the whole list.", "source": "Google", "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"},
+    {"topic": "AI", "date": "December 1, 2026", "title": "Claude moves to your wrist", "text": "Anthropic put its Claude assistant on Apple Watch, with voice conversations, on every plan. You will look like a man arguing with his watch. You'll be right about half the time.", "source": "Anthropic", "url": "https://claude.com/changelog/claude-comes-to-apple-watch"}
+  ],
+  "awardsUrl": "https://www.techradar.com/tech/techradar-product-of-the-year-awards-2026-winners",
+  "awards": [
+    {"kind": "TV", "name": "LG C6"},
+    {"kind": "Phone", "name": "iPhone 18 Pro"},
+    {"kind": "Headphones", "name": "AirPods Max 2"},
+    {"kind": "Laptop", "name": "MacBook Neo"},
+    {"kind": "Smartwatch", "name": "Apple Watch Ultra 4"}
+  ]
+}
