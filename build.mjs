@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
   'buy-a-classic-car', 'bourbon-explained', 'albums-with-no-skips',
-  'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
+  'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
   'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date',
 ];
 const SERIES = [
@@ -29,6 +29,7 @@ const stories = ORDER.map((slug) => {
 const bar = JSON.parse(readFileSync('content/bar.json', 'utf8'));
 const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filter((book) => book.url);
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
+const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const pit = JSON.parse(readFileSync('content/pit.json', 'utf8'));
 const lines = JSON.parse(readFileSync('content/lines.json', 'utf8'));
 
@@ -58,6 +59,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}bar.html">The bar</a>
     <a href="${root}pit.html">The pit</a>
     <a href="${root}sports.html">Sports</a>
+    <a href="${root}tech.html">Tech</a>
     <a href="${root}group-chat.html">Group chat</a>
     <a href="${root}about.html">About</a>
   </nav>
@@ -111,7 +113,7 @@ const small = (s, root = '') => `<article>
 page({
   file: 'index.html',
   title: 'Tastefully Inappropriate',
-  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, travel and relationships for men who know better and do it anyway.',
+  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, travel and relationships for men who know better and do it anyway.',
   body: `<h1>
   <picture>
     <source media="(max-width: 700px)" srcset="images/badge.webp" width="1254" height="1254">
@@ -130,6 +132,7 @@ page({
   <a class="band" href="bar.html"><b>Pull up a stool</b><span>${bar.posting ? 'Rate the bourbon and tequila you actually drink. Argue about the rest.' : 'The big names in bourbon and tequila, and a few of our picks.'}</span></a>
   <a class="band" href="pit.html"><b>Light the fire</b><span>What to smoke, how hot, how long, and when to stop poking it.</span></a>
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
+  <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
 </section>
 <section class="band" id="lines">
   <div class="top">
@@ -194,7 +197,7 @@ page({
   <div class="text">
     <h1 class="page-title">Good taste. Bad influence.</h1>
     <p>Tastefully Inappropriate is a men's lifestyle and entertainment brand for people with decent judgment and occasional lapses.</p>
-    <p>We cover the cars you can't justify, the bourbon you can, the meat worth getting up at 5 a.m. for, the records worth playing start to finish, the game, the trip, and what happens after dark.</p>
+    <p>We cover the cars you can't justify, the bourbon you can, the meat worth getting up at 5 a.m. for, the records worth playing start to finish, the game, the gadgets, the trip, and what happens after dark.</p>
     <p>The advice is real. The delivery is not suitable for a staff meeting. We'd rather be useful and funny than important, and we punch at bad ideas, including our own.</p>
     <a class="btn" href="index.html#stories">Read the stories</a>
   </div>
@@ -331,5 +334,37 @@ page({
   <ul class="woods">
     ${pit.woods.map((w) => `<li><h3>${esc(w.name)}</h3><p>${esc(w.note)}</p></li>`).join('\n    ')}
   </ul>
+</section>`,
+});
+
+page({
+  file: 'tech.html',
+  title: 'Tech and AI | Tastefully Inappropriate',
+  description: 'New gadgets and AI news, in plain English, with sources.',
+  body: `<section class="band">
+  <h1 class="page-title">Shiny objects</h1>
+  <p>New gadgets and AI, in plain English. Updated ${esc(tech.updated)}.</p>
+  <div class="news">
+    ${tech.news.map((n) => `<article>
+      <p class="topic">${esc(n.topic)}</p>
+      <h2>${esc(n.title)}</h2>
+      <p class="by">${esc(n.date)}</p>
+      <p>${esc(n.text)}</p>
+      <p><a href="${esc(n.url)}">Source: ${esc(n.source)}</a></p>
+    </article>`).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="awards">
+  <h2>The best of 2026</h2>
+  <p>We didn't test these. TechRadar's editors did, and these are five of their <a href="${esc(tech.awardsUrl)}">Product of the Year</a> winners.</p>
+  <dl>
+    ${tech.awards.map((a) => `<div><dt>${esc(a.kind)}</dt><dd>${esc(a.name)}</dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="more band">
+  <h2>Worth a read</h2>
+  <div class="grid">
+    ${stories.filter((s) => s.topic === 'Tech').map((s) => small(s)).join('\n    ')}
+  </div>
 </section>`,
 });
