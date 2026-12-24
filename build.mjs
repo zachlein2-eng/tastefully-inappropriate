@@ -30,6 +30,7 @@ const bar = JSON.parse(readFileSync('content/bar.json', 'utf8'));
 const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filter((book) => book.url);
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
+const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const pit = JSON.parse(readFileSync('content/pit.json', 'utf8'));
 const lines = JSON.parse(readFileSync('content/lines.json', 'utf8'));
 
@@ -60,6 +61,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}pit.html">The pit</a>
     <a href="${root}sports.html">Sports</a>
     <a href="${root}tech.html">Tech</a>
+    <a href="${root}gaming.html">Gaming</a>
     <a href="${root}group-chat.html">Group chat</a>
     <a href="${root}about.html">About</a>
   </nav>
@@ -114,7 +116,7 @@ const small = (s, root = '') => `<article>
 page({
   file: 'index.html',
   title: 'Tastefully Inappropriate',
-  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, travel and relationships for men who know better and do it anyway.',
+  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, gaming, travel and relationships for men who know better and do it anyway.',
   body: `<h1>
   <picture>
     <source media="(max-width: 700px)" srcset="images/badge.webp" width="1254" height="1254">
@@ -134,6 +136,7 @@ page({
   <a class="band" href="pit.html"><b>Light the fire</b><span>What to smoke, how hot, how long, and when to stop poking it.</span></a>
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
   <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
+  <a class="band" href="gaming.html"><b>Get the GTA 6 news</b><span>What's real, what's rumor, and the big games coming next.</span></a>
 </section>
 <section class="band" id="lines">
   <div class="top">
@@ -338,6 +341,14 @@ page({
 </section>`,
 });
 
+const newsList = (items) => items.map((n) => `<article>
+      ${n.topic ? `<p class="topic">${esc(n.topic)}</p>` : ''}
+      <h2>${esc(n.title)}</h2>
+      <p class="by">${esc(n.date)}</p>
+      <p>${esc(n.text)}</p>
+      <p><a href="${esc(n.url)}">Source: ${esc(n.source)}</a></p>
+    </article>`).join('\n    ');
+
 page({
   file: 'tech.html',
   title: 'Tech and AI | Tastefully Inappropriate',
@@ -346,13 +357,7 @@ page({
   <h1 class="page-title">Shiny objects</h1>
   <p>New gadgets and AI, in plain English. Updated ${esc(tech.updated)}.</p>
   <div class="news">
-    ${tech.news.map((n) => `<article>
-      <p class="topic">${esc(n.topic)}</p>
-      <h2>${esc(n.title)}</h2>
-      <p class="by">${esc(n.date)}</p>
-      <p>${esc(n.text)}</p>
-      <p><a href="${esc(n.url)}">Source: ${esc(n.source)}</a></p>
-    </article>`).join('\n    ')}
+    ${newsList(tech.news)}
   </div>
 </section>
 <section class="band" id="awards">
@@ -366,6 +371,38 @@ page({
   <h2>Worth a read</h2>
   <div class="grid">
     ${stories.filter((s) => s.topic === 'Tech').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'gaming.html',
+  title: 'Gaming and GTA 6 news | Tastefully Inappropriate',
+  description: 'The latest GTA 6 news, sorted from the rumors, plus the big games coming next.',
+  body: `<section class="band" id="gta">
+  <h1 class="page-title">The latest on GTA 6</h1>
+  <p>What's confirmed, what's rumor, and who said it. Updated ${esc(gaming.updated)}.</p>
+  <dl>
+    ${gaming.status.map((g) => `<div><dt>${esc(g.kind)}</dt><dd>${esc(g.name)}${g.note ? ` <small><a href="${esc(g.url)}">${esc(g.note)}</a></small>` : ''}</dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band">
+  <h2>From Vice City</h2>
+  <div class="news three">
+    ${newsList(gaming.gta)}
+  </div>
+</section>
+<section class="band" id="coming">
+  <h2>Clear your calendar</h2>
+  <p>Big releases in early 2027, from <a href="${esc(gaming.releasesUrl)}">GameSpot's schedule</a>. Dates move, so check before you book the day off.</p>
+  <dl>
+    ${gaming.releases.map((g) => `<div><dt>${esc(g.date)}</dt><dd>${esc(g.name)} <small>${esc(g.on)}</small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="more band">
+  <h2>Also in gaming</h2>
+  <div class="news">
+    ${newsList(gaming.news)}
   </div>
 </section>`,
 });

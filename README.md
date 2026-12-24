@@ -1,6 +1,6 @@
 # Tastefully Inappropriate
 
-A men's lifestyle and entertainment site: cars, bourbon, barbecue, music, sports, tech, travel and relationships. Good taste, bad influence.
+A men's lifestyle and entertainment site: cars, bourbon, barbecue, music, sports, tech, gaming, travel and relationships. Good taste, bad influence.
 
 The pages are plain HTML, built from `content/` with Node and no packages:
 
@@ -33,6 +33,10 @@ Cooking times and woods are in `content/pit.json`. Check any temperature you cha
 ## Tech
 
 News and awards are in `content/tech.json`. Give every item a date and a source link, and change `updated` when you edit it. It does not update itself.
+
+## Gaming
+
+GTA 6 status and news, other gaming news and release dates are in `content/gaming.json`. Keep rumors labeled as rumors, give every item a date and a source link, and change `updated` when you edit it. It does not update itself.
 
 ## Sports
 
