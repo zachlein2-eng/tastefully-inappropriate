@@ -78,7 +78,7 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .about .btn{margin-top:28px}
 
 #follow{border-top:1px solid #ead6b033}
-#follow ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:28px}
+#follow ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 40px;margin-top:28px}
 #follow li a{display:block;padding:12px 0;text-decoration:none}
 #follow li a:hover b{color:var(--amber)}
 #follow b{display:block;font-size:34px}
