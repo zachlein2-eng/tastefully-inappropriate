@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'buy-a-classic-car', 'bourbon-explained', 'albums-with-no-skips',
+  'buy-a-classic-car', 'bourbon-explained', 'so-you-want-a-golden-retriever', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
   'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date',
 ];
@@ -31,6 +31,7 @@ const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filte
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
+const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
 const pit = JSON.parse(readFileSync('content/pit.json', 'utf8'));
 const lines = JSON.parse(readFileSync('content/lines.json', 'utf8'));
 
@@ -62,6 +63,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}sports.html">Sports</a>
     <a href="${root}tech.html">Tech</a>
     <a href="${root}gaming.html">Gaming</a>
+    <a href="${root}goldens.html">Goldens</a>
     <a href="${root}group-chat.html">Group chat</a>
     <a href="${root}about.html">About</a>
   </nav>
@@ -116,7 +118,7 @@ const small = (s, root = '') => `<article>
 page({
   file: 'index.html',
   title: 'Tastefully Inappropriate',
-  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, gaming, travel and relationships for men who know better and do it anyway.',
+  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, gaming, dogs, travel and relationships for men who know better and do it anyway.',
   body: `<h1>
   <picture>
     <source media="(max-width: 700px)" srcset="images/badge.webp" width="1254" height="1254">
@@ -137,6 +139,7 @@ page({
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
   <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
   <a class="band" href="gaming.html"><b>Get the GTA 6 news</b><span>What's real, what's rumor, and the big games coming next.</span></a>
+  <a class="band" href="goldens.html"><b>Pet the dog</b><span>Golden retrievers. The one thing here nobody argues about.</span></a>
 </section>
 <section class="band" id="lines">
   <div class="top">
@@ -403,6 +406,48 @@ page({
   <h2>Also in gaming</h2>
   <div class="news">
     ${newsList(gaming.news)}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'goldens.html',
+  title: 'Golden retrievers | Tastefully Inappropriate',
+  description: 'Golden retriever facts, health checks to ask a breeder about, and cookout foods to keep away from the dog.',
+  body: `<section class="band">
+  <h1 class="page-title">The goldens</h1>
+  <p>Good taste, bad influence, zero personal space.</p>
+  <div class="grid pit-stories">
+    ${stories.filter((s) => s.topic === 'Dogs').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="breed">
+  <h2>The dog on paper</h2>
+  <dl>
+    ${goldens.facts.map((f) => `<div><dt>${esc(f.kind)}</dt><dd>${esc(f.name)} <small><a href="${esc(f.url)}">${esc(f.note)}</a></small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band">
+  <h2>Keep it off his plate</h2>
+  <p>He will tell you he's allowed. He is lying.</p>
+  <ul class="woods">
+    ${goldens.cookout.map((f) => `<li><h3>${esc(f.name)}</h3><p>${esc(f.note)}</p></li>`).join('\n    ')}
+  </ul>
+  <p class="fine">If he eats any of these, call your vet or <a href="tel:+18884264435">ASPCA Poison Control at (888) 426-4435</a> right away. A fee may apply. From the <a href="https://www.akc.org/expert-advice/nutrition/hazardous-cookout-food/">American Kennel Club</a> and the <a href="https://www.aspca.org/news/be-lookout-your-cookout">ASPCA</a>. This list isn't complete.</p>
+</section>
+<section class="band" id="find">
+  <h2>Bring one home</h2>
+  <div class="news">
+    <article>
+      <h2>From a rescue</h2>
+      <p>The Golden Retriever Club of America lists rescue groups by state.</p>
+      <p><a href="https://grca.org/find-a-golden/care-grca-committee-to-assist-rescue-efforts/">Find a rescue</a></p>
+    </article>
+    <article>
+      <h2>From a breeder</h2>
+      <p>Ask to see hip, elbow, eye and heart results for both parents, then check them yourself.</p>
+      <p><a href="https://grca.org/about-the-breed/health-research/health-screenings-for-the-parents-of-a-litter/">What to ask for</a></p>
+    </article>
   </div>
 </section>`,
 });

@@ -1,0 +1,16 @@
+{
+  "facts": [
+    {"kind": "Popularity", "name": "No. 3 in America", "note": "American Kennel Club, 2025 rankings", "url": "https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-2025/"},
+    {"kind": "Weight", "name": "55 to 75 pounds", "note": "Males run bigger, by the breed standard", "url": "https://grca.org/about-grca/akc-breed-standard/"},
+    {"kind": "Life expectancy", "name": "10 to 12 years", "note": "Never enough. American Kennel Club", "url": "https://www.akc.org/dog-breeds/golden-retriever/"},
+    {"kind": "Hometown", "name": "The Scottish Highlands", "note": "Bred by the first Lord Tweedmouth in the 1800s", "url": "https://www.akc.org/expert-advice/dog-breeds/golden-retriever-history/"}
+  ],
+  "cookout": [
+    {"name": "Cooked bones", "note": "Ribs and wings included. They splinter, and can cut or block a dog's insides."},
+    {"name": "Onions and garlic", "note": "Toxic to dogs. Check the rub and the sauce."},
+    {"name": "Grapes and raisins", "note": "They can damage a dog's kidneys."},
+    {"name": "Chocolate", "note": "Dark and baker's chocolate are the worst. Skip all of it."},
+    {"name": "Xylitol", "note": "A sweetener in some sugar-free gum, candy and drink mixers. Highly toxic."},
+    {"name": "Your drink", "note": "No alcohol at all. The dog is already the fun one."}
+  ]
+}
