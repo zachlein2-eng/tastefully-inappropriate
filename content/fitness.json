@@ -1,0 +1,25 @@
+{
+  "workouts": [
+    {"topic": "Two or three days a week", "title": "Lift heavy things", "text": "Squat, hinge, push, pull, carry. Pick one of each. Do two or three sets of 8 to 12, and stop when another good rep isn't in you. The mirror will wait. So will the guy filming himself."},
+    {"topic": "Most days", "title": "Walk like you're late", "text": "Brisk walking counts. If you can talk but not sing, you're at the right pace. If you can sing, speed up, for everyone's sake."},
+    {"topic": "Once or twice a week", "title": "Go hard, briefly", "text": "Bike, row, run or climb a hill. Push for a minute, ease off for two, repeat until you've reconsidered your life. Get a doctor's okay first if you have heart trouble or haven't moved since high school."},
+    {"topic": "Ten minutes, often", "title": "Balance and core", "text": "Planks, single-leg work, some stretching. Trainers ranked it third on their list of 2027 trends. Your back ranked it first the morning you hurt it sneezing."},
+    {"topic": "When motivation dies", "title": "Take a class", "text": "Someone tells you what to do and people notice when you quit. It's a meeting, but useful. Group classes made the 2027 top ten."},
+    {"topic": "Already on your wrist", "title": "Wear the watch, sometimes ignore it", "text": "Wearables are the number one fitness trend again. Use it to count steps and spot patterns. Don't let a watch tell you how you slept before you've decided."}
+  ],
+  "week": [
+    ["Monday", "Lift", "All five moves. Yes, legs too."],
+    ["Tuesday", "Walk 30 minutes", "Take the call outside"],
+    ["Wednesday", "Hard intervals, 20 minutes", "Counts double toward the total"],
+    ["Thursday", "Walk 30 minutes", "Add 10 of core"],
+    ["Friday", "Lift", "Earn the weekend"],
+    ["Saturday", "Something fun, 50 minutes", "Golf counts if you walk"],
+    ["Sunday", "Rest", "You've trained for this"]
+  ],
+  "diets": [
+    {"score": "100", "name": "DASH", "text": "Built to lower blood pressure. Vegetables, fruit, whole grains, lean protein, less salt. The name is terrible. The results aren't."},
+    {"score": "92", "name": "Pescatarian", "text": "Plants, plus fish. You get to order the salmon and look like you planned it."},
+    {"score": "89", "name": "Mediterranean", "text": "Olive oil, fish, beans, vegetables and nuts. It lost points for allowing wine and not mentioning salt, which is also why people like it."},
+    {"score": "86", "name": "Vegetarian", "text": "With eggs and dairy. Don't panic. Try it on a Tuesday and tell no one."}
+  ]
+}
