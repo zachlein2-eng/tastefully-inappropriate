@@ -42,6 +42,8 @@ GTA 6 status and news, other gaming news and release dates are in `content/gamin
 
 Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the photo captions. Photos are in `images/dogs/`. This repository is public, so remove location data from a photo before adding it. The food list is safety advice, so check it against the ASPCA or a vet before changing it.
 
+Visitors can send in photos of their own dogs. The form stays hidden until `BAR_ADMIN_KEY` is set in Netlify (see The bar). Photos are shrunk, stripped of location data and kept in Netlify Blobs, not in this repository. Nothing appears until you approve it at `/moderate.html`, where you can also take a photo down.
+
 ## Sports
 
 Scores come straight from ESPN's public scoreboard feed. ESPN doesn't document or guarantee it.

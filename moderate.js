@@ -1,34 +1,56 @@
-// Approve or reject posts for The Bar. The key stays in this tab only.
+// Approve or reject visitor posts and dog photos. The key stays in this tab only.
 const form = document.getElementById('key-form');
-const list = document.getElementById('queue');
+const queues = document.getElementById('queue');
 const note = document.getElementById('note');
 let key = '';
 
-async function call(body) {
-  const reply = await fetch('/api/bar/admin', {
+const el = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  return node;
+};
+
+async function call(url, body) {
+  const reply = await fetch(url, {
     method: body ? 'POST' : 'GET',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: body && JSON.stringify(body),
   });
+  if (reply.ok && reply.headers.get('content-type') === 'image/jpeg') return reply.blob();
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(data.error || 'Something went wrong. Try again.');
   return data;
 }
 
-function row(post, actions) {
-  const item = document.createElement('article');
-  const said = document.createElement('p');
-  const by = document.createElement('p');
-  said.textContent = post.text;
-  by.textContent = `${post.name} on ${post.brand}${post.rating ? `, ${post.rating} out of 5` : ', reply'}`;
-  item.append(said, by);
+const QUEUES = [
+  ['Dog photos', '/api/dogs/admin', (dog) => {
+    const image = el('img');
+    image.alt = `Photo of ${dog.dog}`;
+    image.width = dog.width;
+    image.height = dog.height;
+    call(`/api/dogs/admin?photo=${encodeURIComponent(dog.id)}`)
+      .then((blob) => {
+        image.addEventListener('load', () => URL.revokeObjectURL(image.src), { once: true });
+        image.src = URL.createObjectURL(blob);
+      })
+      .catch(() => { image.alt = "This photo didn't load. Don't approve it unseen."; });
+    return [image, el('p', [dog.dog, dog.breed].filter(Boolean).join(', ')), el('p', dog.owner && `Sent in by ${dog.owner}`)];
+  }],
+  ['The bar', '/api/bar/admin', (post) => [
+    el('p', post.text),
+    el('p', `${post.name} on ${post.brand}${post.rating ? `, ${post.rating} out of 5` : ', reply'}`),
+  ]],
+];
+
+function row(url, content, id, actions) {
+  const item = el('article');
+  item.append(...content);
   for (const [action, label] of actions) {
-    const button = document.createElement('button');
+    const button = el('button', label);
     button.type = 'button';
-    button.textContent = label;
     button.addEventListener('click', async () => {
       for (const other of item.querySelectorAll('button')) other.disabled = true;
-      try { await call({ id: post.id, action }); await load(); } catch (error) {
+      try { await call(url, { id, action }); await load(); } catch (error) {
         note.textContent = error.message;
         for (const other of item.querySelectorAll('button')) other.disabled = false;
       }
@@ -39,15 +61,18 @@ function row(post, actions) {
 }
 
 async function load() {
-  const { waiting, pending, posts } = await call();
-  note.textContent = `${waiting} waiting, ${posts.length} live`;
-  const heading = document.createElement('h2');
-  heading.textContent = 'Live now';
-  list.replaceChildren(
-    ...pending.map((post) => row(post, [['approve', 'Approve'], ['reject', 'Reject']])),
-    heading,
-    ...posts.toReversed().map((post) => row(post, [['remove', 'Remove']])),
-  );
+  const all = await Promise.all(QUEUES.map(([, url]) => call(url)));
+  note.textContent = '';
+  queues.replaceChildren(...QUEUES.flatMap(([title, url, content], i) => {
+    const { waiting, pending, posts } = all[i];
+    return [
+      el('h2', title),
+      el('p', `${waiting} waiting, ${posts.length} live`),
+      ...pending.map((post) => row(url, content(post), post.id, [['approve', 'Approve'], ['reject', 'Reject']])),
+      ...(posts.length ? [el('h3', 'Live now')] : []),
+      ...posts.toReversed().map((post) => row(url, content(post), post.id, [['remove', 'Remove']])),
+    ];
+  }));
 }
 
 form.addEventListener('submit', async (event) => {

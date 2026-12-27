@@ -272,13 +272,13 @@ ${bar.posting ? `<section class="band talk" id="talk">
 
 page({
   file: 'moderate.html',
-  title: 'Moderate the bar | Tastefully Inappropriate',
+  title: 'Moderate | Tastefully Inappropriate',
   description: 'For the staff.',
   head: '<meta name="robots" content="noindex">\n',
   script: 'moderate.js',
   body: `<section class="band talk">
   <div>
-    <h1 class="page-title">Behind the bar</h1>
+    <h1 class="page-title">Behind the scenes</h1>
     <form id="key-form"><label for="key">Moderation key</label><input id="key" name="key" type="password" autocomplete="current-password" required><button type="submit">Open</button></form>
     <p id="note" role="status"></p>
     <div id="queue"></div>
@@ -412,6 +412,7 @@ page({
 
 page({
   file: 'goldens.html',
+  script: 'dogs.js',
   title: 'Golden retrievers | Tastefully Inappropriate',
   description: 'Golden retriever facts, health checks to ask a breeder about, and cookout foods to keep away from the dog.',
   body: `<section class="band">
@@ -427,6 +428,27 @@ page({
   <div class="dogs">
     ${goldens.photos.map((d) => `<figure><img src="images/dogs/${d.file}.webp" width="${d.size.split('x')[0]}" height="${d.size.split('x')[1]}" loading="lazy" alt="${esc(d.alt)}"><figcaption>${esc(d.caption)}</figcaption></figure>`).join('\n    ')}
   </div>
+</section>
+<section class="band" id="yours" hidden>
+  <h2>Now show us yours</h2>
+  <p>Goldens get in on looks. Every other dog is welcome too.</p>
+  <div class="dogs" id="dog-feed"></div>
+  <form id="dog-form" hidden>
+    <label for="photo">Your dog's photo</label>
+    <input id="photo" name="photo" type="file" accept="image/*" required>
+    <img id="dog-preview" alt="The photo you picked" hidden>
+    <label for="dog">Dog's name</label>
+    <input id="dog" name="dog" maxlength="40" autocomplete="off" required>
+    <label for="breed">Breed, or best guess (optional)</label>
+    <input id="breed" name="breed" maxlength="40" autocomplete="off">
+    <label for="owner">Your first name (optional)</label>
+    <input id="owner" name="owner" maxlength="40" autocomplete="given-name">
+    <div class="skip" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" name="agree" required> <span>I'm 18 or older, this photo is mine to share, and you can show it on this website.</span></label>
+    <p class="fine">We check every photo before it goes up. Just the dog, please: no people, addresses or license plates. We remove location data from the photo. Want yours taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
+    <button type="submit">Send it in</button>
+    <p id="dog-result" role="status"></p>
+  </form>
 </section>
 <img class="wide" src="images/dogs/leap.webp" width="1600" height="515" loading="lazy" alt="A golden retriever in midair, leaping after a tennis ball">
 <section class="band" id="breed">

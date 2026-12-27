@@ -2,7 +2,8 @@
 export function memoryStore() {
   const data = new Map();
   return {
-    get: async (key) => (data.has(key) ? JSON.parse(data.get(key)) : null),
+    get: async (key, { type } = {}) => (!data.has(key) ? null : type === 'json' ? JSON.parse(data.get(key)) : data.get(key)),
+    set: async (key, value) => { data.set(key, value); },
     setJSON: async (key, value) => { data.set(key, JSON.stringify(value)); },
     delete: async (key) => { data.delete(key); },
     list: async ({ prefix }) => ({ blobs: [...data.keys()].filter((key) => key.startsWith(prefix)).map((key) => ({ key })) }),

@@ -3,10 +3,10 @@
 import { randomUUID, createHash, timingSafeEqual } from 'node:crypto';
 
 const MAX_PENDING = 500;
-const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-const clean = (value, max) => (typeof value === 'string' ? value.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').trim().slice(0, max + 1) : '');
+export const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+export const clean = (value, max) => (typeof value === 'string' ? value.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').trim().slice(0, max + 1) : '');
 const digest = (value) => createHash('sha256').update(value).digest();
-const approvedPosts = async (store) => (await store.get('approved', { type: 'json' })) ?? [];
+export const approvedPosts = async (store) => (await store.get('approved', { type: 'json' })) ?? [];
 
 export function brandIds(bar) {
   return new Set([...bar.bourbon, ...bar.tequila].map((brand) => brand.id));
@@ -57,10 +57,17 @@ export async function addPost(store, req, brands) {
   return json({ ok: true }, 202);
 }
 
-export async function moderate(store, req, adminKey) {
+// The reply to send if the key isn't set up, or the request doesn't have it. Null when all is well.
+export function keyProblem(adminKey, req) {
   if (!adminKey || adminKey.length < 16) return json({ error: 'Set BAR_ADMIN_KEY (16+ characters) in Netlify first.' }, 503);
+  if (!req) return null;
   const given = (req.headers.get('authorization') ?? '').replace(/^Bearer /, '');
-  if (!timingSafeEqual(digest(given), digest(adminKey))) return json({ error: 'Wrong key.' }, 401);
+  return timingSafeEqual(digest(given), digest(adminKey)) ? null : json({ error: 'Wrong key.' }, 401);
+}
+
+export async function moderate(store, req, adminKey) {
+  const problem = keyProblem(adminKey, req);
+  if (problem) return problem;
 
   if (req.method === 'GET') {
     const { blobs } = await store.list({ prefix: 'pending/' });

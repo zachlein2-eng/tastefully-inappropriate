@@ -3,11 +3,14 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { addPost, brandIds, moderate, readBar } from '../server/bar.mjs';
+import { addDog, moderateDogs, readDogs, readPhoto } from '../server/dogs.mjs';
 import { memoryStore } from './memory-store.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const port = Number(process.env.PORT) || 8123;
 const store = memoryStore();
+const dogs = memoryStore();
+const KEY = process.env.BAR_ADMIN_KEY ?? 'local-moderation-key';
 const brands = brandIds(JSON.parse(await readFile(join(root, 'content/bar.json'), 'utf8')));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png' };
 
@@ -20,9 +23,13 @@ createServer(async (req, res) => {
       const request = new Request(url, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
       const reply = url.pathname === '/api/bar' ? await readBar(store)
         : url.pathname === '/api/bar/posts' ? await addPost(store, request, brands)
-        : await moderate(store, request, 'local-moderation-key');
+        : url.pathname === '/api/bar/admin' ? await moderate(store, request, KEY)
+        : url.pathname === '/api/dogs' ? await readDogs(dogs, KEY)
+        : url.pathname === '/api/dogs/posts' ? await addDog(dogs, request, KEY)
+        : url.pathname === '/api/dogs/admin' ? await moderateDogs(dogs, request, KEY)
+        : await readPhoto(dogs, url.pathname.replace('/api/dogs/photo/', ''));
       res.writeHead(reply.status, Object.fromEntries(reply.headers));
-      return res.end(await reply.text());
+      return res.end(Buffer.from(await reply.arrayBuffer()));
     }
     const file = resolve(root, `.${decodeURIComponent(url.pathname)}`, url.pathname.endsWith('/') ? 'index.html' : '');
     if (!file.startsWith(root + sep)) throw new Error('outside');

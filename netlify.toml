@@ -1,4 +1,4 @@
-# The built pages plus three small functions for The Bar.
+# The built pages plus the small functions for The Bar and the dog photos.
 [build]
   publish = "."
   command = "node build.mjs"

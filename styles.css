@@ -120,6 +120,7 @@ button:disabled{opacity:.6;cursor:default}
 #bar-feed article,#queue article{padding:20px 0;border-bottom:1px solid #ead6b055}
 #bar-feed p,#queue p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-line}
 #queue button{margin:6px 10px 0 0}
+#queue h2:not(:first-child),#queue h3{margin-top:36px}
 .by{font-size:16px;opacity:.85}
 .reply{margin:14px 0 14px 20px;padding-left:16px;border-left:2px solid var(--amber)}
 
@@ -138,10 +139,17 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #pack{background:var(--wood)}
 .dogs{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 20px;margin-top:36px}
 .dogs figure{margin:0;grid-column:span 2}
-.dogs figure:nth-child(-n+2){grid-column:span 3}
+#pack figure:nth-child(-n+2){grid-column:span 3}
 .dogs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.dogs figure:nth-child(-n+2) img{aspect-ratio:4/3}
-.dogs figcaption{margin-top:10px}
+#pack figure:nth-child(-n+2) img{aspect-ratio:4/3}
+.dogs figcaption{margin-top:10px;overflow-wrap:anywhere}
+#dog-feed:empty{display:none}
+#dog-form{max-width:560px}
+#dog-form .check{align-items:flex-start;margin-top:22px}
+#dog-form .check input{flex:none}
+#dog-preview,#queue img{display:block;width:auto;max-width:100%;height:auto;max-height:340px;margin-top:14px}
+#dog-preview[hidden]{display:none}
+#dog-form button{margin-top:20px}
 #find{background:var(--wood)}
 #awards,#coming,#breed{background:var(--paper);color:var(--black)}
 dl{margin:28px 0 0}
@@ -185,7 +193,7 @@ footer p{margin:0}
 @media(max-width:700px){
   .dogs{gap:24px 12px}
   .dogs figure{grid-column:span 3}
-  .dogs figure:nth-child(-n+2){grid-column:1/-1}
+  #pack figure:nth-child(-n+2){grid-column:1/-1}
   .cards{grid-template-columns:1fr 1fr}
   .lead,.grid,.about,#follow ul,.rooms,.news,.shelves,.talk{grid-template-columns:1fr}
   .flip img{order:0}
