@@ -9,7 +9,6 @@ node build.mjs
 ```
 
 - **Add a story:** copy a file in `content/stories/`, edit it, add its name to `ORDER` in `build.mjs`, then build.
-- **Add a one-liner:** add it to `content/lines.json`, then build.
 - **Change the look:** edit `styles.css`. Colors are on the first line.
 
 Commit the built pages too. They are what the web host serves.
@@ -44,7 +43,13 @@ Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the
 
 Visitors can send in photos of their own dogs. The form stays hidden until `BAR_ADMIN_KEY` is set in Netlify (see The bar). Photos are shrunk, stripped of location data and kept in Netlify Blobs, not in this repository. Nothing appears until you approve it at `/moderate.html`, where you can also take a photo down.
 
+## Travel and stocks
+
+Destinations are in `content/travel.json` and stock picks are in `content/stocks.json`. Change the `updated` date when you check the numbers again. Keep the risks and the Anthropic disclosure on the stocks page.
+
 ## Sports
+
+The calendar on the sports page is in `content/calendar.json`. Anything with an `until` date, here or in the gaming and tech files, hides itself the day after.
 
 Scores come straight from ESPN's public scoreboard feed. ESPN doesn't document or guarantee it.
 

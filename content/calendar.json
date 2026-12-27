@@ -1,0 +1,11 @@
+[
+  {"date": "January 1", "until": "2027-01-01", "name": "College football quarterfinals", "note": "Iowa and Notre Dame, BYU and Georgia, Texas and Wake Forest", "url": "https://www.foxsports.com/stories/college-football/2026-27-college-football-playoff-schedule-dates-times-tv-info-locations"},
+  {"date": "January 10", "until": "2027-01-10", "name": "Last day of the NFL regular season", "note": "Your fantasy league is already over", "url": "https://operations.nfl.com/gameday/nfl-schedule/2026-important-nfl-dates"},
+  {"date": "January 14 and 15", "until": "2027-01-15", "name": "College football semifinals", "note": "Orange Bowl, then Sugar Bowl", "url": "https://www.foxsports.com/stories/college-football/2026-27-college-football-playoff-schedule-dates-times-tv-info-locations"},
+  {"date": "January 16 to 18", "until": "2027-01-18", "name": "NFL wild card weekend", "note": "Six games in three days", "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NFL_playoffs"},
+  {"date": "January 23 and 24", "until": "2027-01-24", "name": "NFL divisional round", "note": "Cancel brunch", "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NFL_playoffs"},
+  {"date": "January 25", "until": "2027-01-25", "name": "College football championship", "note": "Allegiant Stadium, Las Vegas. On a Monday", "url": "https://www.foxsports.com/stories/college-football/2026-27-college-football-playoff-schedule-dates-times-tv-info-locations"},
+  {"date": "January 31", "until": "2027-01-31", "name": "NFL conference championships", "note": "Two games, one couch", "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NFL_playoffs"},
+  {"date": "February 14", "until": "2027-02-14", "name": "Super Bowl LXI", "note": "SoFi Stadium. Also Valentine's Day. Good luck", "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_NFL_playoffs"},
+  {"date": "February 21", "until": "2027-02-21", "name": "Daytona 500", "note": "Daytona International Speedway", "url": "https://www.nascar.com/news-media/2026/12/10/nascar-reveals-initial-on-track-schedule-for-2027-daytona-speedweeks/"}
+]
