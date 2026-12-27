@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'buy-a-classic-car', 'bourbon-explained', 'albums-with-no-skips',
+  'buy-a-classic-car', 'bourbon-explained', 'so-you-want-a-golden-retriever', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
   'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date',
 ];
@@ -31,6 +31,7 @@ const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filte
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
+const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
 const pit = JSON.parse(readFileSync('content/pit.json', 'utf8'));
 const lines = JSON.parse(readFileSync('content/lines.json', 'utf8'));
 
@@ -62,6 +63,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}sports.html">Sports</a>
     <a href="${root}tech.html">Tech</a>
     <a href="${root}gaming.html">Gaming</a>
+    <a href="${root}goldens.html">Goldens</a>
     <a href="${root}group-chat.html">Group chat</a>
     <a href="${root}about.html">About</a>
   </nav>
@@ -116,7 +118,7 @@ const small = (s, root = '') => `<article>
 page({
   file: 'index.html',
   title: 'Tastefully Inappropriate',
-  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, gaming, travel and relationships for men who know better and do it anyway.',
+  description: 'Good taste. Bad influence. Cars, bourbon, barbecue, music, sports, tech, gaming, dogs, travel and relationships for men who know better and do it anyway.',
   body: `<h1>
   <picture>
     <source media="(max-width: 700px)" srcset="images/badge.webp" width="1254" height="1254">
@@ -137,6 +139,7 @@ page({
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
   <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
   <a class="band" href="gaming.html"><b>Get the GTA 6 news</b><span>What's real, what's rumor, and the big games coming next.</span></a>
+  <a class="band" href="goldens.html"><b>Pet the dog</b><span>Golden retrievers. The one thing here nobody argues about.</span></a>
 </section>
 <section class="band" id="lines">
   <div class="top">
@@ -269,13 +272,13 @@ ${bar.posting ? `<section class="band talk" id="talk">
 
 page({
   file: 'moderate.html',
-  title: 'Moderate the bar | Tastefully Inappropriate',
+  title: 'Moderate | Tastefully Inappropriate',
   description: 'For the staff.',
   head: '<meta name="robots" content="noindex">\n',
   script: 'moderate.js',
   body: `<section class="band talk">
   <div>
-    <h1 class="page-title">Behind the bar</h1>
+    <h1 class="page-title">Behind the scenes</h1>
     <form id="key-form"><label for="key">Moderation key</label><input id="key" name="key" type="password" autocomplete="current-password" required><button type="submit">Open</button></form>
     <p id="note" role="status"></p>
     <div id="queue"></div>
@@ -403,6 +406,78 @@ page({
   <h2>Also in gaming</h2>
   <div class="news">
     ${newsList(gaming.news)}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'goldens.html',
+  script: 'dogs.js',
+  title: 'Golden retrievers | Tastefully Inappropriate',
+  description: 'Golden retriever facts, health checks to ask a breeder about, and cookout foods to keep away from the dog.',
+  body: `<section class="band">
+  <h1 class="page-title">The goldens</h1>
+  <p>Good taste, bad influence, zero personal space.</p>
+  <img class="wide" src="images/dogs/stairs.webp" width="1600" height="805" alt="Two golden retrievers lying together at the foot of the stairs, one with a tennis ball">
+  <div class="grid pit-stories">
+    ${stories.filter((s) => s.topic === 'Dogs').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="pack">
+  <h2>Meet the management</h2>
+  <div class="dogs">
+    ${goldens.photos.map((d) => `<figure><img src="images/dogs/${d.file}.webp" width="${d.size.split('x')[0]}" height="${d.size.split('x')[1]}" loading="lazy" alt="${esc(d.alt)}"><figcaption>${esc(d.caption)}</figcaption></figure>`).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="yours" hidden>
+  <h2>Now show us yours</h2>
+  <p>Goldens get in on looks. Every other dog is welcome too.</p>
+  <div class="dogs" id="dog-feed"></div>
+  <form id="dog-form" hidden>
+    <label for="photo">Your dog's photo</label>
+    <input id="photo" name="photo" type="file" accept="image/*" required>
+    <img id="dog-preview" alt="The photo you picked" hidden>
+    <label for="dog">Dog's name</label>
+    <input id="dog" name="dog" maxlength="40" autocomplete="off" required>
+    <label for="breed">Breed, or best guess (optional)</label>
+    <input id="breed" name="breed" maxlength="40" autocomplete="off">
+    <label for="owner">Your first name (optional)</label>
+    <input id="owner" name="owner" maxlength="40" autocomplete="given-name">
+    <div class="skip" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check"><input type="checkbox" name="agree" required> <span>I'm 18 or older, this photo is mine to share, and you can show it on this website.</span></label>
+    <p class="fine">We check every photo before it goes up. Just the dog, please: no people, addresses or license plates. We remove location data from the photo. Want yours taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
+    <button type="submit">Send it in</button>
+    <p id="dog-result" role="status"></p>
+  </form>
+</section>
+<img class="wide" src="images/dogs/leap.webp" width="1600" height="515" loading="lazy" alt="A golden retriever in midair, leaping after a tennis ball">
+<section class="band" id="breed">
+  <h2>The dog on paper</h2>
+  <dl>
+    ${goldens.facts.map((f) => `<div><dt>${esc(f.kind)}</dt><dd>${esc(f.name)} <small><a href="${esc(f.url)}">${esc(f.note)}</a></small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band">
+  <h2>Keep it off his plate</h2>
+  <p>He will tell you he's allowed. He is lying.</p>
+  <ul class="woods">
+    ${goldens.cookout.map((f) => `<li><h3>${esc(f.name)}</h3><p>${esc(f.note)}</p></li>`).join('\n    ')}
+  </ul>
+  <p class="fine">If he eats any of these, call your vet or <a href="tel:+18884264435">ASPCA Poison Control at (888) 426-4435</a> right away. A fee may apply. From the <a href="https://www.akc.org/expert-advice/nutrition/hazardous-cookout-food/">American Kennel Club</a> and the <a href="https://www.aspca.org/news/be-lookout-your-cookout">ASPCA</a>. This list isn't complete.</p>
+</section>
+<section class="band" id="find">
+  <h2>Bring one home</h2>
+  <div class="news">
+    <article>
+      <h2>From a rescue</h2>
+      <p>The Golden Retriever Club of America lists rescue groups by state.</p>
+      <p><a href="https://grca.org/find-a-golden/care-grca-committee-to-assist-rescue-efforts/">Find a rescue</a></p>
+    </article>
+    <article>
+      <h2>From a breeder</h2>
+      <p>Ask to see hip, elbow, eye and heart results for both parents, then check them yourself.</p>
+      <p><a href="https://grca.org/about-the-breed/health-research/health-screenings-for-the-parents-of-a-litter/">What to ask for</a></p>
+    </article>
   </div>
 </section>`,
 });

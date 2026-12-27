@@ -1,6 +1,6 @@
 # Tastefully Inappropriate
 
-A men's lifestyle and entertainment site: cars, bourbon, barbecue, music, sports, tech, gaming, travel and relationships. Good taste, bad influence.
+A men's lifestyle and entertainment site: cars, bourbon, barbecue, music, sports, tech, gaming, dogs, travel and relationships. Good taste, bad influence.
 
 The pages are plain HTML, built from `content/` with Node and no packages:
 
@@ -37,6 +37,12 @@ News and awards are in `content/tech.json`. Give every item a date and a source 
 ## Gaming
 
 GTA 6 status and news, other gaming news and release dates are in `content/gaming.json`. Keep rumors labeled as rumors, give every item a date and a source link, and change `updated` when you edit it. It does not update itself.
+
+## Goldens
+
+Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the photo captions. Photos are in `images/dogs/`. This repository is public, so remove location data from a photo before adding it. The food list is safety advice, so check it against the ASPCA or a vet before changing it.
+
+Visitors can send in photos of their own dogs. The form stays hidden until `BAR_ADMIN_KEY` is set in Netlify (see The bar). Photos are shrunk, stripped of location data and kept in Netlify Blobs, not in this repository. Nothing appears until you approve it at `/moderate.html`, where you can also take a photo down.
 
 ## Sports
 

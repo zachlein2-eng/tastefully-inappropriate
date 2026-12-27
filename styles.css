@@ -84,14 +84,13 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 #follow b{display:block;font-size:34px}
 #follow span{overflow-wrap:anywhere}
 
-.rooms{display:grid;grid-template-columns:repeat(6,1fr)}
-.rooms a{grid-column:span 2}
-.rooms a:nth-child(n+4){grid-column:span 3}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr)}
 .rooms a{display:block;padding-inline:max(3vw,20px);background:var(--red);color:#fff;text-decoration:none}
 .rooms a+a{background:var(--amber);color:var(--black)}
 .rooms a+a+a{background:var(--wood);color:var(--paper)}
 .rooms a+a+a+a{background:var(--black)}
 .rooms a+a+a+a+a{background:var(--red);color:#fff}
+.rooms a+a+a+a+a+a{background:var(--amber);color:var(--black)}
 .rooms b{display:block;font-size:clamp(34px,3vw,46px)}
 .rooms a:hover b{text-decoration:underline;text-decoration-thickness:4px}
 
@@ -121,6 +120,7 @@ button:disabled{opacity:.6;cursor:default}
 #bar-feed article,#queue article{padding:20px 0;border-bottom:1px solid #ead6b055}
 #bar-feed p,#queue p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-line}
 #queue button{margin:6px 10px 0 0}
+#queue h2:not(:first-child),#queue h3{margin-top:36px}
 .by{font-size:16px;opacity:.85}
 .reply{margin:14px 0 14px 20px;padding-left:16px;border-left:2px solid var(--amber)}
 
@@ -134,7 +134,24 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #gta{background:var(--red);color:#fff}
 #gta .page-title::after{background:var(--black)}
 #gta dl div{border-color:#fff}
-#awards,#coming{background:var(--paper);color:var(--black)}
+.wide{display:block;width:100%;height:auto}
+.band .wide{margin-top:32px}
+#pack{background:var(--wood)}
+.dogs{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 20px;margin-top:36px}
+.dogs figure{margin:0;grid-column:span 2}
+#pack figure:nth-child(-n+2){grid-column:span 3}
+.dogs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+#pack figure:nth-child(-n+2) img{aspect-ratio:4/3}
+.dogs figcaption{margin-top:10px;overflow-wrap:anywhere}
+#dog-feed:empty{display:none}
+#dog-form{max-width:560px}
+#dog-form .check{align-items:flex-start;margin-top:22px}
+#dog-form .check input{flex:none}
+#dog-preview,#queue img{display:block;width:auto;max-width:100%;height:auto;max-height:340px;margin-top:14px}
+#dog-preview[hidden]{display:none}
+#dog-form button{margin-top:20px}
+#find{background:var(--wood)}
+#awards,#coming,#breed{background:var(--paper);color:var(--black)}
 dl{margin:28px 0 0}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px solid var(--black)}
 dt{font-weight:600;white-space:nowrap}
@@ -174,7 +191,9 @@ footer p{margin:0}
 @media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr}.story aside{display:none}}
 @media(max-width:900px){.news.three{grid-template-columns:1fr}}
 @media(max-width:700px){
-  .rooms a,.rooms a:nth-child(n+4){grid-column:auto}
+  .dogs{gap:24px 12px}
+  .dogs figure{grid-column:span 3}
+  #pack figure:nth-child(-n+2){grid-column:1/-1}
   .cards{grid-template-columns:1fr 1fr}
   .lead,.grid,.about,#follow ul,.rooms,.news,.shelves,.talk{grid-template-columns:1fr}
   .flip img{order:0}
