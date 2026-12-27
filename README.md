@@ -46,6 +46,8 @@ Visitors can send in photos of their own dogs. The form stays hidden until `BAR_
 
 ## Sports
 
+The calendar on the sports page is in `content/calendar.json`. Anything with an `until` date, here or in the gaming and tech files, hides itself the day after.
+
 Scores come straight from ESPN's public scoreboard feed. ESPN doesn't document or guarantee it.
 
 Referral links go in `content/sportsbooks.json`. A sportsbook appears only once its `url` is filled in, and the ad disclosure appears with it.
