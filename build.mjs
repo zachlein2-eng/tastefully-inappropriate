@@ -479,13 +479,14 @@ page({
   body: `<section class="band">
   <h1 class="page-title">The goldens</h1>
   <p>Good taste, bad influence, zero personal space.</p>
-  <img class="wide" src="images/dogs/stairs.webp" width="1600" height="805" alt="Two golden retrievers lying together at the foot of the stairs, one with a tennis ball">
+  <figure class="hero-dogs"><img class="wide" src="images/dogs/stairs.webp" width="1600" height="805" alt="Boomer and Sooner, two golden retrievers, lying together at the foot of the stairs, one with a tennis ball"><figcaption>Boomer and Sooner. The ball is not up for discussion.</figcaption></figure>
   <div class="grid pit-stories">
     ${stories.filter((s) => s.topic === 'Dogs').map((s) => small(s)).join('\n    ')}
   </div>
 </section>
 <section class="band" id="pack">
   <h2>Meet the management</h2>
+  <p>Boomer and Sooner run the place. We just pay for it.</p>
   <div class="dogs">
     ${goldens.photos.map((d) => `<figure><img src="images/dogs/${d.file}.webp" width="${d.size.split('x')[0]}" height="${d.size.split('x')[1]}" loading="lazy" alt="${esc(d.alt)}"><figcaption>${esc(d.caption)}</figcaption></figure>`).join('\n    ')}
   </div>

@@ -140,6 +140,8 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #gta dl div{border-color:#fff}
 .wide{display:block;width:100%;height:auto}
 .band .wide{margin-top:32px}
+.hero-dogs{margin:0}
+.hero-dogs figcaption{margin-top:10px}
 #pack{background:var(--wood)}
 .dogs{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 20px;margin-top:36px}
 .dogs figure{margin:0;grid-column:span 2}
