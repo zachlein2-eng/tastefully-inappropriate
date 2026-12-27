@@ -6,3 +6,9 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# The group chat page was removed. Old links go to the stories.
+[[redirects]]
+  from = "/group-chat.html"
+  to = "/stories.html"
+  status = 301
