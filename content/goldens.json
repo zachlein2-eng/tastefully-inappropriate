@@ -1,4 +1,14 @@
 {
+  "photos": [
+    {"file": "trio", "size": "1100x825", "alt": "Three golden retrievers sitting in a row, dressed as a taco, in a sombrero and in a cowboy hat", "caption": "Dinner, the entertainment and the law."},
+    {"file": "splash", "size": "1000x750", "alt": "A wet golden retriever running off the edge of a pool while another watches", "caption": "He was told to wait."},
+    {"file": "wet-dog", "size": "800x1000", "alt": "A soaked golden retriever holding two tennis balls in his mouth", "caption": "One ball is for amateurs."},
+    {"file": "table", "size": "800x1000", "alt": "A golden retriever resting his chin on a stone table", "caption": "Last call hit him hard."},
+    {"file": "upside-down", "size": "800x1000", "alt": "A golden retriever asleep on his back on a leather couch", "caption": "The couch is his. You may stand."},
+    {"file": "pile", "size": "750x937", "alt": "A golden retriever asleep on top of another one, who is awake", "caption": "One of them agreed to this."},
+    {"file": "blanket", "size": "800x1000", "alt": "A golden retriever asleep against a patterned blanket", "caption": "Somebody bought this blanket for guests."},
+    {"file": "pillow", "size": "800x1000", "alt": "A golden retriever curled up asleep on a couch", "caption": "Recovering from a full day of naps."}
+  ],
   "facts": [
     {"kind": "Popularity", "name": "No. 3 in America", "note": "American Kennel Club, 2025 rankings", "url": "https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-2025/"},
     {"kind": "Weight", "name": "55 to 75 pounds", "note": "Males run bigger, by the breed standard", "url": "https://grca.org/about-grca/akc-breed-standard/"},

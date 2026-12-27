@@ -40,7 +40,7 @@ GTA 6 status and news, other gaming news and release dates are in `content/gamin
 
 ## Goldens
 
-Breed facts and the unsafe cookout foods are in `content/goldens.json`. The food list is safety advice, so check it against the ASPCA or a vet before changing it.
+Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the photo captions. Photos are in `images/dogs/`. This repository is public, so remove location data from a photo before adding it. The food list is safety advice, so check it against the ASPCA or a vet before changing it.
 
 ## Sports
 

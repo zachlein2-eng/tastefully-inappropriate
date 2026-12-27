@@ -417,10 +417,18 @@ page({
   body: `<section class="band">
   <h1 class="page-title">The goldens</h1>
   <p>Good taste, bad influence, zero personal space.</p>
+  <img class="wide" src="images/dogs/stairs.webp" width="1600" height="805" alt="Two golden retrievers lying together at the foot of the stairs, one with a tennis ball">
   <div class="grid pit-stories">
     ${stories.filter((s) => s.topic === 'Dogs').map((s) => small(s)).join('\n    ')}
   </div>
 </section>
+<section class="band" id="pack">
+  <h2>Meet the management</h2>
+  <div class="dogs">
+    ${goldens.photos.map((d) => `<figure><img src="images/dogs/${d.file}.webp" width="${d.size.split('x')[0]}" height="${d.size.split('x')[1]}" loading="lazy" alt="${esc(d.alt)}"><figcaption>${esc(d.caption)}</figcaption></figure>`).join('\n    ')}
+  </div>
+</section>
+<img class="wide" src="images/dogs/leap.webp" width="1600" height="515" loading="lazy" alt="A golden retriever in midair, leaping after a tennis ball">
 <section class="band" id="breed">
   <h2>The dog on paper</h2>
   <dl>
