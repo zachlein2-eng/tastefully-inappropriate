@@ -9,7 +9,6 @@ node build.mjs
 ```
 
 - **Add a story:** copy a file in `content/stories/`, edit it, add its name to `ORDER` in `build.mjs`, then build.
-- **Add a one-liner:** add it to `content/lines.json`, then build.
 - **Change the look:** edit `styles.css`. Colors are on the first line.
 
 Commit the built pages too. They are what the web host serves.
