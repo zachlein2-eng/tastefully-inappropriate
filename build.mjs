@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'crispy-wings-no-fryer',
+  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -32,6 +32,8 @@ const bar = JSON.parse(readFileSync('content/bar.json', 'utf8'));
 const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filter((book) => book.url);
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
 const calendar = JSON.parse(readFileSync('content/calendar.json', 'utf8'));
+const travel = JSON.parse(readFileSync('content/travel.json', 'utf8'));
+const stocks = JSON.parse(readFileSync('content/stocks.json', 'utf8'));
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
@@ -64,6 +66,8 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}bar.html">The bar</a>
     <a href="${root}pit.html">The pit</a>
     <a href="${root}sports.html">Sports</a>
+    <a href="${root}travel.html">Travel</a>
+    <a href="${root}stocks.html">Stocks</a>
     <a href="${root}tech.html">Tech</a>
     <a href="${root}gaming.html">Gaming</a>
     <a href="${root}goldens.html">Goldens</a>
@@ -147,6 +151,8 @@ page({
   <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
   <a class="band" href="gaming.html"><b>Get the GTA 6 news</b><span>What's real, what's rumor, and the big games coming next.</span></a>
   <a class="band" href="goldens.html"><b>Pet the dog</b><span>Golden retrievers. The one thing here nobody argues about.</span></a>
+  <a class="band" href="travel.html"><b>Get out of the cold</b> Six warm places for the months that aren't.</a>
+  <a class="band" href="stocks.html"><b>Bet on the robots</b> Four AI stocks we like for 2027, and what could go wrong.</a>
 </section>
 <section class="band" id="lines">
   <div class="top">
@@ -384,6 +390,67 @@ const newsList = (items) => items.map((n) => `<article${until(n)}>
       <p>${esc(n.text)}</p>
       <p><a href="${esc(n.url)}">Source: ${esc(n.source)}</a></p>
     </article>`).join('\n    ');
+
+page({
+  file: 'travel.html',
+  title: 'Warm winter travel | Tastefully Inappropriate',
+  description: 'Six warm places to go this winter, with average January highs and whether you need a passport.',
+  body: `<section class="band">
+  <h1 class="page-title">Get out of the cold</h1>
+  <p>Six warm places for people who've scraped enough windshields. The big number is the average January high.</p>
+  <div class="places">
+    ${travel.places.map((p) => `<article>
+      <a class="high" href="${esc(p.weather)}" aria-label="Average January high in ${esc(p.name)}: ${esc(p.high)} Fahrenheit">${esc(p.high)}</a>
+      <div>
+        <p class="topic">${esc(p.who)}</p>
+        <h2>${esc(p.name)}</h2>
+        <p>${esc(p.text)}</p>
+        <p class="fine">${esc(p.paper)}${p.url ? `. <a href="${esc(p.url)}">${esc(p.source)}</a>` : ''}</p>
+      </div>
+    </article>`).join('\n    ')}
+  </div>
+  <p class="fine">Highs are long-term averages in Fahrenheit, so pack a layer. Tap one for its source. Key West's covers December through February. "No passport needed" means U.S. citizens flying from the mainland. Travel advisories checked ${esc(travel.updated)}. They change, so look again before you book.</p>
+</section>
+<section class="more band">
+  <h2>Before you pack</h2>
+  <div class="grid">
+    ${stories.filter((s) => s.topic === 'Travel' || s.slug === 'road-trip-rules').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'stocks.html',
+  title: 'Four AI stocks for 2027 | Tastefully Inappropriate',
+  description: 'Why we think NVDA, ANT, AVGO and GOOG could beat the market in 2027, and what could go wrong.',
+  body: `<section class="band">
+  <h1 class="page-title">Bet on the robots</h1>
+  <p>Four stocks we think can beat the market in 2027, why, and how we could end up looking stupid. Updated ${esc(stocks.updated)}.</p>
+  <p class="notice"><b>Read this first</b> This is opinion, not financial advice. Nobody knows what a stock will do next year, including us. You can lose money. We wrote this page with help from Claude, which is made by Anthropic, one of the four companies on it.</p>
+</section>
+${stocks.picks.map((p) => `<section class="band pick" id="${p.ticker.toLowerCase()}">
+  <div>
+    <h2>${p.ticker}</h2>
+    <p>${esc(p.name)}</p>
+    <p class="topic">${esc(p.line)}</p>
+  </div>
+  <div>
+    <h3>Why it could win</h3>
+    <p>${esc(p.why)}</p>
+    <h3>What could go wrong</h3>
+    <p>${esc(p.risk)}</p>
+    <p class="fine">Sources: ${p.sources.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(', ')}</p>
+  </div>
+</section>`).join('\n')}
+<section class="more band">
+  <h2>It's one bet, four times</h2>
+  <div class="text">
+    <p>These companies buy from each other. Anthropic runs on Google's chips. Broadcom helps make them. If AI spending slows, all four can fall in the same week, so owning all of them isn't the same as spreading your risk.</p>
+    <p>Beating the market is also hard. In 2025, 79% of large U.S. stock funds run by professionals <a href="${esc(stocks.spivaUrl)}">did worse than the S&amp;P 500</a>. They have better chairs than you.</p>
+    <p>So the boring rules apply. Don't use rent money. Don't borrow to buy. Don't check it at dinner. If you want advice about your own money, ask a licensed adviser, not a website with a golden retriever section.</p>
+  </div>
+</section>`,
+});
 
 page({
   file: 'tech.html',

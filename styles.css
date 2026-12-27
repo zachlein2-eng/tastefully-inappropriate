@@ -72,6 +72,23 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .text b{font:inherit;font-weight:600}
 .summary{font-size:22px;line-height:1.4;color:var(--amber)}
 .more{background:var(--wood)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(24px,4vw,56px);margin:44px 0}
+.places article{display:grid;grid-template-columns:clamp(84px,9vw,130px) 1fr;gap:20px}
+.places .high{font:clamp(70px,7.500vw,110px)/.85 "Bebas Neue",Impact,sans-serif;color:var(--amber);text-decoration:none}
+.places .high:hover{color:var(--red)}
+.places h2{font-size:clamp(30px,3vw,40px)}
+.places h2:after{content:none}
+.places p{margin:8px 0 0}
+.places .topic{margin:0 0 4px}
+.notice{max-width:44em;margin-top:28px;padding:18px 22px;background:var(--paper);color:var(--black)}
+.notice b{display:block;font-size:26px}
+.pick{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:24px clamp(24px,5vw,72px)}
+.pick:nth-child(even){background:var(--paper);color:var(--black)}
+.pick:nth-child(even) .topic{color:inherit}
+.pick h2{font-size:clamp(72px,9vw,130px)}
+.pick h3{font-size:30px;margin-top:22px}
+.pick h3:first-child{margin-top:0}
+.pick p{max-width:42em}
 .more .grid{margin-top:36px}
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
 .about img{width:100%;height:auto;mix-blend-mode:lighten}
@@ -84,13 +101,15 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 #follow b{display:block;font-size:34px}
 #follow span{overflow-wrap:anywhere}
 
-.rooms{display:grid;grid-template-columns:repeat(3,1fr)}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr)}
 .rooms a{display:block;padding-inline:max(3vw,20px);background:var(--red);color:#fff;text-decoration:none}
 .rooms a+a{background:var(--amber);color:var(--black)}
 .rooms a+a+a{background:var(--wood);color:var(--paper)}
 .rooms a+a+a+a{background:var(--black)}
-.rooms a+a+a+a+a{background:var(--red);color:#fff}
-.rooms a+a+a+a+a+a{background:var(--amber);color:var(--black)}
+.rooms a:nth-child(5){background:var(--wood)}
+.rooms a:nth-child(6){background:var(--black)}
+.rooms a:nth-child(7){background:var(--red);color:#fff}
+.rooms a:nth-child(8){background:var(--amber);color:var(--black)}
 .rooms b{display:block;font-size:clamp(34px,3vw,46px)}
 .rooms a:hover b{text-decoration:underline;text-decoration-thickness:4px}
 
@@ -189,13 +208,14 @@ td:last-child{font-weight:600;padding-right:0}
 footer.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;background:var(--wood)}
 footer p{margin:0}
 
+@media(min-width:721px) and (max-width:1100px){.rooms{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr}.story aside{display:none}}
 @media(max-width:700px){
   .dogs{gap:24px 12px}
   .dogs figure{grid-column:span 3}
   #pack figure:nth-child(-n+2){grid-column:1/-1}
   .cards{grid-template-columns:1fr 1fr}
-  .lead,.grid,.about,#follow ul,.rooms,.news,.shelves,.talk{grid-template-columns:1fr}
+  .lead,.grid,.about,#follow ul,.rooms,.places,.pick,.news,.shelves,.talk{grid-template-columns:1fr}
   .flip img{order:0}
   nav{gap:0 14px;font-size:16px}
   table{font-size:15px}
