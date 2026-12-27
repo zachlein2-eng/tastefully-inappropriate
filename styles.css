@@ -19,7 +19,7 @@ a.skip:focus{width:auto;height:auto;clip-path:none;padding:12px;background:var(-
 header.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 28px;padding-block:12px}
 .brand{font-size:28px;text-decoration:none;white-space:nowrap}
 .brand i{font:400 25px/1 "Kaushan Script",cursive;color:#ff3b2e}
-nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.45vw,24px)}
 nav a{padding:10px 0;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
 
@@ -66,6 +66,7 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .places h2:after{content:none}
 .places p{margin:8px 0 0}
 .places .topic{margin:0 0 4px}
+.diets article{grid-template-columns:clamp(112px,12vw,176px) 1fr}
 .notice{max-width:44em;margin-top:28px;padding:18px 22px;background:var(--paper);color:var(--black)}
 .notice b{display:block;font-size:26px}
 .pick{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:24px clamp(24px,5vw,72px)}
@@ -87,15 +88,14 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 #follow b{display:block;font-size:34px}
 #follow span{overflow-wrap:anywhere}
 
-.rooms{display:grid;grid-template-columns:repeat(4,1fr)}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr)}
 .rooms a{display:block;padding-inline:max(3vw,20px);background:var(--red);color:#fff;text-decoration:none}
 .rooms a+a{background:var(--amber);color:var(--black)}
 .rooms a+a+a{background:var(--wood);color:var(--paper)}
 .rooms a+a+a+a{background:var(--black)}
-.rooms a:nth-child(5){background:var(--wood)}
-.rooms a:nth-child(6){background:var(--black)}
-.rooms a:nth-child(7){background:var(--red);color:#fff}
-.rooms a:nth-child(8){background:var(--amber);color:var(--black)}
+.rooms a:nth-child(5),.rooms a:nth-child(8){background:var(--red);color:#fff}
+.rooms a:nth-child(6){background:var(--wood)}
+.rooms a:nth-child(9){background:var(--amber);color:var(--black)}
 .rooms b{display:block;font-size:clamp(34px,3vw,46px)}
 .rooms a:hover b{text-decoration:underline;text-decoration-thickness:4px}
 
@@ -157,7 +157,7 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #dog-preview[hidden]{display:none}
 #dog-form button{margin-top:20px}
 #find{background:var(--wood)}
-#awards,#coming,#breed,#calendar{background:var(--paper);color:var(--black)}
+#awards,#coming,#breed,#calendar,#week,#bahama{background:var(--paper);color:var(--black)}
 dl{margin:28px 0 0}
 [data-until][hidden]{display:none}
 .btn.all{margin-top:40px}

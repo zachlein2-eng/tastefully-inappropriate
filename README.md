@@ -43,6 +43,10 @@ Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the
 
 Visitors can send in photos of their own dogs. The form stays hidden until `BAR_ADMIN_KEY` is set in Netlify (see The bar). Photos are shrunk, stripped of location data and kept in Netlify Blobs, not in this repository. Nothing appears until you approve it at `/moderate.html`, where you can also take a photo down.
 
+## Fitness and style
+
+Workouts, the weekly plan and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`. Recheck prices when you change its `updated` date.
+
 ## Travel and stocks
 
 Destinations are in `content/travel.json` and stock picks are in `content/stocks.json`. Change the `updated` date when you check the numbers again. Keep the risks and the Anthropic disclosure on the stocks page.

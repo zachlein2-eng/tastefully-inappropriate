@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'winter-escape', 'crispy-wings-no-fryer',
+  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -26,6 +26,8 @@ for (const book of books) if (!book.url.startsWith('https://')) throw new Error(
 const calendar = JSON.parse(readFileSync('content/calendar.json', 'utf8'));
 const travel = JSON.parse(readFileSync('content/travel.json', 'utf8'));
 const stocks = JSON.parse(readFileSync('content/stocks.json', 'utf8'));
+const fitness = JSON.parse(readFileSync('content/fitness.json', 'utf8'));
+const style = JSON.parse(readFileSync('content/style.json', 'utf8'));
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
@@ -57,6 +59,8 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}bar.html">The bar</a>
     <a href="${root}pit.html">The pit</a>
     <a href="${root}sports.html">Sports</a>
+    <a href="${root}fitness.html">Fitness</a>
+    <a href="${root}style.html">Style</a>
     <a href="${root}travel.html">Travel</a>
     <a href="${root}stocks.html">Stocks</a>
     <a href="${root}tech.html">Tech</a>
@@ -138,13 +142,15 @@ page({
   <a class="band" href="goldens.html"><b>Pet the dog</b><span>Golden retrievers. The one thing here nobody argues about.</span></a>
   <a class="band" href="travel.html"><b>Get out of the cold</b> Six warm places for the months that aren't.</a>
   <a class="band" href="stocks.html"><b>Bet on the robots</b> Four AI stocks we like for 2027, and what could go wrong.</a>
+  <a class="band" href="fitness.html"><b>Get off the couch</b><span>Workouts and diets worth the trouble, minus the yelling.</span></a>
+  <a class="band" href="style.html"><b>Put on real pants</b><span>High-end office wear, and what to change into after.</span></a>
 </section>`,
 });
 
 page({
   file: 'stories.html',
   title: 'All the stories | Tastefully Inappropriate',
-  description: 'Every story: cars, drinks, food, sports, music, tech, gaming, dogs, travel and relationships.',
+  description: 'Every story: cars, drinks, food, fitness, style, sports, music, tech, gaming, dogs, travel and relationships.',
   body: `<section class="band">
   <h1 class="page-title">All the stories</h1>
   <p>Good advice, badly behaved.</p>
@@ -348,6 +354,102 @@ const newsList = (items) => items.map((n) => `<article${until(n)}>
       <p>${esc(n.text)}</p>
       <p><a href="${esc(n.url)}">Source: ${esc(n.source)}</a></p>
     </article>`).join('\n    ');
+
+const plain = (items) => items.map((n) => `<article>
+      <p class="topic">${esc(n.topic)}</p>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.text)}</p>${n.url ? `
+      <p><a href="${esc(n.url)}">Shop ${esc(n.title)}</a></p>` : ''}
+    </article>`).join('\n    ');
+
+page({
+  file: 'fitness.html',
+  title: 'Health and fitness | Tastefully Inappropriate',
+  description: 'Workouts worth doing, a simple week, and popular diets scored by the American Heart Association.',
+  body: `<section class="band">
+  <h1 class="page-title">Get off the couch</h1>
+  <p>The target is 150 minutes of moderate movement a week and two days of strength work, <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html">according to the CDC</a>. Here's how to get there without becoming insufferable.</p>
+  <div class="news">
+    ${plain(fitness.workouts)}
+  </div>
+  <p class="fine">Trend rankings are from the <a href="https://acsm.org/2027-fitness-trends/">American College of Sports Medicine's 2027 survey</a>. They show what's popular with fitness professionals, not what works best.</p>
+</section>
+<section class="band" id="week">
+  <h2>A week that works</h2>
+  <p>It meets the target. Swap days as life requires. A vigorous minute counts as two moderate ones.</p>
+  <dl>
+    ${fitness.week.map(([d, w, n]) => `<div><dt>${d}</dt><dd>${esc(w)} <small>${esc(n)}</small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band">
+  <h2>Eat like you'd like to stick around</h2>
+  <p>The big number is a score out of 100 from the American Heart Association, for how well each diet matches its advice on heart health.</p>
+  <div class="places diets">
+    ${fitness.diets.map((d) => `<article>
+      <span class="high">${d.score}</span>
+      <div>
+        <h3>${esc(d.name)}</h3>
+        <p>${esc(d.text)}</p>
+      </div>
+    </article>`).join('\n    ')}
+  </div>
+  <div class="news">
+    <article>
+      <h3>What about keto and paleo?</h3>
+      <p>They landed at the bottom of the same list. Some people do lose weight on them. Your cardiologist would still like a word about the bacon.</p>
+    </article>
+    <article>
+      <h3>And fasting?</h3>
+      <p>A 2026 review of 22 trials found it may work about as well as regular diet advice for losing weight. So it's fine if you like it. You don't have to like it.</p>
+      <p><a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD015610.pub2/full">Source: Cochrane</a></p>
+    </article>
+  </div>
+  <p class="fine">Scores are from the heart association's <a href="https://newsroom.heart.org/news/10-popular-diets-scored-for-heart-healthy-elements-some-need-improvement">2023 review of popular diets</a>. This is general information, not medical advice. Talk to your doctor before a new workout or diet, especially if you have a health condition or take medication.</p>
+</section>
+<section class="more band">
+  <h2>Keep going</h2>
+  <div class="grid">
+    ${stories.filter((s) => s.topic === 'Fitness' || s.slug === 'new-years-day-recovery').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'style.html',
+  title: "Men's style | Tastefully Inappropriate",
+  description: 'High-end clothes for the office, and leisure wear for everywhere else, led by Tommy Bahama.',
+  body: `<section class="band">
+  <h1 class="page-title">Put on real pants</h1>
+  <p>Two wardrobes. One gets you promoted. The other gets you a second margarita.</p>
+</section>
+<section class="more band">
+  <h2>For the office</h2>
+  <p>The expensive stuff, on purpose. Buy less of it and wear it for years.</p>
+  <div class="news">
+    ${plain(style.work)}
+  </div>
+</section>
+<section class="band" id="bahama">
+  <h2>For everything else: Tommy Bahama</h2>
+  <p>The official uniform of men who've stopped checking email. You used to make fun of your dad for it. He was right.</p>
+  <dl>
+    ${style.bahama.map(([n, p, t, u]) => `<div><dt>${esc(p)}</dt><dd><a href="${esc(u)}">${esc(n)}</a> <small>${esc(t)}</small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band">
+  <h2>Also off the clock</h2>
+  <div class="news">
+    ${plain(style.leisure)}
+  </div>
+  <p class="fine">Prices were checked ${esc(style.updated)}. They change, and sales happen. We don't earn anything from these links.</p>
+</section>
+<section class="more band">
+  <h2>Before you shop</h2>
+  <div class="grid">
+    ${stories.filter((s) => s.topic === 'Style' || s.slug === 'winter-escape').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
 
 page({
   file: 'travel.html',
