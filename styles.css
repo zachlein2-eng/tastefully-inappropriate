@@ -127,7 +127,6 @@ button:disabled{opacity:.6;cursor:default}
 .news{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(28px,6vw,88px);margin-top:40px}
 .news h2{font-size:clamp(32px,3.6vw,48px);transform:none;width:auto}
 .news h2::after{content:none}
-.news.three{grid-template-columns:repeat(3,1fr);gap:44px clamp(24px,4vw,56px)}
 .news p{margin:10px 0 0}
 .news .topic{margin:0 0 4px}
 dd small{display:block;font:16px/1.4 Barlow,sans-serif}
@@ -151,9 +150,11 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #dog-preview[hidden]{display:none}
 #dog-form button{margin-top:20px}
 #find{background:var(--wood)}
-#awards,#coming,#breed{background:var(--paper);color:var(--black)}
+#awards,#coming,#breed,#calendar{background:var(--paper);color:var(--black)}
 dl{margin:28px 0 0}
-dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px solid var(--black)}
+[data-until][hidden]{display:none}
+.btn.all{margin-top:40px}
+dl div:not([hidden]){display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:2px solid var(--black)}
 dt{font-weight:600;white-space:nowrap}
 dd{margin:0;text-align:right;font:clamp(27px,3.4vw,44px)/1.05 "Bebas Neue",Impact,sans-serif}
 
@@ -189,7 +190,6 @@ footer.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
 footer p{margin:0}
 
 @media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}.story{grid-template-columns:1fr}.story aside{display:none}}
-@media(max-width:900px){.news.three{grid-template-columns:1fr}}
 @media(max-width:700px){
   .dogs{gap:24px 12px}
   .dogs figure{grid-column:span 3}

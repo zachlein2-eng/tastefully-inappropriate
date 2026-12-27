@@ -3,7 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'buy-a-classic-car', 'bourbon-explained', 'so-you-want-a-golden-retriever', 'albums-with-no-skips',
+  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'crispy-wings-no-fryer',
+  'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
+  'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
   'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date',
 ];
@@ -29,6 +31,7 @@ const stories = ORDER.map((slug) => {
 const bar = JSON.parse(readFileSync('content/bar.json', 'utf8'));
 const books = JSON.parse(readFileSync('content/sportsbooks.json', 'utf8')).filter((book) => book.url);
 for (const book of books) if (!book.url.startsWith('https://')) throw new Error(`${book.name}: the link must start with https://`);
+const calendar = JSON.parse(readFileSync('content/calendar.json', 'utf8'));
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
@@ -57,7 +60,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
 <header class="band" id="top">
   <a class="brand" href="${root}index.html">Tastefully <i>Inappropriate</i></a>
   <nav aria-label="Main">
-    <a href="${root}index.html#stories">Stories</a>
+    <a href="${root}stories.html">Stories</a>
     <a href="${root}bar.html">The bar</a>
     <a href="${root}pit.html">The pit</a>
     <a href="${root}sports.html">Sports</a>
@@ -88,6 +91,9 @@ ${body}
 </body>
 </html>
 `);
+
+// Anything with an "until" date disappears for visitors the day after it (see script.js).
+const until = (item) => (item.until ? ` data-until="${esc(item.until)}"` : '');
 
 const lineList = (list) => `<ul id="line-list">
 ${list.map((l) => `    <li data-series="${l.series}"><p>${esc(l.text)}</p></li>`).join('\n')}
@@ -130,8 +136,9 @@ page({
   ${big(stories[0], 'lead')}
   ${big(stories[1], 'lead flip')}
   <div class="grid">
-    ${stories.slice(2).map((s) => small(s)).join('\n    ')}
+    ${stories.slice(2, 8).map((s) => small(s)).join('\n    ')}
   </div>
+  <a class="btn all" href="stories.html">See all ${stories.length} stories</a>
 </section>
 <section class="rooms">
   <a class="band" href="bar.html"><b>Pull up a stool</b><span>${bar.posting ? 'Rate the bourbon and tequila you actually drink. Argue about the rest.' : 'The big names in bourbon and tequila, and a few of our picks.'}</span></a>
@@ -147,6 +154,19 @@ page({
     <a class="btn" href="group-chat.html">Read them all</a>
   </div>
   ${lineList(lines.slice(0, 4))}
+</section>`,
+});
+
+page({
+  file: 'stories.html',
+  title: 'All the stories | Tastefully Inappropriate',
+  description: 'Every story: cars, drinks, food, sports, music, tech, gaming, dogs, travel and relationships.',
+  body: `<section class="band">
+  <h1 class="page-title">All the stories</h1>
+  <p>Good advice, badly behaved.</p>
+  <div class="grid pit-stories">
+    ${stories.map((s) => small(s)).join('\n    ')}
+  </div>
 </section>`,
 });
 
@@ -206,7 +226,7 @@ page({
     <p>Tastefully Inappropriate is a men's lifestyle and entertainment brand for people with decent judgment and occasional lapses.</p>
     <p>We cover the cars you can't justify, the bourbon you can, the meat worth getting up at 5 a.m. for, the records worth playing start to finish, the game, the gadgets, the trip, and what happens after dark.</p>
     <p>The advice is real. The delivery is not suitable for a staff meeting. We'd rather be useful and funny than important, and we punch at bad ideas, including our own.</p>
-    <a class="btn" href="index.html#stories">Read the stories</a>
+    <a class="btn" href="stories.html">Read the stories</a>
   </div>
   <img src="images/badge.webp" width="1254" height="1254" alt="">
 </section>`,
@@ -267,7 +287,13 @@ ${bar.posting ? `<section class="band talk" id="talk">
 </section>` : `<section class="intro band">
   <p>What are you drinking?</p>
   <a class="btn" href="https://www.instagram.com/tastefully_inappropriate/">Tell us on Instagram</a>
-</section>`}`,
+</section>`}
+<section class="more band">
+  <h2>Know before you pour</h2>
+  <div class="grid">
+    ${stories.filter((s) => ['Bourbon', 'Tequila'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
 });
 
 page({
@@ -287,7 +313,7 @@ page({
 });
 
 const LEAGUES = [['football/nfl', 'NFL'], ['football/college-football', 'College football'], ['basketball/nba', 'NBA'], ['hockey/nhl', 'NHL'], ['baseball/mlb', 'MLB']];
-const hosting = stories.find((s) => s.slug === 'hosting-the-game');
+const sportsStories = stories.filter((s) => ['super-bowl-on-valentines-day', 'hosting-the-game'].includes(s.slug));
 page({
   file: 'sports.html',
   title: 'Sports and scores | Tastefully Inappropriate',
@@ -307,10 +333,17 @@ ${books.length ? `<section class="band" id="books">
   </ul>
   <p class="fine">21 or older, and only where it's legal. Each sportsbook's terms apply. Betting costs most people money, so set a limit first. Gambling problem? Call or text 1-800-GAMBLER.</p>
 </section>
-` : ''}<section class="more band">
+` : ''}<section class="band" id="calendar">
+  <h2>Mark the calendar</h2>
+  <p>The dates worth clearing. Schedules can change, so check before you book the flight.</p>
+  <dl>
+    ${calendar.map((c) => `<div${until(c)}><dt>${esc(c.date)}</dt><dd>${esc(c.name)} <small><a href="${esc(c.url)}">${esc(c.note)}</a></small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="more band">
   <h2>Before kickoff</h2>
   <div class="grid">
-    ${small(hosting)}
+    ${sportsStories.map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });
@@ -344,7 +377,7 @@ page({
 </section>`,
 });
 
-const newsList = (items) => items.map((n) => `<article>
+const newsList = (items) => items.map((n) => `<article${until(n)}>
       ${n.topic ? `<p class="topic">${esc(n.topic)}</p>` : ''}
       <h2>${esc(n.title)}</h2>
       <p class="by">${esc(n.date)}</p>
@@ -391,7 +424,7 @@ page({
 </section>
 <section class="band">
   <h2>From Vice City</h2>
-  <div class="news three">
+  <div class="news">
     ${newsList(gaming.gta)}
   </div>
 </section>
@@ -399,13 +432,16 @@ page({
   <h2>Clear your calendar</h2>
   <p>Big releases in early 2027, from <a href="${esc(gaming.releasesUrl)}">GameSpot's schedule</a>. Dates move, so check before you book the day off.</p>
   <dl>
-    ${gaming.releases.map((g) => `<div><dt>${esc(g.date)}</dt><dd>${esc(g.name)} <small>${esc(g.on)}</small></dd></div>`).join('\n    ')}
+    ${gaming.releases.map((g) => `<div${until(g)}><dt>${esc(g.date)}</dt><dd>${esc(g.name)} <small>${esc(g.on)}</small></dd></div>`).join('\n    ')}
   </dl>
 </section>
 <section class="more band">
   <h2>Also in gaming</h2>
   <div class="news">
     ${newsList(gaming.news)}
+  </div>
+  <div class="grid">
+    ${stories.filter((s) => s.topic === 'Gaming').map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });
