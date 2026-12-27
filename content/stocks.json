@@ -1,0 +1,22 @@
+{
+  "updated": "December 27, 2026",
+  "picks": [
+    {"ticker": "NVDA", "name": "Nvidia", "line": "Sells the shovels. And the pickaxes. And the mine.",
+     "why": "Last quarter's sales were $115.8 billion, up 103% from a year earlier, and it told investors to expect about $130 billion this quarter. The stock has dropped a long way from its October high anyway. If the orders hold up, you're paying less for more.",
+     "risk": "Its best customers are building their own chips. It's counting on no data center chip sales to China, and it expects thinner profit margins this quarter. Stocks don't fall this hard for no reason.",
+     "sources": [["Nvidia's results", "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"], ["Yahoo Finance on the sell-off", "https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-15-trillion-off-wall-street-as-nvidia-sinks-to-november-low-185226768.html"]]},
+    {"ticker": "ANT", "name": "Anthropic", "line": "The new guy. Already bought a boat.",
+     "why": "It makes the Claude AI models. Sales in the first nine months of 2026 were $33.24 billion, up roughly 1,200%. It went public in November at $83 a share, and by mid-December it was trading well above that.",
+     "risk": "It has promised about $895 billion for computing power and leases, and it lost money on operations last quarter as growth slowed. Early holders can sell more shares on January 5, January 19 and February 2, with bigger batches later. It has barely been public long enough to have a bad year.",
+     "sources": [["CNBC on its filing", "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html"], ["Motley Fool on the share releases", "https://www.fool.com/investing/2026/12/14/morgan-stanley-says-anthropic-stock-could-soar-44-here-s-what-investors-need-to-know-before-303-million-shares-unlock-on-tuesday/"]]},
+    {"ticker": "AVGO", "name": "Broadcom", "line": "The quiet one who owns the building.",
+     "why": "When the giants want their own AI chips, Broadcom helps design them. AI chip sales hit $22.3 billion last quarter, up 245%, and it raised its AI sales forecast for the fiscal year to $125 billion.",
+     "risk": "It leans on a handful of buyers. Its five biggest end customers were reported at about 55% of a recent quarter's sales. If one of them cuts an order, you'll hear about it before breakfast.",
+     "sources": [["CNBC on its results", "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"], ["Yahoo Finance on its customers", "https://finance.yahoo.com/technology/ai/articles/broadcoms-google-tpu-scare-puts-131000295.html"]]},
+    {"ticker": "GOOG", "name": "Alphabet", "line": "Knows what you searched. Still likes you.",
+     "why": "Google Cloud sales rose 103% last quarter to $30.7 billion, with $561 billion of signed work still to deliver. It has its own chips, its own AI, and the search box half the planet types its symptoms into.",
+     "risk": "It missed forecasts last quarter and the stock fell about 10%. It spent more cash than it brought in, and says spending will rise significantly in 2027. AI may also be eating into search, which pays for all this.",
+     "sources": [["CNBC on its results", "https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html"], ["CNBC on search", "https://www.cnbc.com/amp/2026/10/29/alphabet-google-search-ai-earnings.html"]]}
+  ],
+  "spivaUrl": "https://www.spglobal.com/spdji/en/spiva/article/spiva-us/"
+}
