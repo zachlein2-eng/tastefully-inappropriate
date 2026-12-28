@@ -47,6 +47,10 @@ Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the
 
 Visitors can send in photos of their own dogs. The form stays hidden until `BAR_ADMIN_KEY` is set in Netlify (see The bar). Photos are shrunk, stripped of location data and kept in Netlify Blobs, not in this repository. They appear right away. To take one down, open `/moderate.html`, enter your key and choose Remove. The page takes 40 photos a day and holds 200. To close uploads, delete `BAR_ADMIN_KEY` and redeploy, but note that `/moderate.html` needs it too.
 
+## Books
+
+The book list and the lessons from *Winning* are in `content/books.json`.
+
 ## Fitness and style
 
 Workouts, the weekly plan and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`. Recheck prices when you change its `updated` date.
