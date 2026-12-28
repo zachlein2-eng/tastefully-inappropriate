@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -28,6 +28,7 @@ const travel = JSON.parse(readFileSync('content/travel.json', 'utf8'));
 const stocks = JSON.parse(readFileSync('content/stocks.json', 'utf8'));
 const fitness = JSON.parse(readFileSync('content/fitness.json', 'utf8'));
 const style = JSON.parse(readFileSync('content/style.json', 'utf8'));
+const reading = JSON.parse(readFileSync('content/books.json', 'utf8'));
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
@@ -63,6 +64,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}style.html">Style</a>
     <a href="${root}travel.html">Travel</a>
     <a href="${root}stocks.html">Stocks</a>
+    <a href="${root}books.html">Books</a>
     <a href="${root}tech.html">Tech</a>
     <a href="${root}gaming.html">Gaming</a>
     <a href="${root}goldens.html">Goldens</a>
@@ -144,13 +146,15 @@ page({
   <a class="band" href="stocks.html"><b>Bet on the robots</b> Four AI stocks we like for 2027, and what could go wrong.</a>
   <a class="band" href="fitness.html"><b>Get off the couch</b><span>Workouts and diets worth the trouble, minus the yelling.</span></a>
   <a class="band" href="style.html"><b>Put on real pants</b><span>High-end office wear, and what to change into after.</span></a>
+  <a class="band" href="books.html"><b>Read a real book</b><span>Business books worth finishing, starting with Jack Welch.</span></a>
+  <a class="band" href="about.html"><b>Meet the management</b><span>What this place is, and why it's like this.</span></a>
 </section>`,
 });
 
 page({
   file: 'stories.html',
   title: 'All the stories | Tastefully Inappropriate',
-  description: 'Every story: cars, drinks, food, fitness, style, sports, music, tech, gaming, dogs, travel and relationships.',
+  description: 'Every story: cars, drinks, food, fitness, style, books, sports, music, tech, gaming, dogs, travel and relationships.',
   body: `<section class="band">
   <h1 class="page-title">All the stories</h1>
   <p>Good advice, badly behaved.</p>
@@ -447,6 +451,43 @@ page({
   <h2>Before you shop</h2>
   <div class="grid">
     ${stories.filter((s) => s.topic === 'Style' || s.slug === 'winter-escape').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'books.html',
+  title: 'Business books every man should read | Tastefully Inappropriate',
+  description: 'Eleven business books worth finishing, starting with Winning by Jack Welch.',
+  body: `<section class="band">
+  <h1 class="page-title">Read a real book</h1>
+  <p>Eleven business books every man should read. Most of them are better than the meeting you're in.</p>
+</section>
+<section class="band pick" id="winning">
+  <div>
+    <h2>Winning</h2>
+    <p>Jack Welch, with Suzy Welch, 2005</p>
+    <p class="topic">Start here. He would insist.</p>
+  </div>
+  <div>
+    <p>Welch ran General Electric for 20 years and writes the way he ran it: short, blunt and certain. Hiring, firing, strategy, bad bosses, getting promoted. No jargon, very little hugging.</p>
+    ${reading.lessons.map(([t, x]) => `<h3>${esc(t)}</h3>
+    <p>${esc(x)}</p>`).join('\n    ')}
+    <h3>Read it with one eyebrow up</h3>
+    <p>His habit of ranking staff and cutting the bottom 10% every year is still argued about, and GE had a rough time after he left. Take the candor. Think twice about the chart.</p>
+  </div>
+</section>
+<section class="band">
+  <h2>The rest of the shelf</h2>
+  <div class="news">
+    ${plain(reading.books)}
+  </div>
+  <p class="fine">Our picks, in no particular order. Years are for the first edition. Buy them anywhere, or try the library, which is free and has chairs.</p>
+</section>
+<section class="more band">
+  <h2>Before you start another one</h2>
+  <div class="grid">
+    ${stories.filter((s) => ['Books', 'Tech'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });
