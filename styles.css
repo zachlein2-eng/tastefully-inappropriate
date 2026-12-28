@@ -19,7 +19,7 @@ a.skip:focus{width:auto;height:auto;clip-path:none;padding:12px;background:var(-
 header.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 28px;padding-block:12px}
 .brand{font-size:28px;text-decoration:none;white-space:nowrap}
 .brand i{font:400 25px/1 "Kaushan Script",cursive;color:#ff3b2e}
-nav{display:flex;flex-wrap:wrap;gap:0 clamp(12px,1.25vw,24px)}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(11px,1vw,22px);font-size:clamp(16px,1.3vw,18px)}
 nav a{padding:10px 0;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
 
@@ -134,6 +134,11 @@ button:disabled{opacity:.6;cursor:default}
 .news h2::after{content:none}
 .news p{margin:10px 0 0}
 .news .topic{margin:0 0 4px}
+.records{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px clamp(28px,4vw,60px)}
+.records li{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start}
+.records svg{display:block;width:100%}
+.records p{margin:4px 0 0}
+#albums{background:var(--paper);color:var(--black)}
 .cover{display:block;height:auto;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .pick .cover{width:min(100%,270px);margin:26px 0 20px}
 .shelf h3 a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--red)}

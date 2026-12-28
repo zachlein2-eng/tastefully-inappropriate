@@ -65,6 +65,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}travel.html">Travel</a>
     <a href="${root}stocks.html">Stocks</a>
     <a href="${root}books.html">Books</a>
+    <a href="${root}music.html">Music</a>
     <a href="${root}tech.html">Tech</a>
     <a href="${root}gaming.html">Gaming</a>
     <a href="${root}goldens.html">Goldens</a>
@@ -148,7 +149,7 @@ page({
   <a class="band" href="fitness.html"><b>Get off the couch</b><span>Workouts and diets worth the trouble, minus the yelling.</span></a>
   <a class="band" href="style.html"><b>Put on real pants</b><span>High-end office wear, and what to change into after.</span></a>
   <a class="band" href="books.html"><b>Read a real book</b><span>Business books worth finishing, starting with Jack Welch.</span></a>
-  <a class="band" href="about.html"><b>Meet the management</b><span>What this place is, and why it's like this.</span></a>
+  <a class="band" href="music.html"><b>Turn it up</b><span>Ella Langley, new acts, and the best albums ever made.</span></a>
 </section>`,
 });
 
@@ -517,6 +518,71 @@ page({
   <h2>Before you start another one</h2>
   <div class="grid">
     ${stories.filter((s) => ['Books', 'Tech'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+const music = JSON.parse(readFileSync('content/music.json', 'utf8'));
+const listen = (words) => `https://music.apple.com/us/search?term=${encodeURIComponent(words)}`;
+const record = (color) => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#0b0909"/><g fill="none" stroke="#4a4340" stroke-width=".8"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="26"/></g><path d="M50 50L22 10A49 49 0 0 1 40 2ZM50 50L78 90A49 49 0 0 1 60 98Z" fill="#fff" opacity=".12"/><circle cx="50" cy="50" r="19" fill="${color}"/><circle cx="50" cy="50" r="2.5" fill="#ead6b0"/></svg>`;
+
+page({
+  file: 'music.html',
+  title: 'Music: new acts and the best albums of all time | Tastefully Inappropriate',
+  description: 'Ella Langley, four more new acts worth hearing, and twelve of the best albums ever made.',
+  body: `<section class="band">
+  <h1 class="page-title">Turn it up</h1>
+  <p>New acts to brag about finding early, and twelve albums you should already own.</p>
+</section>
+<section class="band pick" id="ella-langley">
+  <div>
+    <h2>Ella Langley</h2>
+    <a href="https://music.apple.com/us/album/dandelion/1895159736"><img class="cover" src="images/music/dandelion.webp" width="540" height="540" alt="Cover of Dandelion by Ella Langley"></a>
+    <p>Dandelion, April 2026</p>
+    <p><a href="https://music.apple.com/us/album/dandelion/1895159736">Listen on Apple Music</a></p>
+  </div>
+  <div>
+    <h3>The year she had</h3>
+    <p>"Choosin' Texas" spent <a href="https://qz.com/how-ella-langley-choosin-texas-earned-record-30-weeks-no-1">a record 30 weeks at number one</a> on the Hot 100. That isn't a hit. That's a lease.</p>
+    <h3>The hardware</h3>
+    <p>The Country Music Association named the Alabama singer Entertainer of the Year. Add seven Grammy nominations, with Dandelion up for Album of the Year.</p>
+    <h3>The history</h3>
+    <p>Langley is <a href="https://holler.country/news/breaking/ella-langley-grammy-history-four-major-nominations/">the first country artist since Bobbie Gentry in 1968</a> nominated in all four of the big Grammy categories at one show.</p>
+    <h3>Where to start</h3>
+    <p>"Choosin' Texas," windows down. Then play Dandelion from the top like an adult.</p>
+  </div>
+</section>
+<section class="band" id="new-acts">
+  <h2>Know them before your kids do</h2>
+  <p>Like Langley, all four are <a href="https://www.grammy.com/news/grammy-award-for-best-new-artist-meet-the-2027-nominees/">up for Best New Artist</a>. The Grammys are February 7, 2027, on ABC.</p>
+  <div class="news">
+    ${music.acts.map((a) => `<article>
+      <p class="topic">${esc(a.topic)}</p>
+      <h3>${esc(a.title)}</h3>
+      <p>${esc(a.text)}</p>
+      <p><a href="${listen(`${a.title} ${a.start}`)}">Play ${esc(a.start)}</a></p>
+    </article>`).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="albums">
+  <h2>The best albums of all time</h2>
+  <p>Twelve records, in no order, because ranking them is how friendships end.</p>
+  <ul class="records">
+    ${music.albums.map(([title, artist, year, color, text]) => `<li>
+      ${record(color)}
+      <div>
+        <h3><a href="${listen(`${artist} ${title}`)}">${esc(title)}</a></h3>
+        <p class="by">${esc(artist)}, ${year}</p>
+        <p>${esc(text)}</p>
+      </div>
+    </li>`).join('\n    ')}
+  </ul>
+  <p class="fine">Our picks, argued over with help from <a href="https://www.rollingstone.com/music/music-lists/best-albums-of-all-time-1062063/">Rolling Stone's 500</a> and <a href="https://www.apple.com/newsroom/2024/05/apple-music-reveals-top-10-albums-of-all-time-on-100-best-list/">Apple Music's 100 Best</a>. Titles open Apple Music. We don't earn anything from these links.</p>
+</section>
+<section class="more band">
+  <h2>Keep it playing</h2>
+  <div class="grid">
+    ${stories.filter((s) => ['albums-with-no-skips', 'road-trip-rules'].includes(s.slug)).map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });

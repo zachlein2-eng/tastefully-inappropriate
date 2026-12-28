@@ -1,0 +1,22 @@
+{
+  "albums": [
+    ["What's Going On", "Marvin Gaye", 1971, "#c8662a", "Rolling Stone's number one. A protest record so smooth you could propose to it."],
+    ["Abbey Road", "The Beatles", 1969, "#3f7fae", "The side two medley is a band breaking up better than you've ever done anything."],
+    ["Rumours", "Fleetwood Mac", 1977, "#d9c08a", "Proof you should never date a coworker, or always should, if there's an album in it."],
+    ["Pet Sounds", "The Beach Boys", 1966, "#4f9a5b", "They could have just kept singing about cars. Brian Wilson had other plans."],
+    ["Songs in the Key of Life", "Stevie Wonder", 1976, "#e8912d", "A double album with a bonus EP, because apparently he wasn't finished."],
+    ["Purple Rain", "Prince and the Revolution", 1984, "#7a3fa6", "The title track closes the album. Nobody should ever follow it, at karaoke or anywhere else."],
+    ["Thriller", "Michael Jackson", 1982, "#d9150c", "Nine songs. Seven became top ten hits. The other two are probably your cousin's favorites."],
+    ["Nevermind", "Nirvana", 1991, "#2f9fc4", "Four chords ended a decade of hairspray."],
+    ["The Miseducation of Lauryn Hill", "Lauryn Hill", 1998, "#8a5a30", "One solo studio album, Album of the Year at the Grammys, and a good reason to stop there."],
+    ["Blood on the Tracks", "Bob Dylan", 1975, "#8f2f3a", "The gold standard for men who'd rather write ten songs than talk about it."],
+    ["Blue", "Joni Mitchell", 1971, "#28489c", "What the other side of the breakup sounds like. Listen and learn something."],
+    ["Back in Black", "AC/DC", 1980, "#5d5d63", "Our pick, no committee. Forty-two minutes with no feelings discussed."]
+  ],
+  "acts": [
+    { "topic": "New York rock", "title": "Geese", "start": "Getting Killed", "text": "Their album Getting Killed is up for Best Alternative Music Album. It sounds like it could fall apart any second, and never does." },
+    { "topic": "Masked math rock", "title": "Angine de Poitrine", "start": "Vol. II", "text": "Two masked people from Saguenay, Quebec, playing the notes between the notes. A KEXP session went viral. The name is French for chest pain, which is fair warning." },
+    { "topic": "Big voice, bad mood", "title": "Sienna Spiro", "start": "Visitor", "text": "Broke through with \"Die on This Hill,\" then put out a debut album, Visitor, in July 2026. Best played late, with something brown in a glass." },
+    { "topic": "Old-school soul", "title": "The Womack Sisters", "start": "The Womack Sisters", "text": "Three sisters, granddaughters of Sam Cooke, who cut their August 2026 debut live with a band for Daptone. No one in the room was checking a laptop." }
+  ]
+}
