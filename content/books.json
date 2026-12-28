@@ -5,15 +5,15 @@
     ["Hear everybody out", "He wanted every person to have a voice and be treated with dignity. Yes, even Kevin from logistics."]
   ],
   "books": [
-    {"topic": "Peter Drucker, 1967", "title": "The Effective Executive", "text": "Figure out where your time goes, then stop wasting it. Written before email, which makes it even more impressive and slightly sad."},
-    {"topic": "Dale Carnegie, 1936", "title": "How to Win Friends and Influence People", "text": "Remember names. Listen. Don't criticize. It's 90 years old and still ahead of most managers."},
-    {"topic": "Jim Collins, 2001", "title": "Good to Great", "text": "Get the right people on the bus, then decide where to drive. A couple of its great companies, Circuit City included, later drove into a lake. That's a lesson too."},
-    {"topic": "Andy Grove, 1983", "title": "High Output Management", "text": "How to run a team, from the man who ran Intel. He explains it with a breakfast kitchen. You'll finally understand meetings, and also eggs."},
-    {"topic": "Ben Horowitz, 2014", "title": "The Hard Thing About Hard Things", "text": "What to do when there's no good move. Layoffs, near misses and dread, told straight. Nobody in it is wearing a fleece vest and smiling."},
-    {"topic": "Chris Voss, 2016", "title": "Never Split the Difference", "text": "An FBI hostage negotiator teaches you to ask for a raise. Also works on car dealers and bedtime."},
-    {"topic": "Phil Knight, 2016", "title": "Shoe Dog", "text": "Nike, before anybody was sure about Nike. Broke, stubborn and nearly sunk several times. It reads like a novel with better sneakers."},
-    {"topic": "Benjamin Graham, 1949", "title": "The Intelligent Investor", "text": "Warren Buffett's favorite. Dry as toast, and it may save you from your brother-in-law's stock tip. Read it before our stocks page."},
-    {"topic": "Morgan Housel, 2020", "title": "The Psychology of Money", "text": "Short chapters on why smart people do dumb things with cash. You'll recognize everyone in it, starting with you."},
-    {"topic": "Bryan Burrough and John Helyar, 1989", "title": "Barbarians at the Gate", "text": "The fight over RJR Nabisco. Egos, corporate jets and a fortune in borrowed money. True, which is the alarming part."}
+    {"topic": "Peter Drucker, 1967", "title": "The Effective Executive", "cover": "effective-executive", "height": 453, "text": "Figure out where your time goes, then stop wasting it. Written before email, which makes it even more impressive and slightly sad."},
+    {"topic": "Dale Carnegie, 1936", "title": "How to Win Friends and Influence People", "cover": "win-friends", "height": 464, "text": "Remember names. Listen. Don't criticize. It's 90 years old and still ahead of most managers."},
+    {"topic": "Jim Collins, 2001", "title": "Good to Great", "cover": "good-to-great", "height": 455, "text": "Get the right people on the bus, then decide where to drive. A couple of its great companies, Circuit City included, later drove into a lake. That's a lesson too."},
+    {"topic": "Andy Grove, 1983", "title": "High Output Management", "cover": "high-output", "height": 463, "text": "How to run a team, from the man who ran Intel. He explains it with a breakfast kitchen. You'll finally understand meetings, and also eggs."},
+    {"topic": "Ben Horowitz, 2014", "title": "The Hard Thing About Hard Things", "cover": "hard-thing", "height": 452, "text": "What to do when there's no good move. Layoffs, near misses and dread, told straight. Nobody in it is wearing a fleece vest and smiling."},
+    {"topic": "Chris Voss, 2016", "title": "Never Split the Difference", "cover": "never-split", "height": 455, "text": "An FBI hostage negotiator teaches you to ask for a raise. Also works on car dealers and bedtime."},
+    {"topic": "Phil Knight, 2016", "title": "Shoe Dog", "cover": "shoe-dog", "height": 452, "text": "Nike, before anybody was sure about Nike. Broke, stubborn and nearly sunk several times. It reads like a novel with better sneakers."},
+    {"topic": "Benjamin Graham, 1949", "title": "The Intelligent Investor", "cover": "intelligent-investor", "height": 450, "text": "Warren Buffett's favorite. Dry as toast, and it may save you from your brother-in-law's stock tip. Read it before our stocks page."},
+    {"topic": "Morgan Housel, 2020", "title": "The Psychology of Money", "cover": "psychology-of-money", "height": 480, "text": "Short chapters on why smart people do dumb things with cash. You'll recognize everyone in it, starting with you."},
+    {"topic": "Bryan Burrough and John Helyar, 1989", "title": "Barbarians at the Gate", "cover": "barbarians", "height": 450, "text": "The fight over RJR Nabisco. Egos, corporate jets and a fortune in borrowed money. True, which is the alarming part."}
   ]
 }

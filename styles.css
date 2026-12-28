@@ -134,6 +134,10 @@ button:disabled{opacity:.6;cursor:default}
 .news h2::after{content:none}
 .news p{margin:10px 0 0}
 .news .topic{margin:0 0 4px}
+.cover{display:block;height:auto;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.pick .cover{width:min(100%,270px);margin:26px 0 20px}
+.shelf article{display:grid;grid-template-columns:clamp(96px,11vw,150px) 1fr;gap:clamp(16px,2vw,26px);align-items:start}
+.shelf .cover{width:100%}
 dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #gta{background:var(--red);color:#fff}
 #gta .page-title::after{background:var(--black)}

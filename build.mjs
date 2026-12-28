@@ -487,6 +487,7 @@ page({
 <section class="band pick" id="winning">
   <div>
     <h2>Winning</h2>
+    <img class="cover" src="images/books/winning.webp" width="480" height="725" alt="Cover of Winning by Jack Welch">
     <p>Jack Welch, with Suzy Welch, 2005</p>
     <p class="topic">Start here. He would insist.</p>
   </div>
@@ -500,10 +501,17 @@ page({
 </section>
 <section class="band">
   <h2>The rest of the shelf</h2>
-  <div class="news">
-    ${plain(reading.books)}
+  <div class="news shelf">
+    ${reading.books.map((b) => `<article>
+      <img class="cover" src="images/books/${b.cover}.webp" width="300" height="${b.height}" alt="Cover of ${esc(b.title)}" loading="lazy">
+      <div>
+        <p class="topic">${esc(b.topic)}</p>
+        <h3>${esc(b.title)}</h3>
+        <p>${esc(b.text)}</p>
+      </div>
+    </article>`).join('\n    ')}
   </div>
-  <p class="fine">Our picks, in no particular order. Years are for the first edition. Buy them anywhere, or try the library, which is free and has chairs.</p>
+  <p class="fine">Our picks, in no particular order. Years are for the first edition, so your cover may differ. Buy them anywhere, or try the library, which is free and has chairs.</p>
 </section>
 <section class="more band">
   <h2>Before you start another one</h2>
