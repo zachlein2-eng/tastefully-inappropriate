@@ -85,9 +85,10 @@ ${body}
 </section>
 <footer class="band">
   <p>© 2026 Tastefully Inappropriate</p>
+  <a href="${root}privacy.html">Privacy</a>
   <a href="#top">Back to top</a>
 </footer>
-<script src="${root}script.js"></script>${script && `\n<script src="${script}"></script>`}
+${file === 'moderate.html' ? '' : `<script src="${root}stats.js"></script>\n`}<script src="${root}script.js"></script>${script && `\n<script src="${script}"></script>`}
 </body>
 </html>
 `);
@@ -266,6 +267,26 @@ ${bar.posting ? `<section class="band talk" id="talk">
   <h2>Know before you pour</h2>
   <div class="grid">
     ${stories.filter((s) => ['Bourbon', 'Tequila'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+page({
+  file: 'privacy.html',
+  title: 'Privacy | Tastefully Inappropriate',
+  description: 'What this site collects, and what it does not.',
+  body: `<section class="band">
+  <h1 class="page-title">Privacy</h1>
+  <div class="text">
+    <p>The short version: we count visits, we don't ask you to sign up, and we don't sell anything about you. Updated December 28, 2026.</p>
+    <h2>Counting visits</h2>
+    <p>We use Metricool to see how many people visit and which pages they read. It gets the page address, the site you came from and your window size. Like any website, it can also see your IP address and browser type. See <a href="https://metricool.com/privacy-policy/">Metricool's privacy policy</a>.</p>
+    <h2>Dog photos</h2>
+    <p>If you send a photo, it's public right away, along with the dog's name and anything else you fill in. We remove location data from the photo. Want it taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
+    <h2>Other services</h2>
+    <p>Netlify hosts the site and stores the dog photos. Fonts come from Google, and sports scores come from ESPN. Your browser contacts them directly, so they can see your IP address too.</p>
+    <h2>Links</h2>
+    <p>We link to a lot of other sites. What they do is up to them.</p>
   </div>
 </section>`,
 });
