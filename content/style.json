@@ -1,20 +1,20 @@
 {
   "updated": "December 27, 2026",
   "work": [
-    {"topic": "The suit", "title": "Zegna", "text": "Start here. Italian, quiet, and known for its own fabric. Get navy first, then charcoal. Neiman Marcus has suits around $4,890, so sit down before you open the link.", "url": "https://www.zegna.com/us-en/ready-to-wear/suits/"},
-    {"topic": "The other suit", "title": "Tom Ford", "text": "Strong shoulders, sharp lapels, no apologies. For closing the deal, or looking like you did. Roughly $4,900 to $7,000 at Neiman Marcus.", "url": "https://www.neimanmarcus.com/c/clothing-clothing-suits-cat48730755"},
-    {"topic": "The no-tie office", "title": "Brunello Cucinelli", "text": "For the man whose office went casual but whose bonus didn't. Soft jackets, great knits, and two-piece suits from about $5,950.", "url": "https://shop.brunellocucinelli.com/en-us/men/ready-to-wear/suits/"},
-    {"topic": "The shirt", "title": "Turnbull & Asser", "text": "The London shirtmaker with James Bond on its resume. Many run $425 and up before a sale. Buy white and pale blue. You're done.", "url": "https://turnbullandasser.com/collections/dress-shirts"},
-    {"topic": "The shoes", "title": "Crockett & Jones", "text": "English shoes made in Northampton that can be resoled instead of replaced. One black pair, one brown. Shoe trees or shame.", "url": "https://www.crockettandjones.com/"},
-    {"topic": "The part that matters", "title": "A good tailor", "text": "A cheaper suit that fits beats an expensive one that doesn't. Shoulders first, because those are hard to fix. Sleeves and hems are easy. Tip well."}
+    {"topic": "The suit", "title": "Zegna", "image": "zegna", "alt": "a navy suit", "text": "Start here. Italian, quiet, and known for its own fabric. Get navy first, then charcoal. Neiman Marcus has suits around $4,890, so sit down before you open the link.", "url": "https://www.zegna.com/us-en/ready-to-wear/suits/product.navy-blue-15milmil15-wool-suit.22453038/", "shop": "Shop the navy suit"},
+    {"topic": "The other suit", "title": "Tom Ford", "image": "tom-ford", "alt": "a charcoal suit with wide lapels", "text": "Strong shoulders, sharp lapels, no apologies. For closing the deal, or looking like you did. Roughly $4,900 to $7,000 at Neiman Marcus.", "url": "https://www.neimanmarcus.com/c/clothing-clothing-suits-cat48730755", "shop": "Shop suits at Neiman Marcus"},
+    {"topic": "The no-tie office", "title": "Brunello Cucinelli", "image": "cucinelli", "alt": "a tan jacket over a gray sweater", "text": "For the man whose office went casual but whose bonus didn't. Soft jackets, great knits, and two-piece suits from about $5,950.", "url": "https://shop.brunellocucinelli.com/en-us/men/ready-to-wear/suits/", "shop": "Shop Cucinelli suits"},
+    {"topic": "The shirt", "title": "Turnbull & Asser", "image": "shirt", "alt": "a white dress shirt", "text": "The London shirtmaker with James Bond on its resume. Many run $425 and up before a sale. Buy white and pale blue. You're done.", "url": "https://turnbullandasser.com/collections/dress-shirts", "shop": "Shop dress shirts"},
+    {"topic": "The shoes", "title": "Crockett & Jones", "image": "shoes", "alt": "black cap-toe shoes", "text": "English shoes made in Northampton that can be resoled instead of replaced. One black pair, one brown. Shoe trees or shame.", "url": "https://us.crockettandjones.com/products/hallam-black-calf", "shop": "Shop the Hallam in black"},
+    {"topic": "The part that matters", "title": "A good tailor", "image": "tailor", "alt": "scissors and a tape measure", "text": "A cheaper suit that fits beats an expensive one that doesn't. Shoulders first, because those are hard to fix. Sleeves and hems are easy. Tip well."}
   ],
   "bahama": [
-    ["The silk camp shirt", "$155 to $190", "Untucked. Always untucked.", "https://www.tommybahama.com/en/c/men-silk?q=%3A"],
-    ["Boracay Island Chino", "$158", "Stretch, for the second plate.", "https://www.tommybahama.com/en/Boracay-Island-Chino/p/ST124524"],
-    ["IslandZone polo", "$110 to $128", "Golf, brunch, airport. In that order.", "https://www.tommybahama.com/en/c/men?q=%3A"]
+    ["The silk camp shirt", "$155 to $190", "Untucked. Always untucked.", "https://www.tommybahama.com/en/c/men-silk?q=%3A", "camp-shirt", "a green camp shirt with palm leaves"],
+    ["Boracay Island Chino", "$158", "Stretch, for the second plate.", "https://www.tommybahama.com/en/Boracay-Island-Chino/p/ST124524", "chino", "khaki chinos"],
+    ["IslandZone polo", "$110 to $128", "Golf, brunch, airport. In that order.", "https://www.tommybahama.com/en/c/men?q=%3A", "polo", "a coral polo shirt"]
   ],
   "leisure": [
-    {"topic": "Cold beach mornings", "title": "Faherty", "text": "The Legend Sweater Shirt looks like a flannel and feels like you called in sick. Usually $178.", "url": "https://fahertybrand.com/collections/mens-legend-sweater-shirts"},
-    {"topic": "The pool", "title": "Orlebar Brown", "text": "Swim shorts cut like real shorts, so you can walk to the bar without a costume change.", "url": "https://www.orlebarbrown.com/"}
+    {"topic": "Cold beach mornings", "title": "Faherty", "image": "sweater-shirt", "alt": "a red plaid shirt", "text": "The Legend Sweater Shirt looks like a flannel and feels like you called in sick. Usually $178.", "url": "https://fahertybrand.com/collections/mens-legend-sweater-shirts", "shop": "Shop Legend shirts"},
+    {"topic": "The pool", "title": "Orlebar Brown", "image": "swim-shorts", "alt": "navy swim shorts", "text": "Swim shorts cut like real shorts, so you can walk to the bar without a costume change.", "url": "https://orlebarbrown.com/en-us/products/bulldog-navy-swimwear-250030", "shop": "Shop the navy Bulldog shorts"}
   ]
 }
