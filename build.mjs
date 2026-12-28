@@ -486,7 +486,7 @@ page({
 </section>
 <section class="band pick" id="winning">
   <div>
-    <h2>Winning</h2>
+    <h2><a href="https://www.amazon.com/dp/0060753943">Winning</a></h2>
     <img class="cover" src="images/books/winning.webp" width="480" height="725" alt="Cover of Winning by Jack Welch">
     <p>Jack Welch, with Suzy Welch, 2005</p>
     <p class="topic">Start here. He would insist.</p>
@@ -506,12 +506,12 @@ page({
       <img class="cover" src="images/books/${b.cover}.webp" width="300" height="${b.height}" alt="Cover of ${esc(b.title)}" loading="lazy">
       <div>
         <p class="topic">${esc(b.topic)}</p>
-        <h3>${esc(b.title)}</h3>
+        <h3><a href="https://www.amazon.com/dp/${esc(b.amazon)}">${esc(b.title)}</a></h3>
         <p>${esc(b.text)}</p>
       </div>
     </article>`).join('\n    ')}
   </div>
-  <p class="fine">Our picks, in no particular order. Years are for the first edition, so your cover may differ. Buy them anywhere, or try the library, which is free and has chairs.</p>
+  <p class="fine">Our picks, in no particular order. Years are for the first edition, so your cover may differ. Titles go to Amazon, and we don't earn anything from the links. Or try the library, which is free and has chairs.</p>
 </section>
 <section class="more band">
   <h2>Before you start another one</h2>
