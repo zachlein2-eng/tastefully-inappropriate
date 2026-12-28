@@ -13,6 +13,10 @@ node build.mjs
 
 Commit the built pages too. They are what the web host serves.
 
+## Visitor stats
+
+`stats.js` counts visits with Metricool, only on tastefullyinappropriate.com. See them in Metricool under the Tastefully Inappropriate brand. If you add or drop a service that sees visitor data, update the privacy page in `build.mjs`.
+
 ## The bar
 
 **Visitor posts are off.** To turn them on, set `"posting": true` in `content/bar.json`, build, and follow the steps below.
