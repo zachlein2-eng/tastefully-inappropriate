@@ -211,6 +211,7 @@ const shelf = (title, brands, critic) => `<div>
       <h2>${title}</h2>
       <ul>
         ${brands.map((b) => `<li>
+          <img src="images/bar/${b.id}.webp" width="240" height="348" alt="" loading="lazy">
           <div><h3>${esc(b.name)}</h3><p>${b.sales ? `${b.sales} cases sold` : 'A regular behind good bars'}</p></div>
           ${b.score ? `<div class="points"><a href="${b.score.url}" aria-label="${b.score.points} points for ${esc(b.score.bottle)} from ${critic}"><b>${b.score.points}</b><span>${esc(b.score.bottle)}</span></a></div>` : ''}
           ${bar.posting ? `<div><p class="score" data-rating="${b.id}">Not rated yet</p><button type="button" data-rate="${b.id}" aria-label="Rate ${esc(b.name)}" hidden>Rate it</button></div>` : ''}
@@ -231,7 +232,7 @@ page({
     ${shelf('Bourbon', bar.bourbon, 'Whisky Advocate')}
     ${shelf('Tequila', bar.tequila, 'Agave Matchmaker drinkers')}
   </div>
-  <p class="fine">${esc(bar.source)} See the <a href="${bar.sourceUrls[0]}">whiskey</a> and <a href="${bar.sourceUrls[1]}">tequila</a> lists. Bottles without a sales figure are our picks.</p>
+  <p class="fine">The bottles are our own drawings, not the real labels. ${esc(bar.source)} See the <a href="${bar.sourceUrls[0]}">whiskey</a> and <a href="${bar.sourceUrls[1]}">tequila</a> lists. Bottles without a sales figure are our picks.</p>
   <p class="fine">Scores are out of 100 for the bottle named. Tap one for its source. Bourbon scores are from Whisky Advocate's critics, and a review can be older than the bottle on the shelf. Tequila scores are the community average on Agave Matchmaker, which moves as drinkers vote. Critics and drinkers score differently, so don't compare the two columns.</p>
 </section>
 ${bar.posting ? `<section class="band talk" id="talk">
