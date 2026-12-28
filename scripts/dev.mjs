@@ -12,7 +12,7 @@ const store = memoryStore();
 const dogs = memoryStore();
 const KEY = process.env.BAR_ADMIN_KEY ?? 'local-moderation-key';
 const brands = brandIds(JSON.parse(await readFile(join(root, 'content/bar.json'), 'utf8')));
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`);

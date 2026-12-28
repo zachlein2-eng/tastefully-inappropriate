@@ -134,6 +134,12 @@ button:disabled{opacity:.6;cursor:default}
 .news h2::after{content:none}
 .news p{margin:10px 0 0}
 .news .topic{margin:0 0 4px}
+.rack article{display:grid;grid-template-columns:clamp(104px,12vw,170px) 1fr;gap:clamp(16px,2vw,26px);align-items:start}
+.rack img,.hangers img{display:block;width:100%;height:auto;border-radius:3px}
+.hangers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,44px);margin-top:32px}
+.hangers h3{margin:16px 0 0;font-size:clamp(20px,2.4vw,34px)}
+.hangers p{margin:6px 0 0}
+.hangers b{display:block}
 .cover{display:block;height:auto;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .pick .cover{width:min(100%,270px);margin:26px 0 20px}
 .shelf h3 a{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--red)}

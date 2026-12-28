@@ -439,6 +439,16 @@ page({
 </section>`,
 });
 
+const clothes = (items) => items.map((n) => `<article>
+      <img src="images/style/${n.image}.svg" width="240" height="280" alt="Drawing of ${esc(n.alt)}" loading="lazy">
+      <div>
+        <p class="topic">${esc(n.topic)}</p>
+        <h3>${n.url ? `<a href="${esc(n.url)}">${esc(n.title)}</a>` : esc(n.title)}</h3>
+        <p>${esc(n.text)}</p>${n.url ? `
+        <p><a href="${esc(n.url)}">${esc(n.shop)}</a></p>` : ''}
+      </div>
+    </article>`).join('\n    ');
+
 page({
   file: 'style.html',
   title: "Men's style | Tastefully Inappropriate",
@@ -450,23 +460,27 @@ page({
 <section class="more band">
   <h2>For the office</h2>
   <p>The expensive stuff, on purpose. Buy less of it and wear it for years.</p>
-  <div class="news">
-    ${plain(style.work)}
+  <div class="news rack">
+    ${clothes(style.work)}
   </div>
 </section>
 <section class="band" id="bahama">
   <h2>For everything else: Tommy Bahama</h2>
   <p>The official uniform of men who've stopped checking email. You used to make fun of your dad for it. He was right.</p>
-  <dl>
-    ${style.bahama.map(([n, p, t, u]) => `<div><dt>${esc(p)}</dt><dd><a href="${esc(u)}">${esc(n)}</a> <small>${esc(t)}</small></dd></div>`).join('\n    ')}
-  </dl>
+  <div class="hangers">
+    ${style.bahama.map(([n, p, t, u, img, alt]) => `<article>
+      <a href="${esc(u)}" tabindex="-1" aria-hidden="true"><img src="images/style/${img}.svg" width="240" height="280" alt="Drawing of ${esc(alt)}" loading="lazy"></a>
+      <h3><a href="${esc(u)}">${esc(n)}</a></h3>
+      <p><b>${esc(p)}</b> ${esc(t)}</p>
+    </article>`).join('\n    ')}
+  </div>
 </section>
 <section class="band">
   <h2>Also off the clock</h2>
-  <div class="news">
-    ${plain(style.leisure)}
+  <div class="news rack">
+    ${clothes(style.leisure)}
   </div>
-  <p class="fine">Prices were checked ${esc(style.updated)}. They change, and sales happen. We don't earn anything from these links.</p>
+  <p class="fine">Prices were checked ${esc(style.updated)}. They change, and sales happen. The pictures are our own drawings of the kind of thing we mean, so follow the links to see the real ones. We don't earn anything from these links.</p>
 </section>
 <section class="more band">
   <h2>Before you shop</h2>
