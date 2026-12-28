@@ -1,13 +1,25 @@
-// Visitors send photos of their dogs. Nothing is public until it's approved.
-// Storage: "pending/<id>" and "photo/<id>" for each upload, and one "approved" list.
+// Visitors send photos of their dogs. They go up right away, and the owner can remove any of them.
+// Storage: "live/<id>" and "photo/<id>" for each upload. "pending/<id>" and the "approved" list are
+// from when photos were approved first. Those still work, so nothing sent back then goes public by itself.
 import { randomUUID } from 'node:crypto';
 import { approvedPosts, clean, json, keyProblem } from './bar.mjs';
 
 export const MAX_BYTES = 3_000_000;
-const MAX_PENDING = 200;
+const MAX_LIVE = 200;
+const MAX_PER_DAY = 40;
+const DAY = 24 * 60 * 60 * 1000;
 const MAX_SIDE = 2000;
 const MIN_SIDE = 200;
 const isId = (id) => typeof id === 'string' && /^[\w-]+$/.test(id);
+
+const readAll = async (store, blobs) => (await Promise.all(blobs.map(({ key }) => store.get(key, { type: 'json' })))).filter(Boolean);
+async function liveDogs(store) {
+  const [older, { blobs }] = await Promise.all([approvedPosts(store), store.list({ prefix: 'live/' })]);
+  const dogs = new Map([...older, ...await readAll(store, blobs)].map((dog) => [dog.id, dog]));
+  return [...dogs.values()].sort((a, b) => a.id.localeCompare(b.id));
+}
+const isLive = async (store, id) => Boolean(await store.get(`live/${id}`, { type: 'json' }))
+  || (await approvedPosts(store)).some((dog) => dog.id === id);
 
 // Returns the JPEG without its metadata (location, camera, comments) or anything after the image. Null if it isn't a usable JPEG.
 export function cleanJpeg(bytes) {
@@ -46,7 +58,7 @@ export function cleanJpeg(bytes) {
 }
 
 export async function readDogs(store, adminKey) {
-  return json({ open: !keyProblem(adminKey), dogs: await approvedPosts(store) });
+  return json({ open: !keyProblem(adminKey), dogs: await liveDogs(store) });
 }
 
 const image = (bytes, cache) => new Response(bytes, {
@@ -54,9 +66,9 @@ const image = (bytes, cache) => new Response(bytes, {
 });
 
 export async function readPhoto(store, id) {
-  const live = isId(id) && (await approvedPosts(store)).some((dog) => dog.id === id);
+  const live = isId(id) && await isLive(store, id);
   const bytes = live && await store.get(`photo/${id}`, { type: 'arrayBuffer' });
-  return bytes ? image(bytes, 'public, max-age=300') : json({ error: 'Not found.' }, 404);
+  return bytes ? image(bytes, 'private, max-age=300') : json({ error: 'Not found.' }, 404);
 }
 
 export async function addDog(store, req, adminKey) {
@@ -80,13 +92,13 @@ export async function addDog(store, req, adminKey) {
   const photo = cleanJpeg(Buffer.from(await file.arrayBuffer()));
   if (!photo) return json({ error: "That photo won't open. Try a different one." }, 400);
 
-  if ((await store.list({ prefix: 'pending/' })).blobs.length >= MAX_PENDING) {
-    return json({ error: 'The yard is full. Try again later.' }, 503);
-  }
+  const { blobs } = await store.list({ prefix: 'live/' });
+  const today = blobs.filter(({ key }) => Number.parseInt(key.slice('live/'.length), 10) > Date.now() - DAY);
+  if (blobs.length >= MAX_LIVE || today.length >= MAX_PER_DAY) return json({ error: 'The yard is full. Try again tomorrow.' }, 503);
   const id = `${Date.now()}-${randomUUID().slice(0, 8)}`;
   await store.set(`photo/${id}`, new Uint8Array(photo.bytes).buffer);
-  await store.setJSON(`pending/${id}`, { id, dog, breed, owner, width: photo.width, height: photo.height, date: new Date().toISOString() });
-  return json({ ok: true }, 202);
+  await store.setJSON(`live/${id}`, { id, dog, breed, owner, width: photo.width, height: photo.height, date: new Date().toISOString() });
+  return json({ ok: true }, 201);
 }
 
 export async function moderateDogs(store, req, adminKey) {
@@ -100,25 +112,24 @@ export async function moderateDogs(store, req, adminKey) {
       return bytes ? image(bytes, 'no-store') : json({ error: 'Not found.' }, 404);
     }
     const { blobs } = await store.list({ prefix: 'pending/' });
-    const pending = await Promise.all(blobs.slice(0, 20).map(({ key }) => store.get(key, { type: 'json' })));
-    return json({ waiting: blobs.length, pending: pending.filter(Boolean), posts: await approvedPosts(store) });
+    return json({ waiting: blobs.length, pending: await readAll(store, blobs.slice(0, 20)), posts: await liveDogs(store) });
   }
   if (req.method !== 'POST') return json({ error: 'Not found.' }, 404);
 
   const { id, action } = (await req.json().catch(() => null)) ?? {};
   if (!isId(id)) return json({ error: 'Unknown photo.' }, 400);
-  const dogs = await approvedPosts(store);
-  const live = dogs.some((dog) => dog.id === id);
   if (action === 'approve') {
     const dog = await store.get(`pending/${id}`, { type: 'json' });
     if (!dog) return json({ error: 'Unknown photo.' }, 404);
-    if (!live) await store.setJSON('approved', [...dogs, dog]);
+    await store.setJSON(`live/${id}`, dog);
     await store.delete(`pending/${id}`);
   } else if (action === 'reject') {
     await store.delete(`pending/${id}`);
-    if (!live) await store.delete(`photo/${id}`);
+    if (!await isLive(store, id)) await store.delete(`photo/${id}`);
   } else if (action === 'remove') {
-    await store.setJSON('approved', dogs.filter((dog) => dog.id !== id));
+    await store.delete(`live/${id}`);
+    const older = await approvedPosts(store);
+    if (older.some((dog) => dog.id === id)) await store.setJSON('approved', older.filter((dog) => dog.id !== id));
     await store.delete(`photo/${id}`);
   } else {
     return json({ error: 'Unknown action.' }, 400);

@@ -24,30 +24,51 @@ const admin = (store, body, { key = KEY, query = '' } = {}) => moderateDogs(stor
 const waiting = async (store) => (await (await admin(store)).json()).pending;
 const live = async (store) => (await (await readDogs(store, KEY)).json()).dogs;
 
-test('a photo stays private until approved, and is gone once removed', async () => {
+test('a photo is live right away, and gone once removed', async () => {
   const store = memoryStore();
-  assert.equal((await send(store)).status, 202);
-  assert.deepEqual(await live(store), []);
-  const [{ id }] = await waiting(store);
-  assert.equal((await readPhoto(store, id)).status, 404);
-  assert.equal((await admin(store, null, { query: `?photo=${id}` })).status, 200);
-  await admin(store, { id, action: 'approve' });
-  assert.equal((await live(store))[0].dog, 'Duke');
+  assert.equal((await send(store)).status, 201);
+  const [{ id, dog }] = await live(store);
+  assert.equal(dog, 'Duke');
   const photo = await readPhoto(store, id);
   assert.equal(photo.headers.get('content-type'), 'image/jpeg');
   assert.deepEqual(Buffer.from(await photo.arrayBuffer()), jpeg());
+  assert.equal((await admin(store, { id, action: 'remove' }, { key: 'wrong' })).status, 401);
+  assert.equal((await live(store)).length, 1);
   await admin(store, { id, action: 'remove' });
+  assert.deepEqual(await live(store), []);
   assert.equal((await readPhoto(store, id)).status, 404);
   assert.equal(await store.get(`photo/${id}`, { type: 'arrayBuffer' }), null);
 });
 
-test('rejecting deletes the photo', async () => {
+test('photos sent at the same moment all show up', async () => {
   const store = memoryStore();
-  await send(store);
-  const [{ id }] = await waiting(store);
-  await admin(store, { id, action: 'reject' });
-  assert.equal(await store.get(`photo/${id}`, { type: 'arrayBuffer' }), null);
+  await Promise.all(['Duke', 'Belle', 'Moose'].map((dog) => send(store, { dog })));
+  assert.deepEqual((await live(store)).map(({ dog }) => dog).sort(), ['Belle', 'Duke', 'Moose']);
+});
+
+test('there is a daily limit', async () => {
+  const store = memoryStore();
+  const old = Date.now() - 25 * 60 * 60 * 1000;
+  for (let i = 0; i < 40; i += 1) await store.setJSON(`live/${old}-${i}`, { id: `${old}-${i}` });
+  for (let i = 0; i < 40; i += 1) assert.equal((await send(store)).status, 201);
+  assert.equal((await send(store)).status, 503);
+});
+
+test('photos from the approval days stay private until approved, and can be removed', async () => {
+  const store = memoryStore();
+  for (const id of ['1-a', '1-b', '1-c']) await store.set(`photo/${id}`, new Uint8Array(jpeg()).buffer);
+  await store.setJSON('approved', [{ id: '1-a', dog: 'Old' }]);
+  await store.setJSON('pending/1-b', { id: '1-b', dog: 'Wait' });
+  await store.setJSON('pending/1-c', { id: '1-c', dog: 'No' });
+  assert.deepEqual((await live(store)).map(({ dog }) => dog), ['Old']);
+  assert.equal((await readPhoto(store, '1-b')).status, 404);
+  assert.equal((await admin(store, null, { query: '?photo=1-b' })).status, 200);
+  await admin(store, { id: '1-b', action: 'approve' });
+  await admin(store, { id: '1-c', action: 'reject' });
+  await admin(store, { id: '1-a', action: 'remove' });
+  assert.deepEqual((await live(store)).map(({ dog }) => dog), ['Wait']);
   assert.equal((await waiting(store)).length, 0);
+  assert.equal(await store.get('photo/1-c', { type: 'arrayBuffer' }), null);
 });
 
 test('metadata and trailing data are stripped', () => {
@@ -62,7 +83,7 @@ test('bad uploads are refused', async () => {
   for (const change of bad) assert.equal((await send(store, change)).status, 400, Object.keys(change)[0]);
   assert.equal((await send(store, { photo: Buffer.alloc(MAX_BYTES + 1) })).status, 413);
   assert.equal((await send(store, { website: 'spam' })).status, 202);
-  assert.equal((await waiting(store)).length, 0);
+  assert.equal((await live(store)).length, 0);
 });
 
 test('uploads are closed without a key, and moderation needs the right one', async () => {
