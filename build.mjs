@@ -286,7 +286,7 @@ page({
     <h2>Dog photos</h2>
     <p>If you send a photo, it's public right away, along with the dog's name and anything else you fill in. We remove location data from the photo. Want it taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
     <h2>Other services</h2>
-    <p>Netlify hosts the site and stores the dog photos. Fonts come from Google, and sports scores come from ESPN. Your browser contacts them directly, so they can see your IP address too.</p>
+    <p>Netlify hosts the site and stores the dog photos. Fonts come from Google, sports scores come from ESPN, and stock prices come from TradingView. Your browser contacts them directly, so they can see your IP address too.</p>
     <h2>Links</h2>
     <p>We link to a lot of other sites. What they do is up to them.</p>
   </div>
@@ -638,6 +638,11 @@ page({
   <h1 class="page-title">Bet on the robots</h1>
   <p>Four stocks we think can beat the market in 2027, why, and how we could end up looking stupid. Updated ${esc(stocks.updated)}.</p>
   <p class="notice"><b>Read this first</b> This is opinion, not financial advice. Nobody knows what a stock will do next year, including us. You can lose money. We wrote this page with help from Claude, which is made by Anthropic, one of the four companies on it.</p>
+  <tv-ticker-tape class="tape" theme="dark" symbols="${stocks.picks.map((p) => p.symbol).join(',')}">
+    <p>${stocks.picks.map((p) => `<a href="https://www.tradingview.com/symbols/${p.symbol.replace(':', '-')}/">${p.ticker} price</a>`).join(' ')}</p>
+  </tv-ticker-tape>
+  <p class="fine">Prices come from TradingView. They update on their own but run a little behind the market, so don't trade off them.</p>
+  <script type="module" src="https://www.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
 </section>
 ${stocks.picks.map((p) => `<section class="band pick" id="${p.ticker.toLowerCase()}">
   <div>

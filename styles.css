@@ -69,6 +69,8 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .diets article{grid-template-columns:clamp(112px,12vw,176px) 1fr}
 .notice{max-width:44em;margin-top:28px;padding:18px 22px;background:var(--paper);color:var(--black)}
 .notice b{display:block;font-size:26px}
+.tape{display:block;margin-top:32px}
+.tape p{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
 .pick{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:24px clamp(24px,5vw,72px)}
 .pick:nth-child(even){background:var(--paper);color:var(--black)}
 .pick:nth-child(even) .topic{color:inherit}
