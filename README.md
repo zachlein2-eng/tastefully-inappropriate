@@ -49,7 +49,7 @@ Visitors can send in photos of their own dogs. The form stays hidden until `BAR_
 
 ## Books
 
-The book list and the lessons from *Winning* are in `content/books.json`. Covers are in `images/books/`; a new book needs a `cover` file name and its `height` at 300 wide.
+The book list and the lessons from *Winning* are in `content/books.json`. Covers are in `images/books/`; a new book needs a `cover` file name its `height` at 300 wide, and its `amazon` ID (the ISBN-10 of a print edition).
 
 ## Fitness and style
 
