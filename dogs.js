@@ -1,4 +1,4 @@
-// Shows approved visitor dogs, and shrinks a photo before sending it for approval.
+// Shows visitors' dogs, and shrinks a photo before sending it.
 const section = document.getElementById('yours');
 const form = document.getElementById('dog-form');
 const feed = document.getElementById('dog-feed');
@@ -67,18 +67,20 @@ form.addEventListener('submit', async (event) => {
     if (!reply.ok) throw new Error(reply.status === 429 ? 'Slow down. Try again in a minute.' : data.error);
     form.reset();
     preview.hidden = true;
-    result.textContent = "Good dog. The photo will show up once we've checked it.";
+    result.textContent = "Good dog. The photo is up.";
+    load().catch(() => { result.textContent = 'Good dog. The photo is up. Refresh the page to see it.'; });
   } catch (error) {
     result.textContent = error instanceof TypeError || !error.message ? "Couldn't send that. Try again in a minute." : error.message;
   }
   button.disabled = false;
 });
 
-fetch('/api/dogs')
-  .then((reply) => { if (!reply.ok) throw new Error(); return reply.json(); })
-  .then(({ open, dogs }) => {
-    feed.replaceChildren(...dogs.toReversed().map(card));
-    form.hidden = !open;
-    section.hidden = !open && !dogs.length;
-  })
-  .catch(() => {});
+async function load() {
+  const reply = await fetch('/api/dogs');
+  if (!reply.ok) throw new Error();
+  const { open, dogs } = await reply.json();
+  feed.replaceChildren(...dogs.toReversed().map(card));
+  form.hidden = !open;
+  section.hidden = !open && !dogs.length;
+}
+load().catch(() => {});

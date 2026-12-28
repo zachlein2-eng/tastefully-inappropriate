@@ -1,4 +1,4 @@
-// Approve or reject visitor posts and dog photos. The key stays in this tab only.
+// Remove dog photos, and approve or reject anything waiting. The key stays in this tab only.
 const form = document.getElementById('key-form');
 const queues = document.getElementById('queue');
 const note = document.getElementById('note');
@@ -23,12 +23,15 @@ async function call(url, body) {
 }
 
 const QUEUES = [
-  ['Dog photos', '/api/dogs/admin', (dog) => {
+  ['Dog photos', '/api/dogs/admin', (dog, isLive) => {
     const image = el('img');
     image.alt = `Photo of ${dog.dog}`;
     image.width = dog.width;
     image.height = dog.height;
-    call(`/api/dogs/admin?photo=${encodeURIComponent(dog.id)}`)
+    if (isLive) {
+      image.loading = 'lazy';
+      image.src = `/api/dogs/photo/${encodeURIComponent(dog.id)}`;
+    } else call(`/api/dogs/admin?photo=${encodeURIComponent(dog.id)}`)
       .then((blob) => {
         image.addEventListener('load', () => URL.revokeObjectURL(image.src), { once: true });
         image.src = URL.createObjectURL(blob);
@@ -70,7 +73,7 @@ async function load() {
       el('p', `${waiting} waiting, ${posts.length} live`),
       ...pending.map((post) => row(url, content(post), post.id, [['approve', 'Approve'], ['reject', 'Reject']])),
       ...(posts.length ? [el('h3', 'Live now')] : []),
-      ...posts.toReversed().map((post) => row(url, content(post), post.id, [['remove', 'Remove']])),
+      ...posts.toReversed().map((post) => row(url, content(post, true), post.id, [['remove', 'Remove']])),
     ];
   }));
 }

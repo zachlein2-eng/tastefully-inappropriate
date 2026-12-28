@@ -609,7 +609,7 @@ page({
     <input id="owner" name="owner" maxlength="40" autocomplete="given-name">
     <div class="skip" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" name="agree" required> <span>I'm 18 or older, this photo is mine to share, and you can show it on this website.</span></label>
-    <p class="fine">We check every photo before it goes up. Just the dog, please: no people, addresses or license plates. We remove location data from the photo. Want yours taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
+    <p class="fine">Your photo goes up right away. Just the dog, please: no people, addresses or license plates. We take down anything else. We remove location data from the photo. Want yours taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
     <button type="submit">Send it in</button>
     <p id="dog-result" role="status"></p>
   </form>
