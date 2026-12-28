@@ -105,6 +105,7 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .shelves ul{margin-top:16px}
 .shelves li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #ead6b055}
 .shelves li p{margin:0;font-size:16px}
+.shelves img{flex:none;width:clamp(76px,7vw,96px);height:auto;border-radius:3px}
 .shelves li>div+div{flex:none;text-align:right}
 .shelves .points{margin-left:auto;max-width:48%}
 .points a{display:block;text-decoration:none}
