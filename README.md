@@ -61,6 +61,10 @@ US law (CAN-SPAM) requires a postal address and a working unsubscribe link in ev
 
 The book list and the lessons from *Winning* are in `content/books.json`. Covers are in `images/books/`; a new book needs a `cover` file name its `height` at 300 wide, and its `amazon` ID (the ISBN-10 of a print edition).
 
+## Jobs
+
+The job search page is in `content/jobs.json`: the daily schedule, LinkedIn to-do list, courses, message templates and interview tips. `premium` is the LinkedIn referral link and `book` is the Amazon link. Replace the referral link when the offer ends. Checkmarks are kept in the visitor's own browser.
+
 ## Fitness and style
 
 Workouts, the weekly plan and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`, with their drawings in `images/style/`. Recheck prices when you change its `updated` date.

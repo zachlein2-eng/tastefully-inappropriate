@@ -29,6 +29,7 @@ const stocks = JSON.parse(readFileSync('content/stocks.json', 'utf8'));
 const fitness = JSON.parse(readFileSync('content/fitness.json', 'utf8'));
 const style = JSON.parse(readFileSync('content/style.json', 'utf8'));
 const reading = JSON.parse(readFileSync('content/books.json', 'utf8'));
+const jobs = JSON.parse(readFileSync('content/jobs.json', 'utf8'));
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
@@ -72,6 +73,7 @@ ${head}<meta property="og:title" content="${esc(title)}">
     <a href="${root}style.html">Style</a>
     <a href="${root}travel.html">Travel</a>
     <a href="${root}stocks.html">Stocks</a>
+    <a href="${root}jobs.html">Jobs</a>
     <a href="${root}books.html">Books</a>
     <a href="${root}music.html">Music</a>
     <a href="${root}tech.html">Tech</a>
@@ -168,6 +170,7 @@ page({
   <a class="band" href="style.html"><b>Put on real pants</b><span>High-end office wear, and what to change into after.</span></a>
   <a class="band" href="books.html"><b>Read a real book</b><span>Business books worth finishing, starting with Jack Welch.</span></a>
   <a class="band" href="music.html"><b>Turn it up</b><span>Ella Langley, new acts, and the best albums ever made.</span></a>
+  <a class="band" href="jobs.html"><b>Get the job</b><span>A to-do list for your job search: LinkedIn, resumes, interviews and the people who can help.</span></a>
 </section>`,
 });
 
@@ -564,6 +567,135 @@ page({
   <h2>Before you shop</h2>
   <div class="grid">
     ${stories.filter((s) => s.topic === 'Style' || s.slug === 'winter-escape').map((s) => small(s)).join('\n    ')}
+  </div>
+</section>`,
+});
+
+const steps = (list) => list.map(([t, x]) => `<article>
+      <h3>${esc(t)}</h3>
+      <p>${esc(x)}</p>
+    </article>`).join('\n    ');
+const script = (title, text) => `<div class="script">
+      <h3>${esc(title)}</h3>
+      <p>${esc(text)}</p>
+      <button type="button" data-copy hidden>Copy</button>
+    </div>`;
+
+page({
+  file: 'jobs.html',
+  title: 'How to run a job search | Tastefully Inappropriate',
+  description: 'Looking for a job is a full-time job. A to-do list for LinkedIn, certifications, resumes, networking and interviews.',
+  script: 'jobs.js',
+  body: `<section class="band" id="job">
+  <h1 class="page-title">You already have a job</h1>
+  <p class="summary">It's finding a job. It's full time, the boss is you, and you start today.</p>
+  <p>You can't put up a profile and wait for the phone to ring. Give this eight hours a day, five days a week, the same way you'd give it to anyone else who was counting on you. Get up. Get dressed. Show up.</p>
+  <p>Some days you'll hear no. Most days you'll hear nothing, which is worse. Neither one is a verdict on you. You can't control who calls back. You can control how many good shots you take before five o'clock, and it only takes one yes.</p>
+  <p>So let's get to work.</p>
+  <a class="btn" href="#linkedin">Start the to-do list</a>
+</section>
+<section class="band" id="day">
+  <h2>Your eight hours</h2>
+  <p>One way to spend them. Move things around, but put in the day.</p>
+  <dl>
+    ${jobs.day.map(([t, w, n]) => `<div><dt>${esc(t)}</dt><dd>${esc(w)} <small>${esc(n)}</small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band" id="linkedin">
+  <h2>First, fix your LinkedIn</h2>
+  <p>It's still the path to most professional jobs. Check these off as you go. Your checkmarks are saved on this device, and we never see them.</p>
+  <p class="score" id="todo-count" role="status"></p>
+  <ol class="todo">
+    ${jobs.linkedin.map(([t, x, tip], i) => `<li>
+      <input type="checkbox" id="li-${i + 1}">
+      <div>
+        <h3><label for="li-${i + 1}">${i + 1}. ${esc(t)}</label></h3>
+        <p>${esc(x)}</p>${tip ? `
+        <p class="tip"><strong>Pro tip:</strong> ${esc(tip)}</p>` : ''}
+      </div>
+    </li>`).join('\n    ')}
+  </ol>
+</section>
+<section class="band" id="premium">
+  <h2>Then get LinkedIn Premium</h2>
+  <p>You need it for this. Treat it as a cost of doing business. Our referral link gets you two free months, as long as LinkedIn keeps the offer going.</p>
+  <a class="btn" href="${esc(jobs.premium)}" rel="nofollow noopener">Get two free months</a>
+  <p class="fine">This is a referral link. LinkedIn trials usually turn into a paid plan when they end, so set a reminder to cancel if you're done with it. U.S. veterans and service members: check whether you qualify for <a href="https://www.linkedin.com/help/linkedin/answer/a518653/linkedin-for-veterans-free-premium-career-subscription-and-eligibility">a free year from LinkedIn</a> before you use this, because you can't already have Premium.</p>
+</section>
+<section class="band" id="certs">
+  <h2>Get certified in something</h2>
+  <p>A certification shows you're still learning, or that you know your field. It also gives you a good answer to "So what have you been up to?"</p>
+  <div class="news three">
+    ${jobs.learn.map((l) => `<article>
+      <h3>${esc(l.title)}</h3>
+      <p>${esc(l.text)}</p>
+      <p><a href="${esc(l.url)}">${esc(l.link)}</a></p>
+    </article>`).join('\n    ')}
+  </div>
+  <p class="fine">Checked ${esc(jobs.updated)}. Prices and free options change. Before you pay, look at job postings in your field and see which certifications they ask for.</p>
+</section>
+<section class="band" id="resume">
+  <h2>One resume per job</h2>
+  <p>It's the best way past the software and into the running.</p>
+  <div class="news">
+    ${steps(jobs.resume)}
+  </div>
+  ${script('Ask your AI this', jobs.prompt)}
+  <p class="fine">Take your address, phone number and anything confidential out before you paste a resume into an AI tool.</p>
+</section>
+<section class="band" id="people">
+  <h2>Go find the people</h2>
+  <p>A good word from the inside beats a perfect application from the outside.</p>
+  <div class="news">
+    ${steps(jobs.people)}
+  </div>
+  <div class="scripts">
+    ${jobs.messages.map(([t, x]) => script(t, x)).join('\n    ')}
+  </div>
+</section>
+<section class="band" id="interview">
+  <h2>Win the interview</h2>
+  <p>Most people wing it. You won't, and it'll show.</p>
+  <h3>Do your homework</h3>
+  <ul class="homework">
+    ${jobs.research.map((x) => `<li>${esc(x)}</li>`).join('\n    ')}
+  </ul>
+  <h3>Answer like a STAR</h3>
+  <p>When you hear "Tell me about a time when...", tell a short story in four parts. Have five or six ready. Two minutes each, tops.</p>
+  <div class="star">
+    ${jobs.star.map(([t, x, e]) => `<article>
+      <h4><span>${esc(t[0])}</span>${esc(t.slice(1))}</h4>
+      <p>${esc(x)}</p>
+      <p><em>${esc(e)}</em></p>
+    </article>`).join('\n    ')}
+  </div>
+  <h3>Say thank you, then wait</h3>
+  <p>Finish every interview with a thank-you email, that day or the next morning. Send one to each person you met. Then don't follow up for at least a week, unless they gave you a date. Checking in every morning isn't persistence. It's a preview.</p>
+  ${script('The thank-you email', jobs.thanks)}
+</section>
+<section class="band" id="fakes">
+  <h2>Watch out for fakes</h2>
+  <p>Scammers love people who need a job. A real employer won't ask you to pay to get hired, and won't send you a check and ask for part of it back. If a job offer shows up by text out of nowhere, ignore it. Look up the company yourself and call the number on its own website.</p>
+  <p><a href="https://consumer.ftc.gov/articles/job-scams">How to spot a job scam, from the FTC</a></p>
+</section>
+<section class="band" id="hired">
+  <h2>Once you're hired</h2>
+  <p>Congratulations. Take the weekend. Then read this to get up and running.</p>
+  <div class="news shelf">
+    <article>
+      <img class="cover" src="images/books/first-90-days.webp" width="300" height="453" alt="Cover of The First 90 Days" loading="lazy">
+      <div>
+        <p class="topic">Michael D. Watkins</p>
+        <h3><a href="${esc(jobs.book)}">The First 90 Days</a></h3>
+        <p>How to learn the place fast, get some early wins and not step on the one rake everybody else knows about.</p>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="more band">
+  <h2>While you wait for the call</h2>
+  <div class="grid">
+    ${['first-serious-suit', 'use-ai-without-becoming-that-guy', 'finish-a-business-book', 'back-in-shape-without-a-speech'].map((slug) => small(stories.find((s) => s.slug === slug))).join('\n    ')}
   </div>
 </section>`,
 });

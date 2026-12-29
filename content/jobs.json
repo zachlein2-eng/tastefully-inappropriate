@@ -1,0 +1,63 @@
+{
+  "updated": "December 29, 2026",
+  "premium": "https://www.linkedin.com/premium/redeem/?upsellOrderOrigin=premium_referrals_my_premium_v2&coupon=rDThYE2YT&customKey=ref_b&redeemTypeV2=REFERRAL_COUPON",
+  "book": "https://link.amazon/B05450DTT",
+  "day": [
+    ["8:00", "Check new postings", "Newest first, before the coffee kicks in"],
+    ["9:00", "Tailor and apply", "Two or three good ones beat thirty copies"],
+    ["12:00", "Lunch", "Leave the house. Talk to a human."],
+    ["1:00", "Reach out to people", "Old bosses, coworkers, that guy from softball"],
+    ["2:30", "Learn something", "Work on a certification"],
+    ["4:00", "Practice and research", "Say your answers out loud, to a wall if needed"],
+    ["5:00", "Write it all down", "Where you applied, who you talked to, what's next"]
+  ],
+  "linkedin": [
+    ["Clean up the top of your profile", "Your header image, photo and profession should be current and sharp. Use a recent photo of just you. Cropping out your ex's shoulder fools nobody.", "Put your contact information in the header image. An email address and phone number are plenty. Leave off your home address."],
+    ["Write a headline that says who you are", "Be crisp and to the point, but you get 220 characters, so use them. \"Seeking opportunities\" says nothing. \"Operations manager who cuts warehouse costs without losing people\" says plenty."],
+    ["Turn on Open to Work", "That's what it's there for. Enter the roles you're looking for too, because it's a big help to recruiters trying to find you.", "Still employed? Choose the recruiters-only setting. LinkedIn tries to hide it from your own company but doesn't guarantee it."],
+    ["Sharpen your summary", "Tell people who you are: accomplishments, goals, hobbies, anything that makes you a person instead of a job title.", "This is a great place for keywords about your profession and industry, especially skills."],
+    ["Show what you accomplished", "Don't stop at the company, title and dates. Be brief about what the job was. Spend your words on how you helped the team or the company win. Use numbers if you have them.", "Coming from the military? Translate as much as you can. \"Led 40 people and $2 million in equipment\" works in any office."],
+    ["Add your education", "Any and all of it. Degrees, trade school, training programs, military schools."],
+    ["Add your certifications", "Probably one of the most valuable things on the page, especially now. Many employers and hiring managers care more about certifications than degrees."],
+    ["List your skills", "Highlight the ones that matter in your line of work. This is another way recruiters find you."],
+    ["Ask for recommendations", "It never hurts to have people say great things about you. Ask friends and colleagues. We promise, they want to help."]
+  ],
+  "learn": [
+    {"title": "LinkedIn Learning", "text": "Comes with LinkedIn Premium Career at no extra cost. Finish a course and add it to your profile the same day.", "url": "https://www.linkedin.com/learning/", "link": "Browse LinkedIn Learning"},
+    {"title": "Coursera", "text": "Project management, AI and a lot more. You can start many courses free, though some only open the first part. Expect to pay for the certificate, or apply for financial aid.", "url": "https://www.coursera.org/", "link": "Browse Coursera"},
+    {"title": "MasterClass", "text": "Now sells certificate courses on things like growth strategy and making decisions with AI. The ones we found start at $249. Regular classes don't come with a certificate.", "url": "https://www.masterclass.com/certificates", "link": "See the certificate courses"}
+  ],
+  "resume": [
+    ["Start with LinkedIn", "You just did the hard part. Reuse a lot of it for a master resume with everything you've ever done."],
+    ["Make a new one for every job", "Yes, every job. Most big companies run resumes through an applicant tracking system, so use the words in the posting wherever they're true."],
+    ["Let AI compare them", "ChatGPT and Claude do a great job of checking your resume against a job description. Ask what's missing and what's weak."],
+    ["Don't let AI lie for you", "It'll happily make you a certified crane operator. Read every line. If you can't talk about it for two minutes in an interview, cut it."],
+    ["Send your best work", "Clean layout, no typos, and a file name with your name in it. \"Resume final FINAL 3\" isn't a name."]
+  ],
+  "prompt": "Compare my resume to this job description. List the skills and requirements I already show, the ones I'm missing, and the ones I should explain better. Suggest edits using only facts in my resume. Don't invent experience, numbers or titles. Ask me if you need more detail.",
+  "people": [
+    ["Pick your companies", "Make a list of places where you'd honestly be a good fit. Then go after them, instead of waiting for them to find you."],
+    ["Find your way in", "Search LinkedIn for anyone you know there. Ask for an introduction to the hiring manager or the recruiter. People really do want to be helpful, and they can get you a shot."],
+    ["No connection? Write anyway", "Send the recruiter or hiring manager a clean, short message with your resume. Name the position, and the req number if there is one."],
+    ["Then leave the recruiter alone", "Don't pester. Recruiters are good at their jobs, and if they see a match, they'll contact you. Go work the next company on the list."]
+  ],
+  "messages": [
+    ["To someone you know", "Hi [name], I hope you're doing well. I'm applying for the [position] role at [company] and saw that you work there. Would you be open to introducing me to the hiring manager or recruiter? I've attached my resume, and I'm happy to send a short summary you can forward. Thank you either way."],
+    ["To a recruiter you don't", "Hi [name], I'm interested in the [position] role, req [number]. I've spent [number] years in [field], and most recently I [one real accomplishment]. My resume is attached. If it looks like a match, I'd welcome a conversation. Thank you for your time."]
+  ],
+  "research": [
+    "What the company sells, who buys it, and who it competes with",
+    "Its news from the last few months, and its latest earnings if it's public",
+    "The LinkedIn profile of everyone you're meeting",
+    "The job description, line by line, with a story of yours for each big one",
+    "What the job pays in your area, so the money question doesn't surprise you",
+    "Five questions for them, like \"What would a great first year look like?\""
+  ],
+  "star": [
+    ["Situation", "Set the scene in a sentence or two.", "\"Our biggest customer was about to leave over late deliveries.\""],
+    ["Task", "Say what you were responsible for.", "\"I had 60 days to fix the schedule.\""],
+    ["Action", "Say what you did. You, not \"we\".", "\"I met with the drivers, changed the loading order and called the customer every Friday.\""],
+    ["Result", "Finish with what happened, in numbers if you can.", "\"Late deliveries dropped by half, and they renewed for two years.\""]
+  ],
+  "thanks": "Hi [name], thank you for your time today. I enjoyed hearing about [something specific you discussed]. It made me even more interested in the [position] role, especially the chance to [how you'd help]. Please let me know if I can send anything else."
+}
