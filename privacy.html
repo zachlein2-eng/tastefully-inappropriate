@@ -40,18 +40,35 @@
 <section class="band">
   <h1 class="page-title">Privacy</h1>
   <div class="text">
-    <p>The short version: we count visits, we don't ask you to sign up, and we don't sell anything about you. Updated December 28, 2026.</p>
+    <p>The short version: we count visits, we keep your email address only if you give it to us, and we don't sell anything about you. Updated December 29, 2026.</p>
     <h2>Counting visits</h2>
     <p>We use Metricool to see how many people visit and which pages they read. It gets the page address, the site you came from and your window size. Like any website, it can also see your IP address and browser type. See <a href="https://metricool.com/privacy-policy/">Metricool's privacy policy</a>.</p>
+    <h2>The email list</h2>
+    <p>If you subscribe, we keep your email address and the date, and use them to send you our newsletter. We may use an email service to send it. We don't sell or share the list for anyone else's ads. You can <a href="subscribe.html#leave">take yourself off</a> any time. We then keep the address only so we know not to email it.</p>
     <h2>Dog photos</h2>
     <p>If you send a photo, it's public right away, along with the dog's name and anything else you fill in. We remove location data from the photo. Want it taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
     <h2>Other services</h2>
-    <p>Netlify hosts the site and stores the dog photos. Fonts come from Google, sports scores come from ESPN, and stock prices come from TradingView. Your browser contacts them directly, so they can see your IP address too.</p>
+    <p>Netlify hosts the site and stores the dog photos and the email list. Fonts come from Google, sports scores come from ESPN, and stock prices come from TradingView. Your browser contacts them directly, so they can see your IP address too.</p>
     <h2>Links</h2>
     <p>We link to a lot of other sites. What they do is up to them.</p>
   </div>
 </section>
 </main>
+<section class="band" id="subscribe">
+  <div>
+    <h2>Get the good stuff</h2>
+    <p>New stories, sports, gaming, music and gear news, by email. It costs nothing.</p>
+  </div>
+  <div>
+    <form class="signup" method="post" action="/api/subscribe" data-done="You're in. We'll try to deserve it.">
+      <label for="email">Your email</label>
+      <div class="ask"><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required><button type="submit">Sign me up</button></div>
+      <div class="skip" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="fine">Free, for adults 18 and up. Signing up means we can email you. Stop any time on the <a href="subscribe.html#leave">subscribe page</a>. See our <a href="privacy.html">privacy page</a>.</p>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
 <section class="band" id="follow">
   <h2>Follow along</h2>
   <ul>
@@ -63,6 +80,7 @@
 </section>
 <footer class="band">
   <p>© 2026 Tastefully Inappropriate</p>
+  <a href="subscribe.html">Subscribe</a>
   <a href="privacy.html">Privacy</a>
   <a href="#top">Back to top</a>
 </footer>

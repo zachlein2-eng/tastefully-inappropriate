@@ -4,12 +4,14 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { addPost, brandIds, moderate, readBar } from '../server/bar.mjs';
 import { addDog, moderateDogs, readDogs, readPhoto } from '../server/dogs.mjs';
+import { readSubscribers, subscribe } from '../server/subscribers.mjs';
 import { memoryStore } from './memory-store.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const port = Number(process.env.PORT) || 8123;
 const store = memoryStore();
 const dogs = memoryStore();
+const subscribers = memoryStore();
 const KEY = process.env.BAR_ADMIN_KEY ?? 'local-moderation-key';
 const brands = brandIds(JSON.parse(await readFile(join(root, 'content/bar.json'), 'utf8')));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -24,6 +26,8 @@ createServer(async (req, res) => {
       const reply = url.pathname === '/api/bar' ? await readBar(store)
         : url.pathname === '/api/bar/posts' ? await addPost(store, request, brands)
         : url.pathname === '/api/bar/admin' ? await moderate(store, request, KEY)
+        : url.pathname === '/api/subscribe' ? await subscribe(subscribers, request, KEY)
+        : url.pathname === '/api/subscribers' ? await readSubscribers(subscribers, request, KEY)
         : url.pathname === '/api/dogs' ? await readDogs(dogs, KEY)
         : url.pathname === '/api/dogs/posts' ? await addDog(dogs, request, KEY)
         : url.pathname === '/api/dogs/admin' ? await moderateDogs(dogs, request, KEY)
