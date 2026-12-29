@@ -71,6 +71,13 @@ async function deliver(messages, key, mail, fetcher) {
   return { sure: true, error: `Resend said no: ${clean(problem.message, 300) || `error ${reply.status}`}` };
 }
 
+// Says hello to a new subscriber. A failure is only logged, because the signup itself worked.
+export async function sendWelcome(message, email, mail, fetcher = fetch) {
+  if (missing(mail).length) return;
+  const result = await deliver([render(message, email, mail)], `welcome/${code(email)}`, mail, fetcher);
+  if (!result.ok) console.error('The welcome email failed.', result.error);
+}
+
 const batches = async (store, id) => {
   const keys = (await store.list({ prefix: `sent/${id}/` })).blobs.map(({ key }) => key);
   return Promise.all(keys.map((key) => store.get(key, { type: 'json' })));

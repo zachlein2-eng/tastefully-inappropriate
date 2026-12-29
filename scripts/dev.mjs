@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { addPost, brandIds, moderate, readBar } from '../server/bar.mjs';
 import { addDog, moderateDogs, readDogs, readPhoto } from '../server/dogs.mjs';
-import { newsletter } from '../server/mailer.mjs';
+import { newsletter, sendWelcome } from '../server/mailer.mjs';
 import { readSubscribers, subscribe, unsubscribe } from '../server/subscribers.mjs';
 import { memoryStore } from './memory-store.mjs';
 
@@ -16,6 +16,7 @@ const subscribers = memoryStore();
 // Pretends to be Resend, so nothing is really sent from here.
 const fakeResend = async (url, { body }) => { console.log(`Pretend email to ${JSON.parse(body).map((m) => m.to).join(', ')}`); return Response.json({ data: [] }); };
 const mail = { apiKey: 'local', from: 'Tastefully Inappropriate <news@example.com>', address: 'PO Box 1, Anytown' };
+const welcome = JSON.parse(await readFile(join(root, 'content/welcome.json'), 'utf8'));
 const KEY = process.env.BAR_ADMIN_KEY ?? 'local-moderation-key';
 const brands = brandIds(JSON.parse(await readFile(join(root, 'content/bar.json'), 'utf8')));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -30,7 +31,7 @@ createServer(async (req, res) => {
       const reply = url.pathname === '/api/bar' ? await readBar(store)
         : url.pathname === '/api/bar/posts' ? await addPost(store, request, brands)
         : url.pathname === '/api/bar/admin' ? await moderate(store, request, KEY)
-        : url.pathname === '/api/subscribe' ? await subscribe(subscribers, request, KEY)
+        : url.pathname === '/api/subscribe' ? await subscribe(subscribers, request, KEY, (email) => sendWelcome(welcome, email, mail, fakeResend))
         : url.pathname === '/api/subscribers' ? await readSubscribers(subscribers, request, KEY)
         : url.pathname === '/api/newsletter' ? await newsletter(subscribers, request, KEY, mail, fakeResend)
         : url.pathname === '/api/unsubscribe' ? await unsubscribe(subscribers, request)

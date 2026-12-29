@@ -63,6 +63,8 @@ To turn sending on:
 
 Then open `/moderate.html`, write, preview, send yourself a test, and send. It goes out 25 people at a time. If it stops, for example at Resend's daily limit, choose **Continue** later and nobody gets it twice. Every email has an unsubscribe link that updates the list here.
 
+New subscribers get the welcome email in `content/welcome.json` once sending is on. Each address gets it once, ever, and it stops after 50 signups in a day to save room for the newsletter on Resend's free plan. People who signed up before sending was on don't get it.
+
 US law (CAN-SPAM) requires a postal address and a working unsubscribe link in every newsletter. Previews share the real list, so remove any test address you add. Signups need `BAR_ADMIN_KEY` (see The bar) and stop at 500 a day.
 
 ## Books

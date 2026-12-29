@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newsletter, render } from '../server/mailer.mjs';
-import { code, unsubscribe } from '../server/subscribers.mjs';
+import { newsletter, render, sendWelcome } from '../server/mailer.mjs';
+import { code, subscribe, unsubscribe } from '../server/subscribers.mjs';
 import { memoryStore } from '../scripts/memory-store.mjs';
 
 const KEY = 'a-long-moderation-key';
@@ -119,4 +120,33 @@ test('opening the unsubscribe link only asks, and the button does it', async () 
   assert.equal((await unsubscribe(store, new Request(url, { method: 'POST' }))).status, 200);
   assert.equal(await on(), 0);
   assert.equal((await unsubscribe(store, new Request('http://x/?e=nope'))).status, 400);
+});
+
+test('new subscribers get one welcome, even if they leave and come back', async () => {
+  const store = memoryStore();
+  const greeted = [];
+  const form = (fields) => {
+    const body = new FormData();
+    for (const [name, value] of Object.entries(fields)) body.append(name, value);
+    return subscribe(store, new Request('http://x/', { method: 'POST', body }), KEY, (email) => greeted.push(email));
+  };
+  await form({ email: 'sam@example.com' });
+  await form({ email: 'SAM@example.com' });
+  await form({ email: 'sam@example.com', action: 'leave' });
+  await form({ email: 'sam@example.com' });
+  await form({ email: 'bot@example.com', website: 'x' });
+  assert.deepEqual(greeted, ['sam@example.com']);
+  for (let i = 0; i < 60; i += 1) await form({ email: `n${i}@example.com` });
+  assert.equal(greeted.length, 50);
+  assert.equal((await store.list({ prefix: 'on/' })).blobs.length, 61);
+});
+
+test('the welcome email waits for the settings and survives a failure', async () => {
+  const message = JSON.parse(readFileSync(new URL('../content/welcome.json', import.meta.url), 'utf8'));
+  const mail = resend(['lost']);
+  await sendWelcome(message, 'sam@example.com', { apiKey: 'k' }, mail.fetcher);
+  assert.equal(mail.inbox.length, 0);
+  await sendWelcome(message, 'sam@example.com', MAIL, mail.fetcher);
+  assert.deepEqual(mail.to(), ['sam@example.com']);
+  assert.ok(mail.inbox[0].html.includes('api/unsubscribe?e='));
 });
