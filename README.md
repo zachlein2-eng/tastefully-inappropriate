@@ -77,6 +77,10 @@ Scores come straight from ESPN's public scoreboard feed. ESPN doesn't document o
 
 Referral links go in `content/sportsbooks.json`. A sportsbook appears only once its `url` is filled in, and the ad disclosure appears with it.
 
+## Rapid-try limits
+
+Netlify's free and personal plans allow two `rateLimit` rules per site. They're on the two open public forms: email signup and dog photos. If you turn bar posting on, move one to `bar-post.mjs` or upgrade the plan. The admin pages rely on a long random key instead.
+
 ## Working locally
 
 ```bash
