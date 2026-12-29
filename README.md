@@ -73,7 +73,7 @@ Destinations are in `content/travel.json` and stock picks are in `content/stocks
 
 The calendar on the sports page is in `content/calendar.json`. Anything with an `until` date, here or in the gaming and tech files, hides itself the day after.
 
-Scores come straight from ESPN's public scoreboard feed. ESPN doesn't document or guarantee it.
+Scores come straight from ESPN's public scoreboard feed. They show today, then tomorrow, then yesterday, by the visitor's clock. Older games drop off. ESPN doesn't document or guarantee it.
 
 Referral links go in `content/sportsbooks.json`. A sportsbook appears only once its `url` is filled in, and the ad disclosure appears with it.
 
