@@ -343,7 +343,7 @@ page({
     <h2>Counting visits</h2>
     <p>We use Metricool to see how many people visit and which pages they read. It gets the page address, the site you came from and your window size. Like any website, it can also see your IP address and browser type. See <a href="https://metricool.com/privacy-policy/">Metricool's privacy policy</a>.</p>
     <h2>The email list</h2>
-    <p>If you subscribe, we keep your email address and the date, and use them to send you our newsletter. We may use an email service to send it. We don't sell or share the list for anyone else's ads. You can <a href="subscribe.html#leave">take yourself off</a> any time. We then keep the address only so we know not to email it.</p>
+    <p>If you subscribe, we keep your email address and the date, and use them to send you our newsletter. A company called Resend delivers it, so it gets your address too. We don't sell or share the list for anyone else's ads. You can <a href="subscribe.html#leave">take yourself off</a> any time. We then keep the address only so we know not to email it.</p>
     <h2>Dog photos</h2>
     <p>If you send a photo, it's public right away, along with the dog's name and anything else you fill in. We remove location data from the photo. Want it taken down? <a href="https://www.instagram.com/tastefully_inappropriate/">Message us on Instagram</a>.</p>
     <h2>Other services</h2>
@@ -365,6 +365,23 @@ page({
     <h1 class="page-title">Behind the scenes</h1>
     <form id="key-form"><label for="key">Moderation key</label><input id="key" name="key" type="password" autocomplete="current-password" required><button type="submit">Open</button></form>
     <p id="note" role="status"></p>
+    <form id="mail" hidden>
+      <h2>Send a newsletter</h2>
+      <p id="mail-setup"></p>
+      <div id="unfinished"></div>
+      <label for="subject">Subject</label><input id="subject" name="subject" maxlength="150" required>
+      <label for="add-story">Add a story</label>
+      <select id="add-story"><option value="">Pick one to drop it in</option>${stories.map((s) => `<option value="${s.slug}" data-text="${esc(s.summary)}">${esc(s.title)}</option>`).join('')}</select>
+      <label for="body">Message</label><textarea id="body" name="body" rows="14" maxlength="20000" required aria-describedby="mail-tips"></textarea>
+      <p class="fine" id="mail-tips">Leave a blank line between paragraphs. Start a line with ## for a heading. Make a link like this: [Read it](https://tastefullyinappropriate.com/jobs). The unsubscribe link and your mailing address are added for you.</p>
+      <button type="button" id="preview">Preview</button>
+      <label for="test-to">Send yourself a test</label>
+      <div class="ask"><input id="test-to" type="email" autocomplete="email"><button type="button" id="test">Send test</button></div>
+      <button type="submit" id="send">Send to everyone</button>
+      <p id="mail-note" role="status"></p>
+      <iframe id="mail-preview" title="Newsletter preview" sandbox hidden></iframe>
+      <div id="past"></div>
+    </form>
     <div id="queue"></div>
   </div>
 </section>`,

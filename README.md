@@ -49,11 +49,19 @@ Visitors can send in photos of their own dogs. The form stays hidden until `BAR_
 
 ## Email list
 
-Visitors subscribe at the bottom of every page or at `/subscribe.html`, and take themselves off there too. Addresses are kept in Netlify Blobs, never in this repository. The site collects addresses. It doesn't send email.
+Visitors subscribe at the bottom of every page or at `/subscribe.html`, and take themselves off there too. Addresses are kept in Netlify Blobs, never in this repository. You write and send newsletters at `/moderate.html`. [Resend](https://resend.com) delivers them.
 
-1. Open `/moderate.html`, enter your key and choose **Download subscribers**.
-2. Import that file into a newsletter service and send from there.
-3. Before every send, download **unsubscribed** too and remove those people in the service. People who unsubscribe inside the service stay listed here, so let the service's own unsubscribe list win.
+To turn sending on:
+
+1. Make a Resend account, add your domain and copy the DNS records it gives you to wherever the domain's DNS is managed. Wait until Resend says it's verified.
+2. Create an API key in Resend with sending access only.
+3. In Netlify, add these environment variables, then redeploy. Never put them in this repository, which is public.
+   - `RESEND_API_KEY`: the key from step 2
+   - `MAIL_FROM`: for example `Tastefully Inappropriate <news@tastefullyinappropriate.com>`
+   - `MAIL_ADDRESS`: a postal address, printed in every email. A PO box works and keeps your home address private.
+   - `MAIL_REPLY_TO`: optional, an inbox you read
+
+Then open `/moderate.html`, write, preview, send yourself a test, and send. It goes out 25 people at a time. If it stops, for example at Resend's daily limit, choose **Continue** later and nobody gets it twice. Every email has an unsubscribe link that updates the list here.
 
 US law (CAN-SPAM) requires a postal address and a working unsubscribe link in every newsletter. Previews share the real list, so remove any test address you add. Signups need `BAR_ADMIN_KEY` (see The bar) and stop at 500 a day.
 
