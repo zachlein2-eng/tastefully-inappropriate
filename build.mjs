@@ -364,7 +364,7 @@ const sportsStories = stories.filter((s) => ['super-bowl-on-valentines-day', 'ho
 page({
   file: 'sports.html',
   title: 'Sports and scores | Tastefully Inappropriate',
-  description: 'The latest NFL, college football, NBA, NHL and MLB scores.',
+  description: "Today's, tomorrow's and yesterday's NFL, college football, NBA, NHL and MLB games and scores.",
   script: 'sports.js',
   body: `<section class="band">
   <h1 class="page-title">The scoreboard</h1>

@@ -209,9 +209,13 @@ td:last-child{font-weight:600;padding-right:0}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 24px}
 .tabs button{background:var(--wood);color:var(--paper)}
 .tabs button[aria-pressed=true]{background:var(--red);color:#fff}
-#scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;min-height:200px;align-content:start}
+#scores{min-height:200px}
+#scores section+section{margin-top:52px}
+#scores .date{margin:14px 0 18px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
 #scores article{padding:16px 18px;background:var(--wood)}
 #scores .live{outline:2px solid var(--red)}
+@media(max-width:480px){.games{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#scores article{padding:12px}#scores .team{gap:8px}}
 #scores p{margin:0}
 .when{font-size:15px;color:var(--amber)}
 .team{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
