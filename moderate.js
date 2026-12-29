@@ -1,4 +1,4 @@
-// Remove dog photos, and approve or reject anything waiting. The key stays in this tab only.
+// Download the email list, remove dog photos, and approve or reject anything waiting. The key stays in this tab only.
 const form = document.getElementById('key-form');
 const queues = document.getElementById('queue');
 const note = document.getElementById('note');
@@ -16,7 +16,7 @@ async function call(url, body) {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: body && JSON.stringify(body),
   });
-  if (reply.ok && reply.headers.get('content-type') === 'image/jpeg') return reply.blob();
+  if (reply.ok && /^(image\/jpeg|text\/csv)/.test(reply.headers.get('content-type'))) return reply.blob();
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw new Error(data.error || 'Something went wrong. Try again.');
   return data;
@@ -63,10 +63,33 @@ function row(url, content, id, actions) {
   return item;
 }
 
+function download(list, label) {
+  const button = el('button', label);
+  button.type = 'button';
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const link = el('a');
+      link.href = URL.createObjectURL(await call(`/api/subscribers?list=${list}`));
+      link.download = list === 'on' ? 'subscribers.csv' : 'unsubscribed.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+      note.textContent = '';
+    } catch (error) { note.textContent = error.message; }
+    button.disabled = false;
+  });
+  return button;
+}
+
 async function load() {
-  const all = await Promise.all(QUEUES.map(([, url]) => call(url)));
+  const [people, ...all] = await Promise.all(['/api/subscribers', ...QUEUES.map(([, url]) => url)].map((url) => call(url)));
   note.textContent = '';
-  queues.replaceChildren(...QUEUES.flatMap(([title, url, content], i) => {
+  queues.replaceChildren(
+    el('h2', 'Email list'),
+    el('p', `${people.on} subscribed, ${people.off} unsubscribed`),
+    download('on', 'Download subscribers'),
+    download('off', 'Download unsubscribed'),
+    ...QUEUES.flatMap(([title, url, content], i) => {
     const { waiting, pending, posts } = all[i];
     return [
       el('h2', title),

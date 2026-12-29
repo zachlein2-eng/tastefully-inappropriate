@@ -47,6 +47,16 @@ Breed facts and the unsafe cookout foods are in `content/goldens.json`, with the
 
 Visitors can send in photos of their own dogs. The form stays hidden until `BAR_ADMIN_KEY` is set in Netlify (see The bar). Photos are shrunk, stripped of location data and kept in Netlify Blobs, not in this repository. They appear right away. To take one down, open `/moderate.html`, enter your key and choose Remove. The page takes 40 photos a day and holds 200. To close uploads, delete `BAR_ADMIN_KEY` and redeploy, but note that `/moderate.html` needs it too.
 
+## Email list
+
+Visitors subscribe at the bottom of every page or at `/subscribe.html`, and take themselves off there too. Addresses are kept in Netlify Blobs, never in this repository. The site collects addresses. It doesn't send email.
+
+1. Open `/moderate.html`, enter your key and choose **Download subscribers**.
+2. Import that file into a newsletter service and send from there.
+3. Before every send, download **unsubscribed** too and remove those people in the service. People who unsubscribe inside the service stay listed here, so let the service's own unsubscribe list win.
+
+US law (CAN-SPAM) requires a postal address and a working unsubscribe link in every newsletter. Previews share the real list, so remove any test address you add. Signups need `BAR_ADMIN_KEY` (see The bar) and stop at 500 a day.
+
 ## Books
 
 The book list and the lessons from *Winning* are in `content/books.json`. Covers are in `images/books/`; a new book needs a `cover` file name its `height` at 300 wide, and its `amazon` ID (the ISBN-10 of a print edition).
