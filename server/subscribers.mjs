@@ -3,11 +3,34 @@
 import { clean, json, keyProblem } from './bar.mjs';
 
 const MAX_PER_DAY = 500;
-const code = (email) => Buffer.from(email).toString('base64url');
+export const code = (email) => Buffer.from(email).toString('base64url');
 const uncode = (key) => Buffer.from(key.split('/').at(-1), 'base64url').toString();
 // Starts with a letter or number, so an address can't act as a formula when the list opens in a spreadsheet.
-const isEmail = (email) => email.length <= 254 && /^[a-z0-9][a-z0-9._%+'-]{0,63}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(email) && !email.includes('..');
-const addresses = async (store, prefix) => (await store.list({ prefix })).blobs.map(({ key }) => uncode(key)).sort();
+export const isEmail = (email) => email.length <= 254 && /^[a-z0-9][a-z0-9._%+'-]{0,63}@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(email) && !email.includes('..');
+export const addresses = async (store, prefix) => (await store.list({ prefix })).blobs.map(({ key }) => uncode(key)).sort();
+
+async function leave(store, email) {
+  const id = code(email);
+  if (!await store.get(`on/${id}`, { type: 'json' })) return;
+  await store.setJSON(`off/${id}`, { date: new Date().toISOString() });
+  await store.delete(`on/${id}`);
+}
+
+// The unsubscribe link in each newsletter. Opening it only asks, because mail scanners open every link.
+// The button here, and the one Gmail and others show, send a POST.
+export async function unsubscribe(store, req) {
+  const email = uncode(new URL(req.url).searchParams.get('e') ?? '');
+  const show = (title, text, status = 200) => new Response(`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="band"><h1 class="page-title">${title}</h1>${text}<p><a href="/">Back to Tastefully Inappropriate</a></p></main></body></html>`, {
+    status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' },
+  });
+  if (!isEmail(email)) return show('That link is broken', '<p><a href="/subscribe.html#leave">Take yourself off the list here instead.</a></p>', 400);
+  if (req.method === 'GET') return show('Leaving already?', '<p>No hard feelings. One click and the emails stop.</p><form method="post"><button type="submit">Unsubscribe</button></form>');
+  if (req.method !== 'POST') return json({ error: 'Not found.' }, 404);
+  await leave(store, email);
+  return show("You're off the list", "<p>No more emails from us. We'll miss you, quietly.</p>");
+}
 
 // Always gives the same answer whether or not the address was on the list, so nobody can look people up.
 export async function subscribe(store, req, adminKey) {
@@ -24,10 +47,7 @@ export async function subscribe(store, req, adminKey) {
   const id = code(email);
   const date = new Date().toISOString();
   if (input.get('action') === 'leave') {
-    if (await store.get(`on/${id}`, { type: 'json' })) {
-      await store.setJSON(`off/${id}`, { date });
-      await store.delete(`on/${id}`);
-    }
+    await leave(store, email);
     return json({ ok: true });
   }
   if (await store.get(`on/${id}`, { type: 'json' })) return json({ ok: true });

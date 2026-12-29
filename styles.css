@@ -253,6 +253,11 @@ td:last-child{font-weight:600;padding-right:0}
 .star span{font-size:76px;color:var(--red)}
 .star p{margin:8px 0 0}
 
+#mail{margin-bottom:56px}
+#mail textarea{resize:vertical}
+#mail #send{margin-top:24px}
+#mail-preview{display:block;width:100%;height:640px;margin-top:20px;border:0;background:#fff}
+
 footer.band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;background:var(--wood)}
 footer p{margin:0}
 
