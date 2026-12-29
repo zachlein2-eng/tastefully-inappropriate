@@ -61,6 +61,10 @@ US law (CAN-SPAM) requires a postal address and a working unsubscribe link in ev
 
 The book list and the lessons from *Winning* are in `content/books.json`. Covers are in `images/books/`; a new book needs a `cover` file name its `height` at 300 wide, and its `amazon` ID (the ISBN-10 of a print edition).
 
+## Share images
+
+Links posted on LinkedIn, Facebook and X show `images/share.jpg` (1200x630). A page can use its own by passing `share` and `shareAlt` in `build.mjs`, as the jobs page does. Sites keep an old picture for a while, so refresh it with their own tools after a change.
+
 ## Jobs
 
 The job search page is in `content/jobs.json`: the daily schedule, LinkedIn to-do list, courses, message templates and interview tips. `premium` is the LinkedIn referral link and `book` is the Amazon link. Replace the referral link when the offer ends. Checkmarks are kept in the visitor's own browser.
