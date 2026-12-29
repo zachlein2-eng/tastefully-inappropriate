@@ -1,20 +1,157 @@
 {
-  "updated": "December 27, 2026",
+  "updated": "December 27 to 29, 2026",
   "work": [
-    {"topic": "The suit", "title": "Zegna", "image": "zegna", "alt": "a navy suit", "text": "Start here. Italian, quiet, and known for its own fabric. Get navy first, then charcoal. Neiman Marcus has suits around $4,890, so sit down before you open the link.", "url": "https://www.zegna.com/us-en/ready-to-wear/suits/product.navy-blue-15milmil15-wool-suit.22453038/", "shop": "Shop the navy suit"},
-    {"topic": "The other suit", "title": "Tom Ford", "image": "tom-ford", "alt": "a charcoal suit with wide lapels", "text": "Strong shoulders, sharp lapels, no apologies. For closing the deal, or looking like you did. Roughly $4,900 to $7,000 at Neiman Marcus.", "url": "https://www.neimanmarcus.com/c/clothing-clothing-suits-cat48730755", "shop": "Shop suits at Neiman Marcus"},
-    {"topic": "The no-tie office", "title": "Brunello Cucinelli", "image": "cucinelli", "alt": "a tan jacket over a gray sweater", "text": "For the man whose office went casual but whose bonus didn't. Soft jackets, great knits, and two-piece suits from about $5,950.", "url": "https://shop.brunellocucinelli.com/en-us/men/ready-to-wear/suits/", "shop": "Shop Cucinelli suits"},
-    {"topic": "The shirt", "title": "Turnbull & Asser", "image": "shirt", "alt": "a white dress shirt", "text": "The London shirtmaker with James Bond on its resume. Many run $425 and up before a sale. Buy white and pale blue. You're done.", "url": "https://turnbullandasser.com/collections/dress-shirts", "shop": "Shop dress shirts"},
-    {"topic": "The shoes", "title": "Crockett & Jones", "image": "shoes", "alt": "black cap-toe shoes", "text": "English shoes made in Northampton that can be resoled instead of replaced. One black pair, one brown. Shoe trees or shame.", "url": "https://us.crockettandjones.com/products/hallam-black-calf", "shop": "Shop the Hallam in black"},
-    {"topic": "The part that matters", "title": "A good tailor", "image": "tailor", "alt": "scissors and a tape measure", "text": "A cheaper suit that fits beats an expensive one that doesn't. Shoulders first, because those are hard to fix. Sleeves and hems are easy. Tip well."}
+    {
+      "topic": "The suit",
+      "title": "Zegna",
+      "image": "zegna",
+      "alt": "a navy suit",
+      "text": "Start here. Italian, quiet, and known for its own fabric. Get navy first, then charcoal. Neiman Marcus has suits around $4,890, so sit down before you open the link.",
+      "url": "https://www.zegna.com/us-en/ready-to-wear/suits/product.navy-blue-15milmil15-wool-suit.22453038/",
+      "shop": "Shop the navy suit"
+    },
+    {
+      "topic": "The other suit",
+      "title": "Tom Ford",
+      "image": "tom-ford",
+      "alt": "a charcoal suit with wide lapels",
+      "text": "Strong shoulders, sharp lapels, no apologies. For closing the deal, or looking like you did. Roughly $4,900 to $7,000 at Neiman Marcus.",
+      "url": "https://www.neimanmarcus.com/c/clothing-clothing-suits-cat48730755",
+      "shop": "Shop suits at Neiman Marcus"
+    },
+    {
+      "topic": "The no-tie office",
+      "title": "Brunello Cucinelli",
+      "image": "cucinelli",
+      "alt": "a tan jacket over a gray sweater",
+      "text": "For the man whose office went casual but whose bonus didn't. Soft jackets, great knits, and two-piece suits from about $5,950.",
+      "url": "https://shop.brunellocucinelli.com/en-us/men/ready-to-wear/suits/",
+      "shop": "Shop Cucinelli suits"
+    },
+    {
+      "topic": "The shirt",
+      "title": "Turnbull & Asser",
+      "image": "shirt",
+      "alt": "a white dress shirt",
+      "text": "The London shirtmaker with James Bond on its resume. Many run $425 and up before a sale. Buy white and pale blue. You're done.",
+      "url": "https://turnbullandasser.com/collections/dress-shirts",
+      "shop": "Shop dress shirts"
+    },
+    {
+      "topic": "The shoes",
+      "title": "Crockett & Jones",
+      "image": "shoes",
+      "alt": "black cap-toe shoes",
+      "text": "English shoes made in Northampton that can be resoled instead of replaced. One black pair, one brown. Shoe trees or shame.",
+      "url": "https://us.crockettandjones.com/products/hallam-black-calf",
+      "shop": "Shop the Hallam in black"
+    },
+    {
+      "topic": "The part that matters",
+      "title": "A good tailor",
+      "image": "tailor",
+      "alt": "scissors and a tape measure",
+      "text": "A cheaper suit that fits beats an expensive one that doesn't. Shoulders first, because those are hard to fix. Sleeves and hems are easy. Tip well."
+    }
   ],
   "bahama": [
-    ["The silk camp shirt", "$155 to $190", "Untucked. Always untucked.", "https://www.tommybahama.com/en/c/men-silk?q=%3A", "camp-shirt", "a green camp shirt with palm leaves"],
-    ["Boracay Island Chino", "$158", "Stretch, for the second plate.", "https://www.tommybahama.com/en/Boracay-Island-Chino/p/ST124524", "chino", "khaki chinos"],
-    ["IslandZone polo", "$110 to $128", "Golf, brunch, airport. In that order.", "https://www.tommybahama.com/en/c/men?q=%3A", "polo", "a coral polo shirt"]
+    [
+      "The silk camp shirt",
+      "$155 to $190",
+      "Untucked. Always untucked.",
+      "https://www.tommybahama.com/en/c/men-silk?q=%3A",
+      "camp-shirt",
+      "a green camp shirt with palm leaves"
+    ],
+    [
+      "Boracay Island Chino",
+      "$158",
+      "Stretch, for the second plate.",
+      "https://www.tommybahama.com/en/Boracay-Island-Chino/p/ST124524",
+      "chino",
+      "khaki chinos"
+    ],
+    [
+      "IslandZone polo",
+      "$110 to $128",
+      "Golf, brunch, airport. In that order.",
+      "https://www.tommybahama.com/en/c/men?q=%3A",
+      "polo",
+      "a coral polo shirt"
+    ]
   ],
   "leisure": [
-    {"topic": "Cold beach mornings", "title": "Faherty", "image": "sweater-shirt", "alt": "a red plaid shirt", "text": "The Legend Sweater Shirt looks like a flannel and feels like you called in sick. Usually $178.", "url": "https://fahertybrand.com/collections/mens-legend-sweater-shirts", "shop": "Shop Legend shirts"},
-    {"topic": "The pool", "title": "Orlebar Brown", "image": "swim-shorts", "alt": "navy swim shorts", "text": "Swim shorts cut like real shorts, so you can walk to the bar without a costume change.", "url": "https://orlebarbrown.com/en-us/products/bulldog-navy-swimwear-250030", "shop": "Shop the navy Bulldog shorts"}
+    {
+      "topic": "Cold beach mornings",
+      "title": "Faherty",
+      "image": "sweater-shirt",
+      "alt": "a red plaid shirt",
+      "text": "The Legend Sweater Shirt looks like a flannel and feels like you called in sick. Usually $178.",
+      "url": "https://fahertybrand.com/collections/mens-legend-sweater-shirts",
+      "shop": "Shop Legend shirts"
+    },
+    {
+      "topic": "The pool",
+      "title": "Orlebar Brown",
+      "image": "swim-shorts",
+      "alt": "navy swim shorts",
+      "text": "Swim shorts cut like real shorts, so you can walk to the bar without a costume change.",
+      "url": "https://orlebarbrown.com/en-us/products/bulldog-navy-swimwear-250030",
+      "shop": "Shop the navy Bulldog shorts"
+    }
+  ],
+  "cold": [
+    {
+      "topic": "The coat",
+      "title": "Suitsupply",
+      "image": "overcoat",
+      "alt": "a navy overcoat",
+      "text": "A navy overcoat in pure wool, about $499 to $599. It makes a hoodie look like a decision.",
+      "url": "https://suitsupply.com/en-us/men/coats/navy-overcoat/J1461.html",
+      "shop": "Shop the navy overcoat"
+    },
+    {
+      "topic": "Rain, dogs, errands",
+      "title": "Barbour Bedale",
+      "image": "wax-jacket",
+      "alt": "an olive waxed jacket with a brown collar",
+      "text": "Waxed cotton, big pockets, about $425. It looks better beat up, which makes it the only thing in the house that does.",
+      "url": "https://www.barbour.com/us/bedale%C2%AE-waxed-jacket-MWX0018NY9148.html",
+      "shop": "Shop the Bedale"
+    },
+    {
+      "topic": "The sweater",
+      "title": "Polo Ralph Lauren",
+      "image": "cable-knit",
+      "alt": "a cream cable-knit sweater with a quarter zip",
+      "text": "A cable-knit quarter-zip in wool with a little cashmere, about $185. You'll look like you own a boat. Don't correct anyone.",
+      "url": "https://www.ralphlauren.com/men-clothing-sweaters/cable-knit-quarter-zip-sweater/625234.html",
+      "shop": "Shop the quarter-zip"
+    },
+    {
+      "topic": "The boots",
+      "title": "Red Wing Iron Ranger",
+      "image": "boots",
+      "alt": "brown leather lace-up boots",
+      "text": "About $350, and stiff as a bank manager for the first few weeks. Wear them around the house. Then wear them for years.",
+      "url": "https://www.redwingshoes.com/mens/heritage/iron-ranger/iron-ranger-08111.html",
+      "shop": "Shop the Iron Ranger"
+    },
+    {
+      "topic": "The gloves",
+      "title": "Hestra",
+      "image": "gloves",
+      "alt": "tan leather gloves",
+      "text": "Deerskin outside, wool inside, about $125 at Orvis. Buy one pair. Lose one glove by February, like everybody.",
+      "url": "https://www.orvis.com/product/hestra-deerskin-wool-tricot-gloves/3HRA.html",
+      "shop": "Shop the deerskin gloves"
+    },
+    {
+      "topic": "The scarf",
+      "title": "The one you already own",
+      "image": "scarf",
+      "alt": "a gray scarf with red stripes",
+      "text": "Plain wool, gray or navy, tied once. If you watched a video to learn the knot, untie it."
+    }
   ]
 }

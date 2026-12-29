@@ -1,25 +1,155 @@
 {
   "workouts": [
-    {"topic": "Two or three days a week", "title": "Lift heavy things", "text": "Squat, hinge, push, pull, carry. Pick one of each. Do two or three sets of 8 to 12, and stop when another good rep isn't in you. The mirror will wait. So will the guy filming himself."},
-    {"topic": "Most days", "title": "Walk like you're late", "text": "Brisk walking counts. If you can talk but not sing, you're at the right pace. If you can sing, speed up, for everyone's sake."},
-    {"topic": "Once or twice a week", "title": "Go hard, briefly", "text": "Bike, row, run or climb a hill. Push for a minute, ease off for two, repeat until you've reconsidered your life. Get a doctor's okay first if you have heart trouble or haven't moved since high school."},
-    {"topic": "Ten minutes, often", "title": "Balance and core", "text": "Planks, single-leg work, some stretching. Trainers ranked it third on their list of 2027 trends. Your back ranked it first the morning you hurt it sneezing."},
-    {"topic": "When motivation dies", "title": "Take a class", "text": "Someone tells you what to do and people notice when you quit. It's a meeting, but useful. Group classes made the 2027 top ten."},
-    {"topic": "Already on your wrist", "title": "Wear the watch, sometimes ignore it", "text": "Wearables are the number one fitness trend again. Use it to count steps and spot patterns. Don't let a watch tell you how you slept before you've decided."}
+    {
+      "topic": "Two or three days a week",
+      "title": "Lift heavy things",
+      "text": "Squat, hinge, push, pull, carry. Pick one of each. Do two or three sets of 8 to 12, and stop when another good rep isn't in you. The mirror will wait. So will the guy filming himself."
+    },
+    {
+      "topic": "Most days",
+      "title": "Walk like you're late",
+      "text": "Brisk walking counts. If you can talk but not sing, you're at the right pace. If you can sing, speed up, for everyone's sake."
+    },
+    {
+      "topic": "Once or twice a week",
+      "title": "Go hard, briefly",
+      "text": "Bike, row, run or climb a hill. Push for a minute, ease off for two, repeat until you've reconsidered your life. Get a doctor's okay first if you have heart trouble or haven't moved since high school."
+    },
+    {
+      "topic": "Ten minutes, often",
+      "title": "Balance and core",
+      "text": "Planks, single-leg work, some stretching. Trainers ranked it third on their list of 2027 trends. Your back ranked it first the morning you hurt it sneezing."
+    },
+    {
+      "topic": "When motivation dies",
+      "title": "Take a class",
+      "text": "Someone tells you what to do and people notice when you quit. It's a meeting, but useful. Group classes made the 2027 top ten."
+    },
+    {
+      "topic": "Already on your wrist",
+      "title": "Wear the watch, sometimes ignore it",
+      "text": "Wearables are the number one fitness trend again. Use it to count steps and spot patterns. Don't let a watch tell you how you slept before you've decided."
+    }
   ],
   "week": [
-    ["Monday", "Lift", "All five moves. Yes, legs too."],
-    ["Tuesday", "Walk 30 minutes", "Take the call outside"],
-    ["Wednesday", "Hard intervals, 20 minutes", "Counts double toward the total"],
-    ["Thursday", "Walk 30 minutes", "Add 10 of core"],
-    ["Friday", "Lift", "Earn the weekend"],
-    ["Saturday", "Something fun, 50 minutes", "Golf counts if you walk"],
-    ["Sunday", "Rest", "You've trained for this"]
+    [
+      "Monday",
+      "Lift",
+      "All five moves. Yes, legs too."
+    ],
+    [
+      "Tuesday",
+      "Walk 30 minutes",
+      "Take the call outside"
+    ],
+    [
+      "Wednesday",
+      "Hard intervals, 20 minutes",
+      "Counts double toward the total"
+    ],
+    [
+      "Thursday",
+      "Walk 30 minutes",
+      "Add 10 of core"
+    ],
+    [
+      "Friday",
+      "Lift",
+      "Earn the weekend"
+    ],
+    [
+      "Saturday",
+      "Something fun, 50 minutes",
+      "Golf counts if you walk"
+    ],
+    [
+      "Sunday",
+      "Rest",
+      "You've trained for this"
+    ]
   ],
   "diets": [
-    {"score": "100", "name": "DASH", "text": "Built to lower blood pressure. Vegetables, fruit, whole grains, lean protein, less salt. The name is terrible. The results aren't."},
-    {"score": "92", "name": "Pescatarian", "text": "Plants, plus fish. You get to order the salmon and look like you planned it."},
-    {"score": "89", "name": "Mediterranean", "text": "Olive oil, fish, beans, vegetables and nuts. It lost points for allowing wine and not mentioning salt, which is also why people like it."},
-    {"score": "86", "name": "Vegetarian", "text": "With eggs and dairy. Don't panic. Try it on a Tuesday and tell no one."}
+    {
+      "score": "100",
+      "name": "DASH",
+      "text": "Built to lower blood pressure. Vegetables, fruit, whole grains, lean protein, less salt. The name is terrible. The results aren't."
+    },
+    {
+      "score": "92",
+      "name": "Pescatarian",
+      "text": "Plants, plus fish. You get to order the salmon and look like you planned it."
+    },
+    {
+      "score": "89",
+      "name": "Mediterranean",
+      "text": "Olive oil, fish, beans, vegetables and nuts. It lost points for allowing wine and not mentioning salt, which is also why people like it."
+    },
+    {
+      "score": "86",
+      "name": "Vegetarian",
+      "text": "With eggs and dairy. Don't panic. Try it on a Tuesday and tell no one."
+    }
+  ],
+  "noGym": [
+    [
+      "Squat to a chair",
+      "10 times",
+      "Then don't sit"
+    ],
+    [
+      "Push-ups",
+      "8 times",
+      "Hands on a counter if you need it"
+    ],
+    [
+      "Reverse lunges",
+      "6 each leg",
+      "Hold the wall, no shame"
+    ],
+    [
+      "Backpack row",
+      "10 times",
+      "Fill it with books you haven't finished"
+    ],
+    [
+      "Plank",
+      "30 seconds",
+      "Longer than it sounds"
+    ],
+    [
+      "Rest",
+      "1 minute",
+      "Then go around again until the clock hits 20"
+    ]
+  ],
+  "worth": [
+    {
+      "topic": "Mostly yes",
+      "title": "Creatine",
+      "text": "Three to five grams a day is considered safe for healthy adults, and there's a lot of research behind it. Skip the giant loading dose. If you have kidney trouble, ask your doctor first. The tub will still look like motor oil.",
+      "source": "Harvard Health",
+      "url": "https://health.harvard.edu/exercise-and-fitness/what-is-creatine-potential-benefits-and-risks-of-this-popular-supplement"
+    },
+    {
+      "topic": "Yes, within reason",
+      "title": "More protein",
+      "text": "To build muscle, the usual target is 1.2 to 1.6 grams per kilogram of body weight. For a 200-pound man, that's about 110 to 145 grams a day. That's chicken and eggs, not a lifestyle.",
+      "source": "Cleveland Clinic",
+      "url": "https://health.clevelandclinic.org/how-much-protein-you-need"
+    },
+    {
+      "topic": "Careful",
+      "title": "The cold plunge",
+      "text": "Sudden cold spikes your breathing, heart rate and blood pressure. The heart association found little proof of the big health claims. With any heart history, stay out. Otherwise, it's a free way to swear in front of your neighbors.",
+      "source": "American Heart Association",
+      "url": "https://www.heart.org/en/news/2022/12/09/youre-not-a-polar-bear-the-plunge-into-cold-water-comes-with-risks"
+    },
+    {
+      "topic": "If you like a finish line",
+      "title": "Hyrox",
+      "text": "Run a kilometer, do a station, repeat eight times. Stations include sled pushes, burpee jumps and 100 wall balls. Events like this just made the trainers' top 20 for the first time. Bring a friend to carry you out.",
+      "source": "Hyrox",
+      "url": "https://hyrox.com/the-fitness-race/"
+    }
   ]
 }

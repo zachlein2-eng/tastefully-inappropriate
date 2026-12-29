@@ -63,11 +63,11 @@ The book list and the lessons from *Winning* are in `content/books.json`. Covers
 
 ## Fitness and style
 
-Workouts, the weekly plan and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`. Recheck prices when you change its `updated` date.
+Workouts, the weekly plan and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`, with their drawings in `images/style/`. Recheck prices when you change its `updated` date.
 
 ## Travel and stocks
 
-Destinations are in `content/travel.json` and stock picks are in `content/stocks.json`. Change the `updated` date when you check the numbers again. Keep the risks and the Anthropic disclosure on the stocks page.
+Destinations and new flights are in `content/travel.json` and stock picks are in `content/stocks.json`. Change the `updated` date when you check the numbers again. Keep the risks and the Anthropic disclosure on the stocks page.
 
 ## Sports
 

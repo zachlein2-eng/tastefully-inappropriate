@@ -1,11 +1,117 @@
 {
-  "updated": "December 27, 2026",
+  "updated": "December 27 to 29, 2026",
   "places": [
-    {"name": "Aruba", "high": "86°", "who": "For the guy who checks the forecast hourly", "text": "It sits outside the hurricane belt, the dry season runs January through April, and there's usually a breeze. The hardest decision is which side of the chair to lie on.", "paper": "Passport", "weather": "https://weatherspark.com/m/150199/1/Average-Weather-in-January-in-Aruba", "source": "State Department: Level 1, normal precautions", "url": "https://travel.state.gov/en/international-travel/travel-advisories/aruba.html"},
-    {"name": "San Juan, Puerto Rico", "high": "83°", "who": "For the guy whose passport expired in 2019", "text": "Beach by day, old city by night, rum throughout. U.S. citizens don't need a passport to fly there from the mainland. You do need to remember your license.", "paper": "No passport needed", "weather": "https://weatherspark.com/m/27814/1/Average-Weather-in-January-in-San-Juan-Puerto-Rico", "source": "USA.gov on visiting U.S. territories", "url": "https://www.usa.gov/visit-territories"},
-    {"name": "Cabo San Lucas, Mexico", "high": "79°", "who": "For the group trip that needs supervision", "text": "Fishing, golf, tequila at the source, and whales passing through from about mid-December into April. The whales are better behaved than your group.", "paper": "Passport", "weather": "https://weatherspark.com/m/2918/1/Average-Weather-in-January-in-Cabo-San-Lucas-Mexico", "source": "State Department: Level 2, increased caution, citing terrorism and crime", "url": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"},
-    {"name": "Honolulu, Hawaii", "high": "79°", "who": "For the guy who has something to make up for", "text": "Long flight, big payoff. Winter is when the North Shore gets its famous surf. Watch it from the sand, like a person with a mortgage.", "paper": "No passport needed", "weather": "https://weatherspark.com/m/139/1/Average-Weather-in-January-in-Honolulu-Hawaii-United-States"},
-    {"name": "Key West, Florida", "high": "77°", "who": "For the road tripper", "text": "Drive the Overseas Highway until you run out of country. The ocean is on both sides, the bars open early, and the chickens have the right of way.", "paper": "No passport needed", "weather": "https://www.weather.gov/media/key/Climate/Florida-Keys-Seasonal-Normals_1991-2020.pdf"},
-    {"name": "Scottsdale, Arizona", "high": "69°", "who": "For golf, steak and cold beer", "text": "Not a beach, but a 78° average high by March. Spring training is scheduled to start February 19. The players are locked out, though, so book a room you can cancel.", "paper": "No passport needed", "weather": "https://www.experiencescottsdale.com/plan-your-trip/weather/", "source": "MLB on the lockout", "url": "https://www.mlb.com/news/why-is-there-a-lockout-in-mlb-2026-27"}
+    {
+      "name": "Guanacaste, Costa Rica",
+      "high": "92°",
+      "who": "For the guy who wants a story",
+      "text": "January is dry season on the northwest coast. Surf, volcanoes, and monkeys with no respect for your lunch. Rip currents are serious here, so swim where there's a lifeguard and ask first.",
+      "paper": "Passport",
+      "weather": "https://weatherspark.com/m/14907/1/Average-Weather-in-January-in-Liberia-Costa-Rica",
+      "source": "State Department: Level 2, increased caution, citing crime",
+      "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/costa-rica-travel-advisory.html"
+    },
+    {
+      "name": "Aruba",
+      "high": "86°",
+      "who": "For the guy who checks the forecast hourly",
+      "text": "It sits outside the hurricane belt, the dry season runs January through April, and there's usually a breeze. The hardest decision is which side of the chair to lie on.",
+      "paper": "Passport",
+      "weather": "https://weatherspark.com/m/150199/1/Average-Weather-in-January-in-Aruba",
+      "source": "State Department: Level 1, normal precautions",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/aruba.html"
+    },
+    {
+      "name": "Willemstad, Curaçao",
+      "high": "85°",
+      "who": "For the guy who already did Aruba",
+      "text": "Same warm corner of the Caribbean, with a waterfront painted like a box of crayons. Swim, eat, wander, and repeat until your phone gives up on you.",
+      "paper": "Passport",
+      "weather": "https://weatherspark.com/m/27403/1/Average-Weather-in-January-in-Willemstad-Cura%C3%A7ao",
+      "source": "State Department: Level 1, normal precautions",
+      "url": "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/curacao-travel-advisory.html"
+    },
+    {
+      "name": "San Juan, Puerto Rico",
+      "high": "83°",
+      "who": "For the guy whose passport expired in 2019",
+      "text": "Beach by day, old city by night, rum throughout. U.S. citizens don't need a passport to fly there from the mainland. You do need to remember your license.",
+      "paper": "No passport needed",
+      "weather": "https://weatherspark.com/m/27814/1/Average-Weather-in-January-in-San-Juan-Puerto-Rico",
+      "source": "USA.gov on visiting U.S. territories",
+      "url": "https://www.usa.gov/visit-territories"
+    },
+    {
+      "name": "Cabo San Lucas, Mexico",
+      "high": "79°",
+      "who": "For the group trip that needs supervision",
+      "text": "Fishing, golf, tequila at the source, and whales passing through from about mid-December into April. The whales are better behaved than your group.",
+      "paper": "Passport",
+      "weather": "https://weatherspark.com/m/2918/1/Average-Weather-in-January-in-Cabo-San-Lucas-Mexico",
+      "source": "State Department: Level 2, increased caution, citing terrorism and crime",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+    },
+    {
+      "name": "Nassau, Bahamas",
+      "high": "78°",
+      "who": "For the long weekend",
+      "text": "Close enough for three nights, which is as long as some friendships can take. Conch, casinos, and water that looks edited.",
+      "paper": "Passport",
+      "weather": "https://weatherspark.com/m/20786/1/Average-Weather-in-January-in-Nassau-Bahamas",
+      "source": "State Department: Level 2, increased caution, citing crime",
+      "url": "https://travel.state.gov/en/international-travel/travel-advisories/the-bahamas.html"
+    },
+    {
+      "name": "Honolulu, Hawaii",
+      "high": "79°",
+      "who": "For the guy who has something to make up for",
+      "text": "Long flight, big payoff. Winter is when the North Shore gets its famous surf. Watch it from the sand, like a person with a mortgage.",
+      "paper": "No passport needed",
+      "weather": "https://weatherspark.com/m/139/1/Average-Weather-in-January-in-Honolulu-Hawaii-United-States"
+    },
+    {
+      "name": "Key West, Florida",
+      "high": "77°",
+      "who": "For the road tripper",
+      "text": "Drive the Overseas Highway until you run out of country. The ocean is on both sides, the bars open early, and the chickens have the right of way.",
+      "paper": "No passport needed",
+      "weather": "https://www.weather.gov/media/key/Climate/Florida-Keys-Seasonal-Normals_1991-2020.pdf"
+    },
+    {
+      "name": "Scottsdale, Arizona",
+      "high": "69°",
+      "who": "For golf, steak and cold beer",
+      "text": "Not a beach, but a 78° average high by March. Spring training is scheduled to start February 19. The players are locked out, though, so book a room you can cancel.",
+      "paper": "No passport needed",
+      "weather": "https://www.experiencescottsdale.com/plan-your-trip/weather/",
+      "source": "MLB on the lockout",
+      "url": "https://www.mlb.com/news/why-is-there-a-lockout-in-mlb-2026-27"
+    }
+  ],
+  "flights": [
+    [
+      "January 7",
+      "Pittsburgh to Cancún or Punta Cana",
+      "Breeze, three times a week",
+      "https://simpleflying.com/breeze-airways-launches-7-new-nonstop-routes-in-2-weeks-sun-getaways/"
+    ],
+    [
+      "January 8",
+      "Columbus to Punta Cana",
+      "Breeze, Mondays and Fridays",
+      "https://simpleflying.com/breeze-airways-launches-7-new-nonstop-routes-in-2-weeks-sun-getaways/"
+    ],
+    [
+      "January 8",
+      "Richmond to Cancún",
+      "Breeze, Mondays and Fridays",
+      "https://flyrichmond.com/breeze-announces-nonstop-service-to-cancun/"
+    ],
+    [
+      "March 13",
+      "Nashville to Aruba or St. Thomas",
+      "Southwest, Saturdays",
+      "https://thepointsguy.com/news/southwest-airlines-march-2027-expansion-15-routes"
+    ]
   ]
 }

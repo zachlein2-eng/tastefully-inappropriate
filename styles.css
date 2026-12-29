@@ -57,7 +57,7 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .text li{margin-top:8px}
 .text b{font:inherit;font-weight:600}
 .summary{font-size:22px;line-height:1.4;color:var(--amber)}
-.more{background:var(--wood)}
+.more,#worth-it{background:var(--wood)}
 .places{display:grid;grid-template-columns:1fr 1fr;gap:44px clamp(24px,4vw,56px);margin:44px 0}
 .places article{display:grid;grid-template-columns:clamp(84px,9vw,130px) 1fr;gap:20px}
 .places .high{font:clamp(70px,7.500vw,110px)/.85 "Bebas Neue",Impact,sans-serif;color:var(--amber);text-decoration:none}
@@ -170,6 +170,7 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #gta{background:var(--red);color:#fff}
 #gta .page-title::after{background:var(--black)}
 #gta dl div{border-color:#fff}
+#no-gym dl div{border-color:var(--wood)}
 .wide{display:block;width:100%;height:auto}
 .band .wide{margin-top:32px}
 .hero-dogs{margin:0}
@@ -189,7 +190,7 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #dog-preview[hidden]{display:none}
 #dog-form button{margin-top:20px}
 #find{background:var(--wood)}
-#awards,#coming,#breed,#calendar,#week,#bahama{background:var(--paper);color:var(--black)}
+#awards,#coming,#breed,#calendar,#week,#bahama,#flights{background:var(--paper);color:var(--black)}
 dl{margin:28px 0 0}
 [data-until][hidden]{display:none}
 .btn.all{margin-top:40px}
