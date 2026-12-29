@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'super-bowl-on-valentines-day', 'road-trip-rules', 'new-years-day-recovery', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'new-years-day-recovery', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -119,7 +119,7 @@ const cardImg = (name, alt, root = '') =>
   `<img src="${root}images/${name}.webp" width="262" height="356" alt="${esc(alt)}">`;
 
 const big = (s, cls) => `<article class="${cls}">
-    <img src="images/${s.photo}.webp" alt="" ${s.photo === 'story-car' ? 'width="535" height="335"' : 'width="615" height="278"'}>
+    <img src="images/${s.photo}.webp" alt="" ${{ 'story-car': 'width="535" height="335"', 'story-bourbon': 'width="615" height="278"' }[s.photo] || 'width="1200" height="750"'}>
     <div>
       <p class="topic">${esc(s.topic)}</p>
       <h2><a href="stories/${s.slug}.html">${esc(s.title)}</a></h2>
@@ -162,7 +162,7 @@ page({
   <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
   <a class="band" href="gaming.html"><b>Get the GTA 6 news</b><span>What's real, what's rumor, and the big games coming next.</span></a>
   <a class="band" href="goldens.html"><b>Pet the dog</b><span>Golden retrievers. The one thing here nobody argues about.</span></a>
-  <a class="band" href="travel.html"><b>Get out of the cold</b> Six warm places for the months that aren't.</a>
+  <a class="band" href="travel.html"><b>Get out of the cold</b> Nine warm places for the months that aren't.</a>
   <a class="band" href="stocks.html"><b>Bet on the robots</b> Four AI stocks we like for 2027, and what could go wrong.</a>
   <a class="band" href="fitness.html"><b>Get off the couch</b><span>Workouts and diets worth the trouble, minus the yelling.</span></a>
   <a class="band" href="style.html"><b>Put on real pants</b><span>High-end office wear, and what to change into after.</span></a>
@@ -458,6 +458,25 @@ page({
     ${fitness.week.map(([d, w, n]) => `<div><dt>${d}</dt><dd>${esc(w)} <small>${esc(n)}</small></dd></div>`).join('\n    ')}
   </dl>
 </section>
+<section class="band" id="no-gym">
+  <h2>Twenty minutes, no gym</h2>
+  <p>For the days you can't face the parking lot. Go around until time's up, and stop if something hurts in a bad way.</p>
+  <dl>
+    ${fitness.noGym.map(([m, n, x]) => `<div><dt>${esc(m)}</dt><dd>${esc(n)} <small>${esc(x)}</small></dd></div>`).join('\n    ')}
+  </dl>
+</section>
+<section class="band" id="worth-it">
+  <h2>Is it worth it?</h2>
+  <p>Four things your loudest friend won't stop talking about.</p>
+  <div class="news">
+    ${fitness.worth.map((n) => `<article>
+      <p class="topic">${esc(n.topic)}</p>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.text)}</p>
+      <p><a href="${esc(n.url)}">Source: ${esc(n.source)}</a></p>
+    </article>`).join('\n    ')}
+  </div>
+</section>
 <section class="band">
   <h2>Eat like you'd like to stick around</h2>
   <p>The big number is a score out of 100 from the American Heart Association, for how well each diet matches its advice on heart health.</p>
@@ -514,6 +533,13 @@ page({
   <p>The expensive stuff, on purpose. Buy less of it and wear it for years.</p>
   <div class="news rack">
     ${clothes(style.work)}
+  </div>
+</section>
+<section class="band" id="cold">
+  <h2>For the cold</h2>
+  <p>So you can stop wearing the ski jacket to dinner.</p>
+  <div class="news rack">
+    ${clothes(style.cold)}
   </div>
 </section>
 <section class="band" id="bahama">
@@ -655,10 +681,10 @@ page({
 page({
   file: 'travel.html',
   title: 'Warm winter travel | Tastefully Inappropriate',
-  description: 'Six warm places to go this winter, with average January highs and whether you need a passport.',
+  description: 'Nine warm places to go this winter, with average January highs and whether you need a passport.',
   body: `<section class="band">
   <h1 class="page-title">Get out of the cold</h1>
-  <p>Six warm places for people who've scraped enough windshields. The big number is the average January high.</p>
+  <p>Nine warm places for people who've scraped enough windshields. The big number is the average January high.</p>
   <div class="places">
     ${travel.places.map((p) => `<article>
       <a class="high" href="${esc(p.weather)}" aria-label="Average January high in ${esc(p.name)}: ${esc(p.high)} Fahrenheit">${esc(p.high)}</a>
@@ -671,6 +697,13 @@ page({
     </article>`).join('\n    ')}
   </div>
   <p class="fine">Highs are long-term averages in Fahrenheit, so pack a layer. Tap one for its source. Key West's covers December through February. "No passport needed" means U.S. citizens flying from the mainland. Travel advisories checked ${esc(travel.updated)}. They change, so look again before you book.</p>
+</section>
+<section class="band" id="flights">
+  <h2>New ways out of town</h2>
+  <p>Nonstops starting this winter. Schedules move, so check with the airline before you tell your boss.</p>
+  <dl>
+    ${travel.flights.map(([d, w, n, u]) => `<div><dt>${esc(d)}</dt><dd>${esc(w)} <small><a href="${esc(u)}">${esc(n)}</a></small></dd></div>`).join('\n    ')}
+  </dl>
 </section>
 <section class="more band">
   <h2>Before you pack</h2>
@@ -765,7 +798,7 @@ page({
   <h2>Clear your calendar</h2>
   <p>Big releases in early 2027, from <a href="${esc(gaming.releasesUrl)}">GameSpot's schedule</a>. Dates move, so check before you book the day off.</p>
   <dl>
-    ${gaming.releases.map((g) => `<div${until(g)}><dt>${esc(g.date)}</dt><dd>${esc(g.name)} <small>${esc(g.on)}</small></dd></div>`).join('\n    ')}
+    ${gaming.releases.map((g) => `<div${until(g)}><dt>${esc(g.date)}</dt><dd>${esc(g.name)}${g.on ? ` <small>${esc(g.on)}</small>` : ''}</dd></div>`).join('\n    ')}
   </dl>
 </section>
 <section class="more band">
