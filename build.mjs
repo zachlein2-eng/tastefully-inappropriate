@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'new-years-day-recovery', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'pour-at-midnight', 'dry-january', 'fix-lunch-first', 'cabernet-explained', 'new-years-day-recovery', 'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -174,7 +174,7 @@ page({
   <a class="band" href="goldens.html"><b>Pet the dog</b><span>Golden retrievers. The one thing here nobody argues about.</span></a>
   <a class="band" href="travel.html"><b>Get out of the cold</b> Nine warm places for the months that aren't.</a>
   <a class="band" href="stocks.html"><b>Bet on the robots</b> Four AI stocks we like for 2027, and what could go wrong.</a>
-  <a class="band" href="fitness.html"><b>Get off the couch</b><span>Workouts and diets worth the trouble, minus the yelling.</span></a>
+  <a class="band" href="fitness.html"><b>Get off the couch</b><span>Workouts, nutrition and diets worth the trouble, minus the yelling.</span></a>
   <a class="band" href="style.html"><b>Put on real pants</b><span>High-end office wear, and what to change into after.</span></a>
   <a class="band" href="books.html"><b>Read a real book</b><span>Business books worth finishing, starting with Jack Welch.</span></a>
   <a class="band" href="music.html"><b>Turn it up</b><span>Ella Langley, new acts, and the best albums ever made.</span></a>
@@ -185,7 +185,7 @@ page({
 page({
   file: 'stories.html',
   title: 'All the stories | Tastefully Inappropriate',
-  description: 'Every story: cars, drinks, food, fitness, style, books, sports, music, tech, gaming, dogs, travel and relationships.',
+  description: 'Every story: cars, drinks, food, fitness, nutrition, style, books, sports, music, tech, gaming, dogs, travel and relationships.',
   body: `<section class="band">
   <h1 class="page-title">All the stories</h1>
   <p>Good advice, badly behaved.</p>
@@ -299,7 +299,7 @@ ${bar.posting ? `<section class="band talk" id="talk">
 <section class="more band">
   <h2>Know before you pour</h2>
   <div class="grid">
-    ${stories.filter((s) => ['Bourbon', 'Tequila'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
+    ${stories.filter((s) => ['Bourbon', 'Tequila', 'Cabernet'].includes(s.topic)).map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });
@@ -472,7 +472,7 @@ const plain = (items) => items.map((n) => `<article>
 page({
   file: 'fitness.html',
   title: 'Health and fitness | Tastefully Inappropriate',
-  description: 'Workouts worth doing, a simple week, and popular diets scored by the American Heart Association.',
+  description: 'Workouts worth doing, a simple week, nutrition basics, and popular diets scored by the American Heart Association.',
   body: `<section class="band">
   <h1 class="page-title">Get off the couch</h1>
   <p>The target is 150 minutes of moderate movement a week and two days of strength work, <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html">according to the CDC</a>. Here's how to get there without becoming insufferable.</p>
@@ -507,6 +507,29 @@ page({
     </article>`).join('\n    ')}
   </div>
 </section>
+<section class="band" id="nutrition">
+  <h2>Nutrition, minus the lecture</h2>
+  <p>Four numbers cover most of it. You don't have to track them forever. Check a normal week, wince, adjust.</p>
+  <dl>
+    ${fitness.nutrition.numbers.map(([k, n, x, u]) => `<div><dt>${esc(k)}</dt><dd>${esc(n)} <small><a href="${esc(u)}">${esc(x)}</a></small></dd></div>`).join('\n    ')}
+  </dl>
+  <p><b>Read a label in ten seconds:</b> look at the percent daily value. <a href="https://www.fda.gov/food/new-nutrition-facts-label/lows-and-highs-percent-daily-value-new-nutrition-facts-label">The FDA calls</a> 5 percent or less low, and 20 percent or more high. You want fiber high, and sodium, added sugar and saturated fat low. Then check the serving size, because it's never the whole bag.</p>
+</section>
+<section class="band" id="plate">
+  <h2>Build the plate</h2>
+  <p>No scale, no app. It's <a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/">Harvard's Healthy Eating Plate</a>, with our commentary.</p>
+  <div class="news">
+    ${plain(fitness.nutrition.plate)}
+  </div>
+</section>
+<section class="band" id="day">
+  <h2>A day of eating like an adult</h2>
+  <p>An example, not a prescription. Portions depend on your size and how much you move.</p>
+  <dl>
+    ${fitness.nutrition.day.map(([m, f, n]) => `<div><dt>${esc(m)}</dt><dd>${esc(f)} <small>${esc(n)}</small></dd></div>`).join('\n    ')}
+  </dl>
+  <p class="fine">These are general targets for healthy adults. Kidney disease, diabetes, high blood pressure and some medicines change them, so ask your doctor or a dietitian what's right for you.</p>
+</section>
 <section class="band">
   <h2>Eat like you'd like to stick around</h2>
   <p>The big number is a score out of 100 from the American Heart Association, for how well each diet matches its advice on heart health.</p>
@@ -535,7 +558,7 @@ page({
 <section class="more band">
   <h2>Keep going</h2>
   <div class="grid">
-    ${stories.filter((s) => s.topic === 'Fitness' || s.slug === 'new-years-day-recovery').map((s) => small(s)).join('\n    ')}
+    ${stories.filter((s) => ['Fitness', 'Nutrition', 'Health'].includes(s.topic) || s.slug === 'new-years-day-recovery').map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });

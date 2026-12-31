@@ -79,7 +79,7 @@ The job search page is in `content/jobs.json`: the daily schedule, LinkedIn to-d
 
 ## Fitness and style
 
-Workouts, the weekly plan and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`, with their drawings in `images/style/`. Recheck prices when you change its `updated` date.
+Workouts, the weekly plan, nutrition and diet scores are in `content/fitness.json`. Clothes are in `content/style.json`, with their drawings in `images/style/`. Recheck prices when you change its `updated` date.
 
 ## Travel and stocks
 
