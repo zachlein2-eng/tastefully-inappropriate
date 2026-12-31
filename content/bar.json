@@ -37,5 +37,23 @@
       "score": {"points": 90, "bottle": "Fortaleza Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/2325-fortaleza-blanco"}},
     {"id": "el-tesoro", "name": "El Tesoro",
       "score": {"points": 87, "bottle": "El Tesoro Blanco", "url": "https://www.agavematchmaker.com/agave_spirits/6319-el-tesoro-blanco"}}
+  ],
+  "cabernet": [
+    {"id": "paul-hobbs", "name": "Paul Hobbs", "note": "$120, 2026 Wine of the Year",
+      "score": {"points": 95, "bottle": "Coombsville 2023", "url": "https://wineindustryadvisor.com/2026/11/16/paul-hobbs-cabernet-sauvignon-named-wine-of-the-year-by-wine-spectator/"}},
+    {"id": "stags-leap-wine-cellars", "name": "Stag's Leap Wine Cellars", "note": "$200, No. 6 in 2026",
+      "score": {"points": 95, "bottle": "Fay 2023", "url": "https://wineindustryadvisor.com/2026/11/16/paul-hobbs-cabernet-sauvignon-named-wine-of-the-year-by-wine-spectator/"}},
+    {"id": "beaulieu-vineyard", "name": "Beaulieu Vineyard", "note": "$180, No. 11 in 2026",
+      "score": {"points": 95, "bottle": "Georges de Latour 2023", "url": "https://www.winespectator.com/articles/wine-spectator-top-100-wines-2026-profiles"}},
+    {"id": "jett", "name": "Jett", "note": "$80, No. 69 in 2026",
+      "score": {"points": 93, "bottle": "Walla Walla Valley 2023", "url": "https://www.winespectator.com/articles/wine-spectator-top-100-wines-2026-profiles"}},
+    {"id": "silverado-vineyards", "name": "Silverado Vineyards", "note": "$125, No. 73 in 2026",
+      "score": {"points": 95, "bottle": "Coombsville GEO 2023", "url": "https://www.winespectator.com/articles/wine-spectator-top-100-wines-2026-profiles"}},
+    {"id": "freemark-abbey", "name": "Freemark Abbey", "note": "$235, No. 93 in 2026",
+      "score": {"points": 95, "bottle": "Cabernet Bosché 2023", "url": "https://www.winespectator.com/articles/wine-spectator-top-100-wines-2026-profiles"}},
+    {"id": "zeitgeist", "name": "Zeitgeist", "note": "$195, No. 97 in 2026",
+      "score": {"points": 95, "bottle": "The Grove 2023", "url": "https://www.winespectator.com/articles/wine-spectator-top-100-wines-2026-profiles"}},
+    {"id": "grounded", "name": "Grounded Wine Co.", "note": "$18, a 2025 top value",
+      "score": {"points": 90, "bottle": "California 2023", "url": "https://www.winespectator.com/articles/top-10-wine-values-of-2025-022826"}}
   ]
 }

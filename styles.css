@@ -116,6 +116,8 @@ h3{font-size:clamp(27px,2.7vw,36px)}
 .score{color:var(--amber);font-weight:600;margin:0}
 .shelves,.talk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);margin-top:36px}
 .shelves ul{margin-top:16px}
+.wide-shelf{grid-column:1/-1}
+.wide-shelf ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(36px,6vw,88px)}
 .shelves li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #ead6b055}
 .shelves li p{margin:0;font-size:16px}
 .shelves img{flex:none;width:clamp(76px,7vw,96px);height:auto;border-radius:3px}
@@ -267,7 +269,7 @@ footer p{margin:0}
   .dogs{gap:24px 12px}
   .dogs figure{grid-column:span 3}
   #pack figure:nth-child(-n+2){grid-column:1/-1}
-  .lead,.grid,.about,#subscribe,#follow ul,.rooms,.places,.pick,.news,.shelves,.talk{grid-template-columns:1fr}
+  .lead,.grid,.about,#subscribe,#follow ul,.rooms,.places,.pick,.news,.shelves,.wide-shelf ul,.talk{grid-template-columns:1fr}
   .flip img{order:0}
   nav{gap:0 14px;font-size:16px}
   table{font-size:15px}

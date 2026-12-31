@@ -166,7 +166,7 @@ page({
   <a class="btn all" href="stories.html">See all ${stories.length} stories</a>
 </section>
 <section class="rooms">
-  <a class="band" href="bar.html"><b>Pull up a stool</b><span>${bar.posting ? 'Rate the bourbon and tequila you actually drink. Argue about the rest.' : 'The big names in bourbon and tequila, and a few of our picks.'}</span></a>
+  <a class="band" href="bar.html"><b>Pull up a stool</b><span>${bar.posting ? 'Rate the bourbon, tequila and Cabernet you actually drink. Argue about the rest.' : 'The big names in bourbon and tequila, the Cabernets worth opening, and a few of our picks.'}</span></a>
   <a class="band" href="pit.html"><b>Light the fire</b><span>What to smoke, how hot, how long, and when to stop poking it.</span></a>
   <a class="band" href="sports.html"><b>Check the scores</b><span>NFL, college football, NBA, NHL and MLB, without the shouting panel.</span></a>
   <a class="band" href="tech.html"><b>See what's new</b><span>Gadgets worth wanting, and AI news without the sermon.</span></a>
@@ -237,12 +237,12 @@ page({
 </section>`,
 });
 
-const shelf = (title, brands, critic) => `<div>
+const shelf = (title, brands, critic, wide) => `<div${wide ? ' class="wide-shelf"' : ''}>
       <h2>${title}</h2>
       <ul>
         ${brands.map((b) => `<li>
           <img src="images/bar/${b.id}.webp" width="240" height="348" alt="" loading="lazy">
-          <div><h3>${esc(b.name)}</h3><p>${b.sales ? `${b.sales} cases sold` : 'A regular behind good bars'}</p></div>
+          <div><h3>${esc(b.name)}</h3><p>${b.note ? esc(b.note) : b.sales ? `${b.sales} cases sold` : 'A regular behind good bars'}</p></div>
           ${b.score ? `<div class="points"><a href="${b.score.url}" aria-label="${b.score.points} points for ${esc(b.score.bottle)} from ${critic}"><b>${b.score.points}</b><span>${esc(b.score.bottle)}</span></a></div>` : ''}
           ${bar.posting ? `<div><p class="score" data-rating="${b.id}">Not rated yet</p><button type="button" data-rate="${b.id}" aria-label="Rate ${esc(b.name)}" hidden>Rate it</button></div>` : ''}
         </li>`).join('\n        ')}
@@ -253,17 +253,19 @@ const options = (brands) => brands.map((b) => `<option value="${b.id}">${esc(b.n
 page({
   file: 'bar.html',
   title: 'The bar | Tastefully Inappropriate',
-  description: bar.posting ? 'Rate the bourbon and tequila you drink, and talk about it.' : 'The bourbon and tequila brands worth knowing.',
+  description: bar.posting ? 'Rate the bourbon, tequila and Cabernet you drink, and talk about it.' : 'The bourbon, tequila and Cabernet Sauvignon worth knowing.',
   script: bar.posting ? 'bar.js' : '',
   body: `<section class="band">
   <h1 class="page-title">The bar</h1>
-  <p>Bourbon, tequila and strong opinions.${bar.posting ? ' Ratings come from people who post here.' : ''}</p>
+  <p>Bourbon, tequila, Cabernet and strong opinions.${bar.posting ? ' Ratings come from people who post here.' : ''}</p>
   <div class="shelves">
     ${shelf('Bourbon', bar.bourbon, 'Whisky Advocate')}
     ${shelf('Tequila', bar.tequila, 'Agave Matchmaker drinkers')}
+    ${shelf('Cabernet Sauvignon', bar.cabernet, 'Wine Spectator', true)}
   </div>
-  <p class="fine">The bottles are our own drawings, not the real labels. ${esc(bar.source)} See the <a href="${bar.sourceUrls[0]}">whiskey</a> and <a href="${bar.sourceUrls[1]}">tequila</a> lists. Bottles without a sales figure are our picks.</p>
-  <p class="fine">Scores are out of 100 for the bottle named. Tap one for its source. Bourbon scores are from Whisky Advocate's critics, and a review can be older than the bottle on the shelf. Tequila scores are the community average on Agave Matchmaker, which moves as drinkers vote. Critics and drinkers score differently, so don't compare the two columns.</p>
+  <p class="fine">The bottles are our own drawings, not the real labels. ${esc(bar.source)} See the <a href="${bar.sourceUrls[0]}">whiskey</a> and <a href="${bar.sourceUrls[1]}">tequila</a> lists. Bourbons and tequilas without a sales figure are our picks.</p>
+  <p class="fine">Scores are out of 100 for the bottle named. Tap one for its source. Bourbon scores are from Whisky Advocate's critics, and a review can be older than the bottle on the shelf. Tequila scores are the community average on Agave Matchmaker, which moves as drinkers vote. Critics and drinkers score differently, so don't compare the lists.</p>
+  <p class="fine">Seven Cabernets are from Wine Spectator's Top 100 of 2026, in rank order. The last is from its Top 10 Values of 2025. Scores are Wine Spectator's, for the vintage named. Prices are the ones it listed, so yours may differ.</p>
 </section>
 ${bar.posting ? `<section class="band talk" id="talk">
   <div>
@@ -272,7 +274,7 @@ ${bar.posting ? `<section class="band talk" id="talk">
       <p id="replying" hidden><span></span> <button type="button" id="cancel-reply">Cancel reply</button></p>
       <div id="pick">
         <label for="brand">Bottle</label>
-        <select id="brand" name="brand" required><option value="">Pick one</option><optgroup label="Bourbon">${options(bar.bourbon)}</optgroup><optgroup label="Tequila">${options(bar.tequila)}</optgroup></select>
+        <select id="brand" name="brand" required><option value="">Pick one</option><optgroup label="Bourbon">${options(bar.bourbon)}</optgroup><optgroup label="Tequila">${options(bar.tequila)}</optgroup><optgroup label="Cabernet Sauvignon">${options(bar.cabernet)}</optgroup></select>
         <fieldset><legend>Your rating, out of 5</legend>${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rating" value="${n}" required>${n}</label>`).join('')}</fieldset>
       </div>
       <label for="name">Name, shown with your post</label>

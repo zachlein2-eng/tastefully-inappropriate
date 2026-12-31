@@ -27,7 +27,7 @@ Visitors rate a bottle and post about it. Nothing appears until you approve it a
 2. Add an environment variable named `BAR_ADMIN_KEY`: a long random password of 16 or more characters. Then redeploy.
 3. Open `/moderate.html` and enter that key.
 
-Bottles are in `content/bar.json`. Don't change an `id` once people have posted about it.
+Bottles are in `content/bar.json`. The Cabernets use a `note` (price and rank) instead of `sales`; recheck them when Wine Spectator's next Top 100 comes out. Don't change an `id` once people have posted about it.
 
 ## The pit
 
