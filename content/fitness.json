@@ -151,5 +151,82 @@
       "source": "Hyrox",
       "url": "https://hyrox.com/the-fitness-race/"
     }
-  ]
+  ],
+  "nutrition": {
+    "numbers": [
+      [
+        "Protein",
+        "1.2 to 1.6 grams per kilogram",
+        "About 110 to 145 grams at 200 pounds",
+        "https://nutritionsource.hsph.harvard.edu/healthy-weight/dietary-guidelines-for-americans/"
+      ],
+      [
+        "Fiber",
+        "28 grams or more",
+        "The label's daily value. Beans get you there fastest.",
+        "https://fda.gov/media/135301/download"
+      ],
+      [
+        "Added sugar",
+        "36 grams or less",
+        "For most men. One 12-ounce cola has 39.",
+        "https://nutritionsource.hsph.harvard.edu/healthy-eating/added-sugar/"
+      ],
+      [
+        "Sodium",
+        "Under 2,300 milligrams",
+        "About a teaspoon of salt. Restaurants know this and laugh.",
+        "https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels"
+      ]
+    ],
+    "plate": [
+      {
+        "topic": "Half the plate",
+        "title": "Vegetables and fruit",
+        "text": "Fresh, frozen or canned. Fries are a potato in witness protection and don't count."
+      },
+      {
+        "topic": "A quarter",
+        "title": "Protein",
+        "text": "Fish, chicken, beans, eggs, nuts. Steak can visit. Harvard says to skip the bacon. We're taking it one day at a time."
+      },
+      {
+        "topic": "The other quarter",
+        "title": "Whole grains",
+        "text": "Brown rice, oats, whole wheat bread. If it's the color of printer paper, have less of it."
+      },
+      {
+        "topic": "In the glass",
+        "title": "Water, mostly",
+        "text": "Coffee and tea are fine too. The trouble starts when a coffee comes with a dome lid."
+      }
+    ],
+    "day": [
+      [
+        "Breakfast",
+        "Eggs, whole wheat toast, berries",
+        "Ten minutes, one pan"
+      ],
+      [
+        "Lunch",
+        "Chicken and brown rice bowl, beans, peppers, salsa",
+        "Made Sunday, eaten sitting down"
+      ],
+      [
+        "3 p.m.",
+        "Apple and a handful of nuts",
+        "The vending machine will be hurt"
+      ],
+      [
+        "Dinner",
+        "Salmon, roasted broccoli, brown rice",
+        "One sheet pan, one pot. You're welcome."
+      ],
+      [
+        "After",
+        "A square of dark chocolate",
+        "One square. We can see you."
+      ]
+    ]
+  }
 }

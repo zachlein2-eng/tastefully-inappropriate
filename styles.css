@@ -172,7 +172,8 @@ dd small{display:block;font:16px/1.4 Barlow,sans-serif}
 #gta{background:var(--red);color:#fff}
 #gta .page-title::after{background:var(--black)}
 #gta dl div{border-color:#fff}
-#no-gym dl div{border-color:var(--wood)}
+#no-gym dl div,#nutrition dl div{border-color:var(--wood)}
+#plate{background:var(--wood)}
 .wide{display:block;width:100%;height:auto}
 .band .wide{margin-top:32px}
 .hero-dogs{margin:0}
