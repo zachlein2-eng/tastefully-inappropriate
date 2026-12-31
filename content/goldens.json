@@ -21,6 +21,8 @@
     {"name": "Grapes and raisins", "note": "They can damage a dog's kidneys."},
     {"name": "Chocolate", "note": "Dark and baker's chocolate are the worst. Skip all of it."},
     {"name": "Xylitol", "note": "A sweetener in some sugar-free gum, candy and drink mixers. Highly toxic."},
+    {"name": "Macadamia nuts", "note": "They can cause vomiting, weakness and tremors. Check the cookies."},
+    {"name": "Raw yeast dough", "note": "It can keep rising inside him, and the yeast makes alcohol. Guard the counter on pizza night."},
     {"name": "Your drink", "note": "No alcohol at all. The dog is already the fun one."}
   ]
 }

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'pour-at-midnight', 'dry-january', 'fix-lunch-first', 'cabernet-explained', 'new-years-day-recovery', 'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'pour-at-midnight', 'dry-january', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'new-years-day-recovery', 'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -444,7 +444,7 @@ page({
       ${pit.cuts.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.smoker)}</td><td>${esc(c.time)}</td><td>${esc(c.done)}</td></tr>`).join('\n      ')}
     </tbody>
   </table>
-  <p class="fine">Temperatures are Fahrenheit, and "done at" is the inside of the meat. Times are estimates, so trust a thermometer over the clock. <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">USDA minimums</a>: 165° for poultry, 160° for ground meat, 145° for fish, and 145° plus a three-minute rest for whole cuts of beef and pork. Shoulder, brisket and ribs go higher to get tender.</p>
+  <p class="fine">Temperatures are Fahrenheit, and "done at" is the inside of the meat. Times are estimates, so trust a thermometer over the clock. <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">USDA minimums</a>: 165° for poultry, 160° for ground meat, 145° for fish, and 145° plus a three-minute rest for whole cuts of beef and pork. Shoulder, chuck, brisket and ribs go higher to get tender. Our times for <a href="https://houseofyumm.com/smoked-chuck-roast/">chuck roast</a> and <a href="https://heygrillhey.com/crispy-smoked-chicken-wings">wings</a> come from the linked recipes.</p>
 </section>
 <section class="band">
   <h2>Pick your wood</h2>
@@ -1050,7 +1050,7 @@ page({
   <ul class="woods">
     ${goldens.cookout.map((f) => `<li><h3>${esc(f.name)}</h3><p>${esc(f.note)}</p></li>`).join('\n    ')}
   </ul>
-  <p class="fine">If he eats any of these, call your vet or <a href="tel:+18884264435">ASPCA Poison Control at (888) 426-4435</a> right away. A fee may apply. From the <a href="https://www.akc.org/expert-advice/nutrition/hazardous-cookout-food/">American Kennel Club</a> and the <a href="https://www.aspca.org/news/be-lookout-your-cookout">ASPCA</a>. This list isn't complete.</p>
+  <p class="fine">If he eats any of these, call your vet or <a href="tel:+18884264435">ASPCA Poison Control at (888) 426-4435</a> right away. A fee may apply. From the <a href="https://www.akc.org/expert-advice/nutrition/hazardous-cookout-food/">American Kennel Club</a> and the ASPCA (<a href="https://www.aspca.org/news/be-lookout-your-cookout">cookouts</a>, <a href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets">everything else</a>). This list isn't complete.</p>
 </section>
 <section class="band" id="find">
   <h2>Bring one home</h2>
