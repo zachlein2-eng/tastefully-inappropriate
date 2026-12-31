@@ -9,7 +9,7 @@ const digest = (value) => createHash('sha256').update(value).digest();
 export const approvedPosts = async (store) => (await store.get('approved', { type: 'json' })) ?? [];
 
 export function brandIds(bar) {
-  return new Set([...bar.bourbon, ...bar.tequila].map((brand) => brand.id));
+  return new Set([...bar.bourbon, ...bar.tequila, ...bar.cabernet].map((brand) => brand.id));
 }
 
 export async function readBar(store) {
