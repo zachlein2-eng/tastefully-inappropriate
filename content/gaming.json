@@ -1,5 +1,5 @@
 {
-  "updated": "December 29, 2026",
+  "updated": "December 31, 2026",
   "status": [
     {
       "kind": "Out now on",
@@ -19,6 +19,14 @@
     }
   ],
   "gta": [
+    {
+      "date": "January 7, 2027",
+      "until": "2027-01-07",
+      "title": "The boss goes to Vegas",
+      "text": "Strauss Zelnick, who runs Rockstar's parent company Take-Two, talks with Geoff Keighley at CES at 10 a.m. Las Vegas time. The topics are gaming, AI and culture. Nobody has promised GTA news, so don't call in sick.",
+      "source": "TWICE",
+      "url": "https://www.twice.com/industry/ces/take-twos-strauss-zelnick-to-join-ces-2027-c-space-keynote"
+    },
     {
       "date": "Late December 2026",
       "title": "A clue about online",
@@ -41,11 +49,11 @@
       "url": "https://variety.com/2026/gaming/awards/gta-6-game-of-the-year-game-awards-2026-all-time-record-1236972111/"
     },
     {
-      "date": "December 8, 2026",
-      "title": "A patch for the lost saves",
-      "text": "The latest update we found improves autosaves that weren't working properly. Save by hand anyway. You've been hurt before.",
-      "source": "Push Square",
-      "url": "https://www.pushsquare.com/news/2026/12/gta-6-ps5-patch-1-003-001-out-now-get-all-the-details-here"
+      "date": "December 9, 2026",
+      "title": "Rumor: online could be a while",
+      "text": "Kotaku's unnamed sources say the online mode is still being built and likely won't arrive before summer 2027. Rockstar hasn't said a word about it. You have time to finish the story, or your taxes.",
+      "source": "Kotaku",
+      "url": "https://kotaku.com/sources-grand-theft-auto-6s-multiplayer-mode-might-not-arrive-until-summer-2027-or-later-2001006683"
     },
     {
       "date": "December 2026",

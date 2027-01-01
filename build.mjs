@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'pour-at-midnight', 'dry-january', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'new-years-day-recovery', 'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'pour-at-midnight', 'dry-january', 'one-pot-of-chili', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'new-years-day-recovery', 'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -804,7 +804,7 @@ const record = (color) => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle
 page({
   file: 'music.html',
   title: 'Music: new acts and the best albums of all time | Tastefully Inappropriate',
-  description: 'Ella Langley, four more new acts worth hearing, and twelve of the best albums ever made.',
+  description: 'Ella Langley, six more new acts worth hearing, and twelve of the best albums ever made.',
   body: `<section class="band">
   <h1 class="page-title">Turn it up</h1>
   <p>New acts to brag about finding early, and twelve albums you should already own.</p>
@@ -829,7 +829,7 @@ page({
 </section>
 <section class="band" id="new-acts">
   <h2>Know them before your kids do</h2>
-  <p>Like Langley, all four are <a href="https://www.grammy.com/news/grammy-award-for-best-new-artist-meet-the-2027-nominees/">up for Best New Artist</a>. The Grammys are February 7, 2027, on ABC.</p>
+  <p>Like Langley, all six are <a href="https://www.grammy.com/news/grammy-award-for-best-new-artist-meet-the-2027-nominees/">up for Best New Artist</a>. The Grammys are February 7, 2027, on ABC.</p>
   <div class="news">
     ${music.acts.map((a) => `<article>
       <p class="topic">${esc(a.topic)}</p>

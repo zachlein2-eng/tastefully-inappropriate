@@ -1,14 +1,32 @@
 {
-  "updated": "December 29, 2026",
+  "updated": "December 31, 2026",
   "news": [
     {
       "topic": "Gadgets",
       "date": "January 6 to 9, 2027",
       "until": "2027-01-09",
       "title": "CES is about to take over Vegas",
-      "text": "Waymo's CEO has the opening-night keynote. LG is bringing a 116-inch TV, and Motorola has a new Razr dated January 6. Samsung is rumored to have its first humanoid robot. Do not let it near the thermostat.",
+      "text": "Waymo's CEO has the opening-night keynote. LG is bringing a 116-inch TV. Samsung is rumored to have its first humanoid robot. Do not let it near the thermostat.",
       "source": "Engadget",
       "url": "https://www.engadget.com/2348055/what-to-expect-at-ces-2027/"
+    },
+    {
+      "topic": "Cars",
+      "date": "January 6, 2027",
+      "until": "2027-01-06",
+      "title": "An M3 with no engine",
+      "text": "BMW shows its first all-electric M3 at CES, with four motors and around 850 horsepower. Those are early numbers, and there's no price yet. You'll have to make the noise yourself.",
+      "source": "BMW",
+      "url": "https://newsroom.bmwgroup.com/global/ces-2027-world-premiere-of-the-new-bmw-m3/"
+    },
+    {
+      "topic": "Phones",
+      "date": "January 6, 2027",
+      "until": "2027-01-06",
+      "title": "Motorola goes wide",
+      "text": "Motorola says its next folding phone arrives January 6. It's called the Razr Flex, and it's set to be the company's first wide foldable. Most of the other details are leaks, so keep your wallet folded for now.",
+      "source": "Android Police",
+      "url": "https://www.androidpolice.com/these-are-the-5-gadgets-im-most-excited-to-see-at-ces-2027/"
     },
     {
       "topic": "Gadgets",
@@ -57,14 +75,6 @@
       "text": "Apple held back two Apple Watch features: one sums up the conversations around you, the other writes out the last 15 seconds. They stay in testing, with no new date. Your friends would like to thank everyone involved.",
       "source": "CNBC",
       "url": "https://www.cnbc.com/2026/12/14/apple-delays-siri-recap-live-rewind-apple-watch.html"
-    },
-    {
-      "topic": "AI",
-      "date": "December 2, 2026",
-      "title": "Google's assistant takes a to-do list",
-      "text": "Gemini Live runs on a new model, Gemini 4 Live. You can hand it several jobs at once and it keeps working after you hang up. Google says it's free. Finally, somebody who listens to the whole list.",
-      "source": "Google",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
     }
   ],
   "awardsUrl": "https://www.techradar.com/tech/techradar-product-of-the-year-awards-2026-winners",
