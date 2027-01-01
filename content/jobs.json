@@ -39,7 +39,8 @@
     ["Pick your companies", "Make a list of places where you'd honestly be a good fit. Then go after them, instead of waiting for them to find you."],
     ["Find your way in", "Search LinkedIn for anyone you know there. Ask for an introduction to the hiring manager or the recruiter. People really do want to be helpful, and they can get you a shot."],
     ["No connection? Write anyway", "Send the recruiter or hiring manager a clean, short message with your resume. Name the position, and the req number if there is one."],
-    ["Then leave the recruiter alone", "Don't pester. Recruiters are good at their jobs, and if they see a match, they'll contact you. Go work the next company on the list."]
+    ["Then leave the recruiter alone", "Don't pester. Recruiters are good at their jobs, and if they see a match, they'll contact you. Go work the next company on the list."],
+    ["Ignore the ones who find you first by text", "The FTC warned in April 2026 about fake recruiters who text an easy remote job and ask you to reply \"YES\". Next comes a check to deposit, or paid online ratings that end up needing your money. Never pay to get paid. Report it at ReportFraud.ftc.gov."]
   ],
   "messages": [
     ["To someone you know", "Hi [name], I hope you're doing well. I'm applying for the [position] role at [company] and saw that you work there. Would you be open to introducing me to the hiring manager or recruiter? I've attached my resume, and I'm happy to send a short summary you can forward. Thank you either way."],

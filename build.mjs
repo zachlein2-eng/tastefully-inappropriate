@@ -3,11 +3,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'pour-at-midnight', 'dry-january', 'one-pot-of-chili', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'new-years-day-recovery', 'gym-in-january', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'dry-january', 'walk-the-dog-in-january', 'gym-in-january', 'one-pot-of-chili', 'new-years-day-recovery', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
-  'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date',
+  'hosting-the-game', 'vegas-without-the-apology-tour', 'a-better-first-date', 'pour-at-midnight',
 ];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -497,7 +497,7 @@ page({
 </section>
 <section class="band" id="worth-it">
   <h2>Is it worth it?</h2>
-  <p>Four things your loudest friend won't stop talking about.</p>
+  <p>Five things your loudest friend won't stop talking about.</p>
   <div class="news">
     ${fitness.worth.map((n) => `<article>
       <p class="topic">${esc(n.topic)}</p>

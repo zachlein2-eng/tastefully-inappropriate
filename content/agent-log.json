@@ -1,6 +1,16 @@
 {
-  "lastRun": "2027-01-01T00:29:39Z",
+  "lastRun": "2027-01-01T18:29:18Z",
   "runs": [
+    {
+      "date": "2027-01-01",
+      "story": "walk-the-dog-in-january",
+      "topic": "dogs",
+      "sections": [
+        "travel",
+        "fitness and nutrition",
+        "jobs"
+      ]
+    },
     {
       "date": "2027-01-01",
       "story": "one-pot-of-chili",
