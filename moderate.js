@@ -134,11 +134,13 @@ at('add-story').addEventListener('change', ({ target }) => {
   mail.body.value = [mail.body.value.trim(), text].filter(Boolean).join('\n\n');
   target.value = '';
 });
-at('preview').addEventListener('click', () => mailJob(async () => {
-  const { html } = await call('/api/newsletter', { action: 'preview', ...draft() });
+const preview = (message) => mailJob(async () => {
+  const { html } = await call('/api/newsletter', { action: 'preview', ...message });
   at('mail-preview').srcdoc = html;
   at('mail-preview').hidden = false;
-}));
+});
+at('preview').addEventListener('click', () => preview(draft()));
+at('welcome').addEventListener('click', ({ currentTarget: { dataset } }) => preview({ subject: dataset.subject, body: dataset.body }));
 at('test').addEventListener('click', () => mailJob(async () => {
   await call('/api/newsletter', { action: 'test', to: at('test-to').value, ...draft() });
   say('Test sent. Check your inbox, and your spam folder.');

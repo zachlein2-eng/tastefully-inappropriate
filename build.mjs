@@ -30,6 +30,7 @@ const fitness = JSON.parse(readFileSync('content/fitness.json', 'utf8'));
 const style = JSON.parse(readFileSync('content/style.json', 'utf8'));
 const reading = JSON.parse(readFileSync('content/books.json', 'utf8'));
 const jobs = JSON.parse(readFileSync('content/jobs.json', 'utf8'));
+const welcome = JSON.parse(readFileSync('content/welcome.json', 'utf8'));
 const tech = JSON.parse(readFileSync('content/tech.json', 'utf8'));
 const gaming = JSON.parse(readFileSync('content/gaming.json', 'utf8'));
 const goldens = JSON.parse(readFileSync('content/goldens.json', 'utf8'));
@@ -377,6 +378,7 @@ page({
       <label for="body">Message</label><textarea id="body" name="body" rows="14" maxlength="20000" required aria-describedby="mail-tips"></textarea>
       <p class="fine" id="mail-tips">Leave a blank line between paragraphs. Start a line with ## for a heading. Make a link like this: [Read it](https://tastefullyinappropriate.com/jobs). The unsubscribe link and your mailing address are added for you.</p>
       <button type="button" id="preview">Preview</button>
+      <button type="button" id="welcome" data-subject="${esc(welcome.subject)}" data-body="${esc(welcome.body)}">See the welcome email</button>
       <label for="test-to">Send yourself a test</label>
       <div class="ask"><input id="test-to" type="email" autocomplete="email"><button type="button" id="test">Send test</button></div>
       <button type="submit" id="send">Send to everyone</button>
