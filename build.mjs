@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Home page order. The first story leads, the second gets the other big photo.
 const ORDER = [
-  'dry-january', 'walk-the-dog-in-january', 'gym-in-january', 'one-pot-of-chili', 'new-years-day-recovery', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
+  'dry-january', 'start-a-record-collection', 'walk-the-dog-in-january', 'gym-in-january', 'one-pot-of-chili', 'new-years-day-recovery', 'car-ready-for-january', 'fix-lunch-first', 'cabernet-explained', 'dress-for-the-cold', 'buy-a-tv', 'survive-the-all-inclusive', 'lose-to-a-twelve-year-old', 'super-bowl-on-valentines-day', 'road-trip-rules', 'finish-a-business-book', 'back-in-shape-without-a-speech', 'first-serious-suit', 'winter-escape', 'crispy-wings-no-fryer',
   'tequila-without-the-salt', 'gaming-with-a-job', 'so-you-want-a-golden-retriever', 'buy-a-classic-car',
   'bourbon-explained', 'albums-with-no-skips',
   'use-ai-without-becoming-that-guy', 'smoke-a-pork-shoulder', 'reverse-sear-a-steak',
@@ -857,7 +857,7 @@ page({
 <section class="more band">
   <h2>Keep it playing</h2>
   <div class="grid">
-    ${stories.filter((s) => ['albums-with-no-skips', 'road-trip-rules'].includes(s.slug)).map((s) => small(s)).join('\n    ')}
+    ${stories.filter((s) => ['start-a-record-collection', 'albums-with-no-skips', 'road-trip-rules'].includes(s.slug)).map((s) => small(s)).join('\n    ')}
   </div>
 </section>`,
 });

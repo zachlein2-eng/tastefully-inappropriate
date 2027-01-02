@@ -2,11 +2,12 @@
   "lessons": [
     ["Say the real thing", "Welch called a lack of candor the biggest dirty little secret in business. The meeting after the meeting is where the truth goes to hide."],
     ["Know who's carrying the place", "Reward your best people loudly. Coach the big middle. Don't pretend the bottom will fix itself."],
-    ["Hear everybody out", "He wanted every person to have a voice and be treated with dignity. Yes, even Kevin from logistics."]
+    ["Hear everybody out", "He wanted every person to have a voice and be treated with dignity. Yes, even Kevin from logistics."],
+    ["Watch the star nobody can stand", "At GE, managers who missed their numbers but shared the values got another chance. The ones who hit their numbers and ignored the values were the real danger. Every office has one. He's on a call right now, on speaker."]
   ],
   "books": [
     {"topic": "Peter Drucker, 1967", "title": "The Effective Executive", "cover": "effective-executive", "amazon": "0060833459", "height": 453, "text": "Figure out where your time goes, then stop wasting it. Written before email, which makes it even more impressive and slightly sad."},
-    {"topic": "Dale Carnegie, 1936", "title": "How to Win Friends and Influence People", "cover": "win-friends", "amazon": "0671027034", "height": 464, "text": "Remember names. Listen. Don't criticize. It's 90 years old and still ahead of most managers."},
+    {"topic": "Dale Carnegie, 1936", "title": "How to Win Friends and Influence People", "cover": "win-friends", "amazon": "0671027034", "height": 464, "text": "Remember names. Listen. Don't criticize. It turned 90 last year and is still ahead of most managers."},
     {"topic": "Jim Collins, 2001", "title": "Good to Great", "cover": "good-to-great", "amazon": "0066620996", "height": 455, "text": "Get the right people on the bus, then decide where to drive. A couple of its great companies, Circuit City included, later drove into a lake. That's a lesson too."},
     {"topic": "Andy Grove, 1983", "title": "High Output Management", "cover": "high-output", "amazon": "0679762884", "height": 463, "text": "How to run a team, from the man who ran Intel. He explains it with a breakfast kitchen. You'll finally understand meetings, and also eggs."},
     {"topic": "Ben Horowitz, 2014", "title": "The Hard Thing About Hard Things", "cover": "hard-thing", "amazon": "0062273205", "height": 452, "text": "What to do when there's no good move. Layoffs, near misses and dread, told straight. Nobody in it is wearing a fleece vest and smiling."},
