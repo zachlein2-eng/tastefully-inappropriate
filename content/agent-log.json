@@ -1,6 +1,16 @@
 {
-  "lastRun": "2027-01-01T18:29:18Z",
+  "lastRun": "2027-01-02T12:24:46Z",
   "runs": [
+    {
+      "date": "2027-01-02",
+      "story": "start-a-record-collection",
+      "topic": "music",
+      "sections": [
+        "bar",
+        "style",
+        "books"
+      ]
+    },
     {
       "date": "2027-01-01",
       "story": "walk-the-dog-in-january",
